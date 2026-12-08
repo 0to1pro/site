@@ -1,76 +1,85 @@
-# 0to1 ops
+# 0to1 mail
 
-A small dashboard at `https://ops.0to1.pro` for sending transactional email as
-`roman@0to1.pro` through [Cloudflare Email Service](https://developers.cloudflare.com/email-service/).
+A single-user mail client for `roman@0to1.pro` at `https://ops.0to1.pro`. It runs on Cloudflare:
+Workers, Email Service (sending), Email Routing (receiving), D1 and R2.
 
-- **Worker** (`src/`): serves the UI and a JSON API, sends via the `send_email` binding.
-- **Auth**: Cloudflare Access in front of the domain. The Worker also checks the Access JWT
-  on every request and refuses everything if Access isn't configured.
-- **Log**: every send, including failures, is stored in D1 (`sends` table) and shown in the UI.
+- **Receive:** mail to `roman@0to1.pro` goes through an Email Routing rule to this Worker's `email()`
+  handler. The handler parses the message (`postal-mime`), stores it, and then forwards it to
+  `FORWARD_TO` (your Gmail), so nothing changes there. Redelivered messages are stored only once.
+- **Send:** a Markdown composer with a formatting toolbar, a live preview and keyboard shortcuts.
+  Attachments come from the picker, drag-and-drop or paste. Pasted images become inline (`cid:`)
+  images. Messages go out as HTML with inlined styles, plus a plain-text part.
+- **Mailbox:** Inbox, Starred, Sent, Drafts (autosaved), Archive and Trash. Messages are grouped into
+  conversations by `In-Reply-To`/`References`. Also included: reply, reply all and forward (forward
+  carries the attachments), search, bulk actions, undo, and unread counts that update on their own.
+- **Safety:** Cloudflare Access sits in front of the app, and the Worker also checks the Access JWT
+  on every request. Requests that change data must be same-origin and carry `X-Requested-With`.
+  Incoming HTML is shown in sandboxed iframes with no scripts and a strict CSP. Remote images stay
+  blocked until you click "Show images". Attachments are served with `CSP: sandbox` and `nosniff`.
 
-| Route | What it does |
+## Layout
+
+| Path | What |
 |---|---|
-| `GET /` | Compose form and sent log |
-| `GET /api/me` | Signed-in user and From address |
-| `POST /api/send` | `{ to, cc?, bcc?, replyTo?, subject, text?, html? }`. Addresses can be comma-separated strings or arrays |
-| `GET /api/sends?limit=` | Recent sends |
-| `GET /api/sends/:id` | One send, with its bodies |
+| `src/index.js` | Entry point: `fetch` (auth, then API or static assets) and `email` |
+| `src/api.js` | JSON API: messages, threads, drafts, attachments, sending, search, contacts |
+| `src/inbound.js` | Inbound parsing, threading and storage, then forwarding |
+| `src/markdown.js` | Markdown to email-safe HTML (`marked` plus inlined styles) |
+| `src/auth.js` | Cloudflare Access JWT verification |
+| `public/` | The client (`index.html`, `app.js`, `app.css`), with no build step |
+| `migrations/` | D1 schema (`messages`, `attachments`) |
 
-## One-time setup
+Storage: message metadata and bodies live in D1. Raw `.eml` files (`raw/…`) and attachments
+(`att/…`) live in the R2 bucket `0to1-ops-mail`.
 
-You need the `0to1.pro` zone on Cloudflare. Sending to any address (not only verified ones)
-needs the **Workers Paid** plan: 3,000 emails a month are included, then $0.35 per 1,000.
+## Keyboard shortcuts
 
-1. **Onboard the sending domain.** In the Cloudflare dashboard, go to Compute → Email Service →
-   Email Sending → Onboard Domain and pick `0to1.pro`. Cloudflare adds SPF, DKIM and MX records
-   on `cf-bounce.0to1.pro`. If `0to1.pro` has no DMARC record yet, it also adds
-   `_dmarc.0to1.pro` = `v=DMARC1; p=reject;`. If you send `@0to1.pro` mail through anything
-   else (Google Workspace, Fastmail and so on), check that service has SPF and DKIM set up
-   before that record goes live, or its mail will be rejected.
+| Key | Action |
+|---|---|
+| `c` | Compose |
+| `/` | Search |
+| `j` / `k` | Next / previous conversation |
+| `r` / `a` / `f` | Reply / reply all / forward |
+| `e` / `#` | Archive / trash |
+| `s` | Star |
+| `Esc` | Close |
 
-2. **Log in and create the database.**
-   ```bash
-   cd ops && npm install
-   npx wrangler login
-   npx wrangler d1 create 0to1-ops
-   ```
-   Paste the `database_id` it prints into `wrangler.jsonc`, then:
-   ```bash
-   npm run db:migrate:remote
-   ```
+In the composer: `⌘B` bold, `⌘I` italic, `⌘K` link, `⌘↵` send. `Enter` continues a list or quote.
 
-3. **Protect the domain with Cloudflare Access.** In Zero Trust → Access → Applications, add a
-   self-hosted application for `ops.0to1.pro` with an Allow policy for your own email. Copy the
-   application's **Audience (AUD) tag** and your team domain
-   (`https://<team>.cloudflareaccess.com`) into `ACCESS_AUD` and `ACCESS_TEAM_DOMAIN` in
-   `wrangler.jsonc`.
+## Setup (already done for this account)
 
-4. **Deploy.**
-   ```bash
-   npm run deploy
-   ```
-   This creates the `ops.0to1.pro` custom domain. Sends fail with `E_EMAIL_SENDING_NOT_READY`
-   until the DNS from step 1 has propagated, which usually takes 5 to 15 minutes.
+1. Onboard `0to1.pro` under Email Service → Email Sending.
+2. `npx wrangler d1 create 0to1-ops` and `npx wrangler r2 bucket create 0to1-ops-mail`, then
+   put the IDs in `wrangler.jsonc` and run `npm run db:migrate:remote`.
+3. Create an Access application for `ops.0to1.pro` and set `ACCESS_TEAM_DOMAIN` / `ACCESS_AUD`.
+4. Run `npm run deploy`.
+5. Under Email Routing → `0to1.pro` → Routing rules, set `roman@0to1.pro` to **Send to a Worker →
+   0to1-ops**. `FORWARD_TO` must be a verified destination address.
+
+To stop routing mail through the Worker, set that rule back to **Send to an email →
+romangurovich@gmail.com**.
 
 ## Local development
 
 ```bash
 cd ops
-echo 'DEV_BYPASS_AUTH=true' > .dev.vars   # skips Access locally; .dev.vars is never deployed
+echo 'DEV_BYPASS_AUTH=true' > .dev.vars   # skips Access locally; never deployed
 npm run db:migrate:local
 npm run dev
 ```
 
-Locally, nothing is delivered. Wrangler prints each message and writes its text and HTML parts
-under `.wrangler/tmp/email/`.
+To simulate incoming mail:
 
-## Notes
+```bash
+curl -X POST 'http://localhost:8787/cdn-cgi/handler/email?from=a@example.com&to=roman@0to1.pro' \
+  --data-binary @message.eml
+```
 
-- The binding only allows `roman@0to1.pro` as sender (`allowed_sender_addresses`). To add
-  another sender, add it there and change `FROM_EMAIL` / `FROM_NAME`.
-- If you only write an HTML body, a plain-text part is generated from it.
-- Limits: 50 recipients per message (To + Cc + Bcc), a 998-character subject and 25 MiB per
-  message. New accounts also get a daily sending cap that rises over time.
-- Error codes such as `E_RECIPIENT_SUPPRESSED` or `E_DAILY_LIMIT_EXCEEDED` appear in the UI
-  and in the log. See the
-  [Workers API docs](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/).
+Locally nothing is delivered. Wrangler prints each outgoing message and writes its parts under
+`.wrangler/tmp/email/`.
+
+## Limits
+
+- 50 recipients per message
+- 32 attachments, up to 18 MB raw (Cloudflare's cap is 25 MiB encoded)
+- Daily send quota: currently 1,000, which rises with good sending reputation
