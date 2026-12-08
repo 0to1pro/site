@@ -24,23 +24,28 @@
     }
   ],
 
-  // Sent-mail log. Create it with `npx wrangler d1 create 0to1-ops`, then paste the id here.
+  // Mailbox metadata (messages, threads, drafts). Created with `npx wrangler d1 create 0to1-ops`.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "0to1-ops",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "631ddd70-f9cd-4d15-9a78-52693401c918",
       "migrations_dir": "migrations"
     }
   ],
 
+  // Raw .eml files and attachments. Created with `npx wrangler r2 bucket create 0to1-ops-mail`.
+  "r2_buckets": [{ "binding": "MAIL", "bucket_name": "0to1-ops-mail" }],
+
   "vars": {
     "FROM_EMAIL": "roman@0to1.pro",
     "FROM_NAME": "Roman Gurovich",
+    // Inbound mail is stored here and then forwarded to this verified Email Routing destination.
+    "FORWARD_TO": "romangurovich@gmail.com",
     // From Zero Trust > Access > Applications > (ops app). Example: https://yourteam.cloudflareaccess.com
-    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_TEAM_DOMAIN": "https://wandering-rice-e4a6.cloudflareaccess.com",
     // The Application Audience (AUD) tag of that Access application.
-    "ACCESS_AUD": ""
+    "ACCESS_AUD": "0bd2115e37042861d3a383f27860f68bb20416bde6f09a741f398c2909ee2b7b"
   },
 
   "observability": { "enabled": true }

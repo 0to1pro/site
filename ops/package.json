@@ -13,5 +13,9 @@
   },
   "allowScripts": {
     "workerd@1.20261203.1": true
+  },
+  "dependencies": {
+    "marked": "^18.4.0",
+    "postal-mime": "^4.2.1"
   }
 }

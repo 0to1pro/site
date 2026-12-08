@@ -4,270 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>0to1 ops</title>
-  <style>
-    :root {
-      --bg: #f6f6f4; --panel: #fff; --ink: #1b1b1b; --muted: #6b6b6b; --line: #e3e3df;
-      --accent: #1b1b1b; --ok: #1f7a3f; --ok-bg: #e7f4ec; --err: #b3261e; --err-bg: #fbe9e7;
-      --radius: 8px; --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121212; --panel: #1b1b1b; --ink: #ececec; --muted: #9a9a9a; --line: #2e2e2e;
-        --accent: #ececec; --ok: #6fd394; --ok-bg: #16301f; --err: #f2938b; --err-bg: #3a1916;
-      }
-    }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body { margin: 0; background: var(--bg); color: var(--ink);
-      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    header { display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--panel); }
-    header h1 { font-size: 15px; margin: 0; letter-spacing: .02em; }
-    header .who { color: var(--muted); font-size: 13px; }
-    main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px;
-      padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
-    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
-    section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
-    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 14px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 0 0 4px; }
-    .field { margin-bottom: 12px; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    input, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
-      background: var(--bg); color: var(--ink); font: inherit; }
-    textarea { font-family: var(--mono); font-size: 13px; min-height: 260px; resize: vertical; }
-    input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-    .from { font-family: var(--mono); font-size: 13px; padding: 8px 0; }
-    .tabs { display: flex; gap: 4px; margin-bottom: 6px; }
-    .tabs button { background: none; border: 1px solid transparent; color: var(--muted); padding: 4px 10px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 12px; }
-    .tabs button.active { border-color: var(--line); color: var(--ink); background: var(--bg); }
-    iframe.preview { width: 100%; height: 300px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-    .actions { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
-    button.primary { background: var(--accent); color: var(--panel); border: 0; padding: 9px 18px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
-    button.primary:disabled { opacity: .5; cursor: default; }
-    button.link { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; text-decoration: underline; padding: 0; }
-    .hint { color: var(--muted); font-size: 12px; }
-    .banner { padding: 10px 12px; border-radius: 6px; margin-top: 12px; font-size: 13px; word-break: break-word; }
-    .banner.ok { background: var(--ok-bg); color: var(--ok); }
-    .banner.err { background: var(--err-bg); color: var(--err); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
-    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    th { font-weight: 500; color: var(--muted); font-size: 12px; }
-    tbody tr { cursor: pointer; }
-    tbody tr:hover { background: var(--bg); }
-    .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; }
-    .pill.sent { background: var(--ok-bg); color: var(--ok); }
-    .pill.failed { background: var(--err-bg); color: var(--err); }
-    dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); width: min(760px, 92vw); padding: 20px; }
-    dialog::backdrop { background: rgba(0,0,0,.35); }
-    dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0 0 14px; font-size: 13px; }
-    dt { color: var(--muted); } dd { margin: 0; word-break: break-word; }
-    pre { white-space: pre-wrap; word-break: break-word; background: var(--bg); padding: 10px; border-radius: 6px; font-family: var(--mono); font-size: 12px; max-height: 260px; overflow: auto; }
-    .empty { color: var(--muted); padding: 18px 0; text-align: center; }
-  </style>
+  <title>Mail · 0to1</title>
+  <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-  <header>
-    <h1>0to1 ops · email</h1>
-    <span class="who" id="who"></span>
+  <header class="top">
+    <button class="icon-btn mobile-only" id="menuBtn" aria-label="Folders">☰</button>
+    <div class="brand">0to1 <span>mail</span></div>
+    <form class="search" id="searchForm" role="search">
+      <input id="search" type="search" placeholder="Search mail  ( / )" autocomplete="off">
+    </form>
+    <div class="who" id="who"></div>
   </header>
 
-  <main>
-    <section>
-      <h2>Compose</h2>
-      <form id="compose" autocomplete="off">
-        <div class="field">
-          <label>From</label>
-          <div class="from" id="from">…</div>
-        </div>
-        <div class="field">
-          <label for="to">To</label>
-          <input id="to" name="to" placeholder="name@example.com, other@example.com" required>
-        </div>
-        <div class="row" id="extra" hidden>
-          <div class="field"><label for="cc">Cc</label><input id="cc" name="cc"></div>
-          <div class="field"><label for="bcc">Bcc</label><input id="bcc" name="bcc"></div>
-        </div>
-        <div class="field" id="extra2" hidden>
-          <label for="replyTo">Reply-To</label><input id="replyTo" name="replyTo" placeholder="defaults to the From address">
-        </div>
-        <p class="hint" style="margin-top:-4px"><button type="button" class="link" id="toggleExtra">Cc, Bcc, Reply-To</button></p>
-        <div class="field">
-          <label for="subject">Subject</label>
-          <input id="subject" name="subject" maxlength="998" required>
-        </div>
+  <div class="app" id="app">
+    <nav class="sidebar" id="sidebar">
+      <button class="compose-btn" id="composeBtn">Compose <kbd>c</kbd></button>
+      <ul class="folders" id="folders">
+        <li><a href="#/inbox" data-folder="inbox">Inbox <span class="count" id="count-inbox"></span></a></li>
+        <li><a href="#/starred" data-folder="starred">Starred <span class="count muted" id="count-starred"></span></a></li>
+        <li><a href="#/sent" data-folder="sent">Sent</a></li>
+        <li><a href="#/drafts" data-folder="drafts">Drafts <span class="count muted" id="count-drafts"></span></a></li>
+        <li><a href="#/archive" data-folder="archive">Archive</a></li>
+        <li><a href="#/trash" data-folder="trash">Trash</a></li>
+      </ul>
+      <div class="sidebar-foot" id="sidebarFoot"></div>
+    </nav>
 
-        <div class="tabs" role="tablist">
-          <button type="button" data-tab="text" class="active">Plain text</button>
-          <button type="button" data-tab="html">HTML</button>
-          <button type="button" data-tab="preview">Preview</button>
-        </div>
-        <textarea id="text" name="text" placeholder="Plain-text body. If you only write HTML, a text version is generated for you."></textarea>
-        <textarea id="html" name="html" placeholder="<p>Optional HTML body</p>" hidden></textarea>
-        <iframe class="preview" id="preview" sandbox="" title="HTML preview" hidden></iframe>
-
-        <div class="actions">
-          <button type="submit" class="primary" id="send">Send</button>
-          <button type="button" class="link" id="clear">Clear</button>
-          <span class="hint" id="count"></span>
-        </div>
-        <div id="result"></div>
-      </form>
+    <section class="list-pane" id="listPane">
+      <div class="list-toolbar">
+        <label class="check"><input type="checkbox" id="selectAll" aria-label="Select all"></label>
+        <div class="bulk" id="bulk"></div>
+        <button class="icon-btn" id="refreshBtn" title="Refresh">↻</button>
+      </div>
+      <div class="list-title" id="listTitle"></div>
+      <ul class="msg-list" id="msgList"></ul>
+      <button class="load-more" id="loadMore" hidden>Load more</button>
     </section>
 
-    <section>
-      <h2>Sent log</h2>
-      <table>
-        <colgroup><col style="width:120px"><col><col style="width:38%"><col style="width:64px"></colgroup>
-        <thead><tr><th>When</th><th>To</th><th>Subject</th><th>Status</th></tr></thead>
-        <tbody id="log"></tbody>
-      </table>
-    </section>
-  </main>
+    <main class="view-pane" id="viewPane">
+      <div class="empty-state" id="emptyState">
+        <p>No conversation selected.</p>
+        <p class="hint"><kbd>c</kbd> compose · <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>r</kbd> reply · <kbd>a</kbd> reply all · <kbd>f</kbd> forward · <kbd>e</kbd> archive · <kbd>#</kbd> trash · <kbd>s</kbd> star</p>
+      </div>
+      <div id="view"></div>
+    </main>
+  </div>
 
-  <dialog id="detail">
-    <div id="detailBody"></div>
-    <div class="actions">
-      <button type="button" class="primary" id="duplicate">Copy into composer</button>
-      <button type="button" class="link" id="closeDetail">Close</button>
-    </div>
-  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <datalist id="contacts"></datalist>
+  <input type="file" id="filePicker" multiple hidden>
+  <input type="file" id="imagePicker" accept="image/*" multiple hidden>
 
-<script>
-const $ = (id) => document.getElementById(id);
-const form = $('compose');
-let me = null;
-let openSend = null;
-
-const el = (tag, props = {}, ...children) => {
-  const n = Object.assign(document.createElement(tag), props);
-  for (const c of children) n.append(c);
-  return n;
-};
-
-async function api(path, opts = {}) {
-  const res = await fetch(path, { ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
-  const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-  if (!res.ok) throw Object.assign(new Error(data.error || `HTTP ${res.status}`), { data });
-  return data;
-}
-
-function addresses(v) { return v.split(/[,;\n]/).map((s) => s.trim()).filter(Boolean); }
-
-function updateCount() {
-  const n = new Set([...addresses($('to').value), ...addresses($('cc').value), ...addresses($('bcc').value)]).size;
-  $('count').textContent = n ? `${n} recipient${n === 1 ? '' : 's'}` : '';
-}
-['to', 'cc', 'bcc'].forEach((id) => $(id).addEventListener('input', updateCount));
-
-function showExtra(show = true) { $('extra').hidden = !show; $('extra2').hidden = !show; }
-$('toggleExtra').onclick = () => showExtra($('extra').hidden);
-
-function setTab(tab) {
-  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
-  $('text').hidden = tab !== 'text';
-  $('html').hidden = tab !== 'html';
-  $('preview').hidden = tab !== 'preview';
-  if (tab === 'preview') {
-    $('preview').srcdoc = $('html').value.trim()
-      || `<pre style="font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:12px">${
-        $('text').value.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</pre>`;
-  }
-}
-document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => setTab(b.dataset.tab));
-
-function banner(kind, text) {
-  $('result').replaceChildren(el('div', { className: `banner ${kind}`, textContent: text }));
-}
-
-$('clear').onclick = () => { form.reset(); $('result').replaceChildren(); updateCount(); setTab('text'); };
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const body = Object.fromEntries(new FormData(form));
-  const n = new Set([...addresses(body.to), ...addresses(body.cc || ''), ...addresses(body.bcc || '')]).size;
-  if (!confirm(`Send "${body.subject}" to ${n} recipient${n === 1 ? '' : 's'}?`)) return;
-
-  $('send').disabled = true;
-  $('send').textContent = 'Sending…';
-  try {
-    const r = await api('/api/send', { method: 'POST', body: JSON.stringify(body) });
-    banner('ok', `Sent. Message ID: ${r.messageId || '(none returned)'}`);
-    form.reset(); updateCount(); setTab('text');
-  } catch (err) {
-    banner('err', `${err.data?.code ? err.data.code + ': ' : ''}${err.message}`);
-  } finally {
-    $('send').disabled = false;
-    $('send').textContent = 'Send';
-    loadLog();
-  }
-});
-
-function fmtTime(iso) {
-  const d = new Date(iso);
-  const sameDay = d.toDateString() === new Date().toDateString();
-  return sameDay ? d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                 : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-
-async function loadLog() {
-  try {
-    const { sends } = await api('/api/sends?limit=100');
-    const rows = sends.map((s) => {
-      const tr = el('tr', {},
-        el('td', { textContent: fmtTime(s.created_at), title: s.created_at }),
-        el('td', { textContent: s.to_addrs, title: s.to_addrs }),
-        el('td', { textContent: s.subject, title: s.subject }),
-        el('td', {}, el('span', { className: `pill ${s.status}`, textContent: s.status })));
-      tr.onclick = () => showDetail(s.id);
-      return tr;
-    });
-    $('log').replaceChildren(...(rows.length ? rows : [el('tr', {}, el('td', { colSpan: 4, className: 'empty', textContent: 'Nothing sent yet.' }))]));
-  } catch (err) {
-    $('log').replaceChildren(el('tr', {}, el('td', { colSpan: 4, className: 'empty', textContent: `Could not load log: ${err.message}` })));
-  }
-}
-
-async function showDetail(id) {
-  const { send: s } = await api(`/api/sends/${id}`);
-  openSend = s;
-  const dl = el('dl');
-  const add = (k, v) => { if (v) dl.append(el('dt', { textContent: k }), el('dd', { textContent: v })); };
-  add('Sent', new Date(s.created_at).toLocaleString());
-  add('Status', s.status + (s.error_code ? ` (${s.error_code})` : ''));
-  add('Error', s.error_message);
-  add('By', s.sent_by);
-  add('From', s.from_addr);
-  add('To', s.to_addrs); add('Cc', s.cc_addrs); add('Bcc', s.bcc_addrs); add('Reply-To', s.reply_to);
-  add('Subject', s.subject);
-  add('Message ID', s.message_id);
-  const parts = [dl];
-  if (s.html_body) parts.push(el('label', { textContent: 'HTML' }), el('iframe', { className: 'preview', sandbox: '', srcdoc: s.html_body }));
-  if (s.text_body) parts.push(el('label', { textContent: 'Text', style: 'margin-top:10px' }), el('pre', { textContent: s.text_body }));
-  $('detailBody').replaceChildren(...parts);
-  $('detail').showModal();
-}
-
-$('closeDetail').onclick = () => $('detail').close();
-$('duplicate').onclick = () => {
-  const s = openSend; if (!s) return;
-  $('to').value = s.to_addrs || ''; $('cc').value = s.cc_addrs || ''; $('bcc').value = s.bcc_addrs || '';
-  $('replyTo').value = s.reply_to || ''; $('subject').value = s.subject || '';
-  $('text').value = s.text_body || ''; $('html').value = s.html_body || '';
-  showExtra(Boolean(s.cc_addrs || s.bcc_addrs || s.reply_to));
-  updateCount(); setTab('text'); $('result').replaceChildren(); $('detail').close();
-};
-
-(async () => {
-  try {
-    me = await api('/api/me');
-    $('who').textContent = me.email;
-    $('from').textContent = me.from.name ? `${me.from.name} <${me.from.email}>` : me.from.email;
-  } catch (err) {
-    $('from').textContent = 'Not signed in';
-  }
-  loadLog();
-})();
-</script>
+  <script src="/app.js" type="module"></script>
 </body>
 </html>
