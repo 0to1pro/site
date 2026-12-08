@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "0to1-ops",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Served at https://ops.0to1.pro, behind a Cloudflare Access application.
+  "routes": [{ "pattern": "ops.0to1.pro", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // The Worker runs before static assets so the auth check covers the UI too.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+
+  // Cloudflare Email Service. The binding may only send as roman@0to1.pro.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["roman@0to1.pro"]
+    }
+  ],
+
+  // Sent-mail log. Create it with `npx wrangler d1 create 0to1-ops`, then paste the id here.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "0to1-ops",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "vars": {
+    "FROM_EMAIL": "roman@0to1.pro",
+    "FROM_NAME": "Roman Gurovich",
+    // From Zero Trust > Access > Applications > (ops app). Example: https://yourteam.cloudflareaccess.com
+    "ACCESS_TEAM_DOMAIN": "",
+    // The Application Audience (AUD) tag of that Access application.
+    "ACCESS_AUD": ""
+  },
+
+  "observability": { "enabled": true }
+}
