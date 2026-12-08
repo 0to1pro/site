@@ -96,15 +96,22 @@ export async function storeInbound(env, raw, envelope = {}) {
 /** Workers `email` handler: store a copy, then keep delivering to the existing inbox. */
 export async function handleEmail(message, env) {
   const raw = await new Response(message.raw).arrayBuffer();
+  let stored = false;
   try {
     await storeInbound(env, raw, { from: message.from, to: message.to });
+    stored = true;
   } catch (err) {
-    // Storage problems must never lose mail: log and still forward. With nowhere to forward,
-    // fail the delivery so the sending server retries later.
     console.error('Failed to store inbound message:', err);
-    if (!env.FORWARD_TO) throw err;
   }
   if (env.FORWARD_TO) {
-    await message.forward(env.FORWARD_TO);
+    try {
+      await message.forward(env.FORWARD_TO);
+    } catch (err) {
+      // e.g. FORWARD_TO isn't a verified destination yet. The message is safe in the mailbox.
+      console.error(`Failed to forward to ${env.FORWARD_TO}:`, err);
+      if (!stored) throw err;
+    }
   }
+  // Nothing kept it: fail the delivery so the sending server retries later.
+  if (!stored && !env.FORWARD_TO) throw new Error('Could not store message');
 }
