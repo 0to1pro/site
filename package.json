@@ -1,15 +1,9 @@
 {
+  "name": "0to1",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "build": "NODE_ENV='production' webpack",
-    "start": "webpack-dev-server"
-  },
-  "devDependencies": {
-    "css-loader": "^6.8.1",
-    "file-loader": "^6.2.0",
-    "style-loader": "^3.3.3",
-    "terser-webpack-plugin": "^5.3.9",
-    "webpack": "^5.88.2",
-    "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^4.15.1"
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs"
   }
 }

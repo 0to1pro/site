@@ -1,5 +1,5 @@
 .DS_Store
+.wrangler
 node_modules
-dist/main.js
-dist/main.js.map
+dist
 env
