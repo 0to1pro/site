@@ -47,27 +47,25 @@
 <main id="main">
   <section class="wrap triangle" aria-labelledby="triangle-title">
     <div class="intro">
-      <h2 id="triangle-title">Well, fast, cheap. You used to pick two.</h2>
+      <h2 id="triangle-title">Good, fast, cheap. You used to pick two.</h2>
       <p>Anyone who has paid for software knows the old rule. Go on, try to turn on all three.</p>
     </div>
     <form class="toy" id="toy" autocomplete="off">
       <div class="switches">
-        <div>
-          <label><input type="checkbox" role="switch" name="well" checked><span>Well</span></label>
-          <p>Made by an engineer who has built for lenders, factories and retailers. AI writes a lot of the code now. I’m still the one who answers for all of it.</p>
-        </div>
-        <div>
-          <label><input type="checkbox" role="switch" name="fast" checked><span>Fast</span></label>
-          <p>You see something working early, then small releases you can react to. Phone carriers, payment approvals and your busy season still take as long as they take.</p>
-        </div>
-        <div>
-          <label><input type="checkbox" role="switch" name="cheap"><span>Cheap</span></label>
-          <p>The typing is no longer the expensive part, so the bill is smaller. It isn’t free, and the best way to keep it low is to build less.</p>
-        </div>
+        <label><input type="checkbox" role="switch" name="good" checked><span>Good</span></label>
+        <label><input type="checkbox" role="switch" name="fast" checked><span>Fast</span></label>
+        <label><input type="checkbox" role="switch" name="cheap"><span>Cheap</span></label>
       </div>
       <div class="verdict">
-        <output id="verdict" for="toy">Good and quick. Hope you have investors.</output>
+        <output id="verdict" for="toy">Good and fast, so it costs more than you can afford.</output>
         <button type="button" class="button" id="rule">Use today’s rules</button>
+      </div>
+      <div class="reasons">
+        <div>
+          <p><b>Good</b> Made by an engineer who has built for lenders, factories and retailers. AI writes a lot of the code now. I’m still the one who answers for all of it.</p>
+          <p><b>Fast</b> You see something working early, then small releases you can react to. The waiting that’s left is other companies’ paperwork: phone carriers approve your business before it can text customers, and card processors verify it before they pay you.</p>
+          <p><b>Cheap</b> Writing code used to be the expensive part. It isn’t anymore, so your bill is smaller. And we only build what earns its keep, so you don’t pay for features nobody uses.</p>
+        </div>
       </div>
     </form>
   </section>

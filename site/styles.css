@@ -78,7 +78,6 @@ p { text-wrap: pretty; }
 .switches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px clamp(28px, 4vw, 56px); }
 .switches label { display: flex; flex-direction: column; gap: 18px; width: fit-content; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .switches label span { order: -1; font-size: 1.5rem; font-weight: 750; font-variation-settings: 'CASL' 0.7; line-height: 1.1; }
-.switches p { margin-top: 20px; color: var(--soft); }
 input[role='switch'] {
   appearance: none; position: relative; width: 176px; height: 88px; margin: 0; border-radius: 44px; cursor: pointer;
   background: var(--line); transition: background-color 200ms ease;
@@ -93,6 +92,12 @@ input[role='switch']:active::after { scale: 0.95; }
 input[role='switch']:focus-visible { border-radius: 44px; }
 .verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 44px; padding: 24px 28px; border-radius: var(--radius); background: var(--mist); }
 .verdict output { flex: 1 1 18em; font-size: 1.3125rem; font-weight: 650; line-height: 1.35; min-height: 1.35em; }
+/* The reasons only show under today's rules. They open below the button so it stays put. */
+.reasons { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 200ms var(--ease-out), opacity 120ms ease, visibility 0s 200ms; }
+.today .reasons { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 280ms var(--ease-out), opacity 240ms ease 40ms, visibility 0s; }
+.reasons > div { min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(28px, 4vw, 56px); }
+.reasons p { padding-top: 32px; color: var(--soft); }
+.reasons b { display: block; margin-bottom: 4px; font-size: 1.1875rem; font-weight: 750; color: var(--ink); }
 
 /* Belief */
 .belief { background: var(--ink); color: #fff; padding-block: clamp(72px, 9vw, 128px); }
@@ -215,7 +220,8 @@ footer .button { background: var(--on); color: var(--ink); }
   .story { grid-template-columns: 1fr; }
   .switches { grid-template-columns: 1fr; gap: 28px; }
   .switches label { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
-  .switches p { margin-top: 12px; }
+  .reasons > div { grid-template-columns: 1fr; }
+  .reasons p { padding-top: 24px; }
   input[role='switch'] { width: 128px; height: 64px; border-radius: 32px; }
   input[role='switch']::before, input[role='switch']::after { top: 6px; width: 52px; height: 52px; font-size: 1.5rem; }
   input[role='switch']::after { left: 6px; }

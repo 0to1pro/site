@@ -169,30 +169,34 @@ function resized() {
   wake();
 }
 
-// ───────── Well, fast, cheap ─────────
+// ───────── Good, fast, cheap ─────────
 
 const toy = document.getElementById('toy');
 const verdict = document.getElementById('verdict');
 const rule = document.getElementById('rule');
-const names = ['well', 'fast', 'cheap'];
-let order = ['well', 'fast']; // switched on, oldest first
+const names = ['good', 'fast', 'cheap'];
+let order = ['good', 'fast']; // switched on, oldest first
 let today = false;
 
-const lines = {
-  '': 'Nothing at all. Honestly, sometimes the right call.',
-  well: 'Lovely. Late, and over budget, but lovely.',
-  fast: 'It’s here already! It’s on fire.',
-  cheap: 'You saved a fortune on something nobody uses.',
-  'well fast': 'Good and quick. Hope you have investors.',
-  'well cheap': 'Good and affordable. See you next year.',
-  'fast cheap': 'Quick and cheap. Budget for building it again.',
-  'well fast cheap': 'All three, within reason. The small print above is the reason.',
+// Under the old rules every choice goes wrong somehow.
+const oldRules = {
+  '': 'Nothing gets built, and you’re still stuck with the spreadsheet.',
+  good: 'Well made, but months late and way over budget.',
+  fast: 'Rushed out the door. It keeps breaking, and it still costs too much.',
+  cheap: 'A low price for something that shows up late and doesn’t work.',
+  'good fast': 'Good and fast, so it costs more than you can afford.',
+  'good cheap': 'Good and cheap, so you’ll be waiting forever to get it.',
+  'fast cheap': 'Fast and cheap, so it breaks and you pay to build it again.',
 };
 
 function show() {
-  for (const name of names) toy.elements[name].checked = order.includes(name);
-  verdict.textContent = lines[names.filter((n) => order.includes(n)).join(' ')];
-  rule.textContent = today ? 'Back to the old rule' : 'Use today’s rules';
+  const on = names.filter((n) => order.includes(n));
+  for (const name of names) toy.elements[name].checked = on.includes(name);
+  toy.classList.toggle('today', today);
+  if (!today) verdict.textContent = oldRules[on.join(' ')];
+  else if (on.length === 3) verdict.textContent = 'All three. The tools got dramatically better. Stop settling for two.';
+  else verdict.textContent = 'Why settle? Turn them all on.';
+  rule.textContent = today ? 'Back to the old rules' : 'Use today’s rules';
 }
 
 toy.addEventListener('change', (event) => {
@@ -209,7 +213,7 @@ toy.addEventListener('change', (event) => {
 
 rule.addEventListener('click', () => {
   today = !today;
-  order = today ? [...names] : ['well', 'fast'];
+  order = today ? [...names] : ['good', 'fast'];
   show();
 });
 toy.addEventListener('submit', (event) => event.preventDefault());
