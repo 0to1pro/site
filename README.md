@@ -4,7 +4,7 @@ The site for 0 to 1 Pro: plain HTML, CSS and JavaScript in `site/`, with no depe
 
 ```bash
 npm start       # preview at http://localhost:8080
-npm run build   # check local links, then copy site/ to dist/
+npm run build   # check local links, copy site/ to dist/, and build the field guide into dist/guide/
 ```
 
 Cloudflare Pages runs the build and publishes `dist/` on every push to `main`. Other branches get a preview URL.
@@ -15,6 +15,7 @@ Cloudflare Pages runs the build and publishes `dist/` on every push to `main`. O
 | `site/main.js` | The 0/1 portrait and the "pick two" switches |
 | `site/portrait.js` | Portrait data, generated from `scripts/source.jpg` by `scripts/portrait.py` |
 | `site/img/` | Product screenshots. The leads in Call Returner and the Tee Factory artwork are made up for this site |
+| `guide/` | The Small Business AI Field Guide at 0to1.pro/guide. Edit pages in `guide/content/`, the page list in `guide/pages.mjs`; `node guide/build.mjs` builds it alone into `guide/dist/` |
 | `ops/` | The private mail client at ops.0to1.pro, a separate Worker ([README](ops/README.md)) |
 
 A product's progress mark is `data-stage` in `index.html`, from 1 (prototype) to 4 (live).

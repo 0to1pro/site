@@ -1,0 +1,104 @@
+<p>Customers answer texts faster than email or voicemail. But before a business can text customers from a regular number, US phone carriers have to approve it, and they reject applications for small mistakes. This project gets your application right the first time.</p>
+<p class="note">Your texting app or provider (for example a business phone app, a booking system with reminders, or a provider like Twilio or Telnyx) submits the registration for you. You supply the information, and the carriers judge it. These steps apply whichever one you use.</p>
+
+<h2 id="step-1">1. Decide what you’ll text, and to whom</h2>
+<p>Carriers approve a specific use, so decide yours first. Most small businesses need the first two rows.</p>
+<div class="tablewrap"><table class="stack">
+  <thead><tr><th>Kind of text</th><th>Example</th><th>Permission you need</th></tr></thead>
+  <tbody>
+    <tr><td>Replies</td><td>Answering a customer who texted or called you</td><td>They contacted you first about that topic</td></tr>
+    <tr><td>Updates</td><td>Appointment reminders, “your order is ready”, “we’re on our way”</td><td>They gave you their number for that purpose and agreed to texts</td></tr>
+    <tr><td>Marketing</td><td>Sales, coupons, “we have openings this week”</td><td>Clear written consent to marketing texts, kept on record</td></tr>
+  </tbody>
+</table></div>
+
+<aside class="trip" id="promo-in-updates">
+  <h3>Sneaking a promotion into a reminder</h3>
+  <p>“Your appointment is tomorrow at 2. Book a second service and get 20% off!” turns an update into marketing. Marketing texts need written consent, and carriers can block traffic that doesn’t match the use you registered. Keep updates plain, and register marketing separately if you want to send it.</p>
+</aside>
+
+<h2 id="step-2">2. Pick the kind of number</h2>
+<div class="tablewrap"><table class="stack">
+  <thead><tr><th>Option</th><th>Good for</th><th>Approval</th></tr></thead>
+  <tbody>
+    <tr><td>Local number (called 10DLC)</td><td>Most businesses; looks local to customers</td><td>Register your business (“brand”) and your use (“campaign”). Review often takes about a week; plan for up to three if anything needs fixing.</td></tr>
+    <tr><td>Toll-free number</td><td>One-way updates and alerts</td><td>Toll-free verification, often faster</td></tr>
+    <tr><td>Your existing business number</td><td>Keeping the number customers already know</td><td>Possible for landlines and many internet phone numbers, not for regular cell numbers. Still needs registration.</td></tr>
+  </tbody>
+</table></div>
+
+<aside class="trip" id="personal-cell">
+  <h3>Texting customers from your personal cell</h3>
+  <p>Texting a few customers back from your own phone is normal. Sending the same message to dozens of them, or using an app that blasts texts from your cell, looks like spam to carriers. It can get your number filtered, and you have no record of who agreed to receive texts. Anything beyond one-to-one replies belongs on a registered business number.</p>
+</aside>
+
+<h2 id="step-3">3. Gather the registration details</h2>
+<ul>
+  <li><b>Legal business name and EIN</b>, exactly as on your IRS letter (CP 575, which you can download from your IRS business tax account, or a 147C).</li>
+  <li><b>Business type</b> (LLC, corporation, sole proprietor), address, website and a support email and phone.</li>
+  <li><b>No EIN?</b> Sole proprietors can register without one, using a US or Canadian cell phone (not an internet phone number) that receives a confirmation code. This path is limited to one number, one use and low volume.</li>
+</ul>
+
+<aside class="trip" id="ein-mismatch">
+  <h3>A name that doesn’t match your IRS letter</h3>
+  <p>This is the most common rejection. The registry checks your legal name and EIN against IRS records, and “Joe’s Plumbing” won’t match “Joseph Smith Plumbing LLC”. A rejection means fixing it, resubmitting and waiting again. Copy the name from the IRS letter character for character, including “LLC” and punctuation.</p>
+</aside>
+
+<h2 id="step-4">4. Write the application with ChatGPT</h2>
+<p>The application asks you to describe your use, how customers agree to texts, and sample messages. Reviewers compare all of it to your website and to what you actually send.</p>
+<pre class="prompt" data-label="Prompt: texting registration">
+Help me write a US business texting registration for [business name] ([legal name exactly as on IRS letter]). Use our business brief.
+What we'll text: [replies to customers who contact us / appointment reminders / order updates].
+How customers agree: [e.g. "they text us first", "they tick an unchecked box on our booking form at yourbusiness.com/book", "they call us and we ask if we may text them"].
+
+Write:
+1. A campaign description (2–3 sentences): who we text, why, and how often.
+2. An opt-in description: exactly how a customer agrees, where, and what they're told.
+3. The disclosure text that appears next to the opt-in checkbox on our form.
+4. Three sample messages, each starting with our business name and ending with "Reply STOP to opt out."
+5. The reply we send when someone texts HELP, and when someone texts STOP.
+No promotions, discounts or links in the samples unless we're registering marketing.
+</pre>
+
+<aside class="trip" id="pre-ticked">
+  <h3>An opt-in that isn’t really an opt-in</h3>
+  <p>A checkbox that’s already ticked, a line buried in your terms, or “by giving us your number you agree to texts” isn’t consent carriers accept. The box must start unticked and say what you’ll send, how often, that message and data rates may apply, and how to stop. Put it on a public page reviewers can open, and make sure your privacy policy has the texting section from <a href="front-door.html#step-3">project 2</a>.</p>
+</aside>
+
+<aside class="trip" id="shortened-links">
+  <h3>Public link shorteners in your messages</h3>
+  <p>Links from free shorteners like bit.ly are widely used in spam, so carriers filter messages that contain them, and registrations with them in the samples get rejected. Use your own domain in links, such as <code>yourbusiness.com/book</code>, in your samples and in real messages.</p>
+</aside>
+
+<h2 id="step-5">5. Submit, and wait without sending</h2>
+<p>Submit through your provider and note the date. While you wait, calls still work; only texting waits. Write down what to fix if you’re rejected: the reason the provider gives is usually short, and ChatGPT can help you read it against your application.</p>
+
+<aside class="trip" id="send-before-approval">
+  <h3>Sending before you’re approved</h3>
+  <p>Since February 2025, major carriers block texts from local numbers that aren’t registered. Toll-free numbers that aren’t verified have been blocked since early 2024. Messages sent early don’t arrive, and some apps still show them as “sent”. Don’t promise customers texts until your provider shows the registration as approved.</p>
+</aside>
+
+<h2 id="step-6">6. Handle STOP the way the law expects</h2>
+<ul>
+  <li>Your provider stops texts automatically when someone replies STOP, UNSUBSCRIBE, CANCEL, END or QUIT. Don’t turn that off.</li>
+  <li>Federal rules require you to honor an opt-out within 10 business days. Since November 25, 2026 a business may name STOP as its only opt-out method, if every message says so clearly. Otherwise any reasonable request counts, such as “please stop texting me”. Simplest and safest: treat plain-language requests like STOP and mark the customer as no-texts the same day. (<a href="https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls">FCC rule</a>)</li>
+  <li>Send marketing texts only between 8 a.m. and 9 p.m. in the customer’s time zone. Some states are stricter (Florida stops at 8 p.m.), so many businesses stick to 9 a.m. to 8 p.m.</li>
+  <li>Keep a record of when and how each customer agreed, and when they opted out.</li>
+</ul>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>I know which kinds of texts I’ll send, and I have the right permission for each</li>
+  <li>The legal name and EIN match my IRS letter exactly</li>
+  <li>The opt-in checkbox starts unticked and has the full disclosure</li>
+  <li>My privacy policy says mobile numbers aren’t shared for marketing</li>
+  <li>Sample messages name the business, include STOP, and match what I’ll send</li>
+  <li>No bit.ly-style links anywhere</li>
+  <li>The registration is submitted, and I’m not texting until it’s approved</li>
+  <li>Staff know to treat “stop texting me” like STOP</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>Get a developer when texts need to go out automatically from your own systems: texting back missed callers, reminders from a booking system that doesn’t send them, or two-way texting shared by a team. Talk to an attorney before sending marketing texts at any scale; class-action lawsuits over texting are common and expensive. If you’ve been rejected twice and the reason doesn’t make sense, get someone who has done registrations before.</p>
+</section>

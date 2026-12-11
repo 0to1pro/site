@@ -1,0 +1,95 @@
+<p>AI is good at the tedious half of bookkeeping: categorizing transactions, explaining a confusing line, writing the month-end checklist. It can’t fix books that are set up wrong. This project sets up QuickBooks Online so sales come in once, at the right amount, and then closes one month with AI’s help.</p>
+
+<h2 id="step-1">1. Ask your accountant three questions first</h2>
+<p>If you have an accountant or bookkeeper, a ten-minute call now saves hours later. Ask:</p>
+<ol>
+  <li>Which income and expense categories (the “chart of accounts”) should I use?</li>
+  <li>Do I need to collect sales tax, and how should it be recorded?</li>
+  <li>Should my payment app sync sales into QuickBooks, or should I record them from the bank deposits?</li>
+</ol>
+<p>If you don’t have one, ask ChatGPT to explain each question for your type of business, then confirm the answers with a professional before tax time.</p>
+
+<h2 id="step-2">2. Connect the bank and card accounts</h2>
+<p>In QuickBooks, connect every business bank account and credit card under Transactions. Choose a start date at the beginning of a month you can reconcile, and don’t go further back than your accountant suggests.</p>
+
+<aside class="trip" id="personal-mixed">
+  <h3>Personal spending in the business accounts</h3>
+  <p>If you pay personal bills from the business account, or business bills from a personal card, every one of those needs to be sorted by hand, and AI will guess wrong. Use separate accounts from now on, and mark past personal transactions as owner draws or contributions with your accountant’s help.</p>
+</aside>
+
+<h2 id="step-3">3. Pick one way in for each sale</h2>
+<p>This is where most small business books go wrong. A card sale can reach QuickBooks two ways: through an app that syncs sales from Stripe, Square or Shopify, and through the bank feed when the payout arrives. If both are on and you accept both, the sale is counted twice.</p>
+<div class="tablewrap"><table class="stack">
+  <thead><tr><th>Setup</th><th>How sales get in</th><th>What to do with the bank deposit</th></tr></thead>
+  <tbody>
+    <tr><td>Payment app connected</td><td>The app records each sale and each fee</td><td>Match the deposit to the payout the app recorded. Don’t add it as new income.</td></tr>
+    <tr><td>Bank feed only</td><td>You record the deposit as income</td><td>Split it: the full sales amount as income, and the processing fees as an expense</td></tr>
+  </tbody>
+</table></div>
+
+<aside class="trip" id="double-count">
+  <h3>The same sale counted twice</h3>
+  <p>When the payment app and the bank feed both record a sale, your income looks higher than it is, and you can end up paying tax on money you never got. In QuickBooks, a bank deposit should almost always show as a <b>match</b> to something already recorded, not as a new <b>add</b>. If you see “Add” on a payout from Stripe or Square, stop and check.</p>
+</aside>
+
+<aside class="trip" id="net-deposits">
+  <h3>Recording payouts without their fees</h3>
+  <p>Payment companies take their fees before paying you, so a day of sales arrives in the bank as a smaller deposit. If you record only the deposit, your sales are understated and you miss a deductible expense. Record the full sales amount and the fees separately.</p>
+  <div class="example"><span class="tag">Sample numbers</span>Sales $1,000.00 · processing fees $31.20 · bank deposit $968.80. Income is $1,000.00, the fee expense is $31.20.</div>
+</aside>
+
+<aside class="trip" id="sales-tax-income">
+  <h3>Counting sales tax as income</h3>
+  <p>Sales tax you collect belongs to the state. If it lands in your income account, your income is overstated and the money looks spendable. Turn on QuickBooks’ sales tax feature, or follow your accountant’s setup, so it’s held as money you owe.</p>
+</aside>
+
+<h2 id="step-4">4. Categorize with bank rules and AI</h2>
+<p>For vendors you pay every month (rent, phone, software), create a bank rule so QuickBooks suggests the category automatically. For the rest, export the uncategorized transactions to a spreadsheet, delete the account number column, and ask ChatGPT for suggestions.</p>
+<pre class="prompt" data-label="Prompt: categorize transactions">
+I'm attaching uncategorized business transactions from [month] for [business name], a [type of business]. Our expense categories are: [paste your category list].
+For each transaction, suggest a category and say how sure you are (sure / likely / guess). Put anything that might be personal, a transfer between our own accounts, a loan payment or an owner draw in a separate list for me to decide. Don't invent categories that aren't on my list.
+</pre>
+<p>Then apply the categories in QuickBooks yourself, starting with the ones marked “sure”.</p>
+
+<aside class="trip" id="auto-add">
+  <h3>Rules that file things automatically</h3>
+  <p>A bank rule set to add transactions automatically will keep filing them in the wrong place for months if you set it up wrong once, and you won’t see them in your review list. Set rules to suggest, not auto-add, until you’ve watched one work for a couple of months.</p>
+</aside>
+
+<h2 id="step-5">5. Reconcile last month</h2>
+<p>Reconciling means checking that QuickBooks agrees with your bank statement, line by line, and that the ending balances match. Open Reconcile, pick the account and month, enter the statement’s ending balance and date, and tick each transaction that appears on the statement. If it doesn’t balance, ask ChatGPT what to look for, giving it the difference and no account numbers:</p>
+<pre class="prompt" data-label="Prompt: it won't balance">
+I'm reconciling a business checking account in QuickBooks Online. The difference is [$ amount]. What are the most common causes, in order of likelihood, and how do I check each one? I use [Stripe / Square / none] for card payments.
+</pre>
+
+<h2 id="step-6">6. Lock the month and write your checklist</h2>
+<p>Once a month is reconciled, set a closing date in QuickBooks settings (under Advanced, then Accounting) with a password, so nobody changes it by accident. Then make your checklist for next month:</p>
+<pre class="prompt" data-label="Prompt: month-end checklist">
+Write a month-end bookkeeping checklist for [business name], a [type of business] using QuickBooks Online with [bank names], [payment apps] and [payroll provider, or "no payroll"]. Keep it to 10–12 steps an owner can do in an hour, in order, with what "done" looks like for each. Include checking for duplicate sales and recording payment fees.
+</pre>
+
+<aside class="trip" id="closed-period">
+  <h3>Editing a month that’s already closed</h3>
+  <p>Changing a transaction in a month you’ve reconciled, or one your accountant already used for a tax return, makes your records disagree with what you filed. That’s why the closing date matters. If something from a closed month is wrong, ask your accountant how to correct it in the current month.</p>
+</aside>
+
+<aside class="trip" id="connected-apps">
+  <h3>Apps with full access to your books</h3>
+  <p>Every app you connect to QuickBooks can usually read and change your books. Connections also break quietly when a password changes, and sales stop syncing without an error you’ll notice. Once a quarter, open the list of connected apps, remove the ones you don’t use, and check that the rest synced recently.</p>
+</aside>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>I know which categories to use and how sales tax is handled</li>
+  <li>All business bank and card accounts are connected, and personal spending is kept out</li>
+  <li>Each sales channel comes in exactly one way, with no duplicate income</li>
+  <li>Sales are recorded at the full amount, with fees as an expense</li>
+  <li>Bank rules suggest rather than auto-add</li>
+  <li>Last month is reconciled and locked with a closing date</li>
+  <li>My month-end checklist is saved where I’ll find it</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>Hire a bookkeeper or accountant for past years that were never reconciled, sales tax across several states, payroll, inventory, and anything your tax return depends on. Bring in a developer when your job, booking or ordering software needs to send invoices and payments into QuickBooks and the built-in connection doesn’t do what you need.</p>
+</section>

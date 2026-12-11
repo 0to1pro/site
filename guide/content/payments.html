@@ -1,0 +1,91 @@
+<p>Stripe takes about ten minutes to sign up for, and then it checks your business before it pays you. Most delays and frozen payouts come from small mismatches you can avoid by preparing first. This project uses Stripe; Square, PayPal and others ask for the same things.</p>
+
+<h2 id="step-1">1. Gather the paperwork first</h2>
+<div class="tablewrap"><table class="stack">
+  <thead><tr><th>You’ll need</th><th>Where to find it</th></tr></thead>
+  <tbody>
+    <tr><td>Legal business name and EIN</td><td>The IRS letter you got when the EIN was issued (CP 575). You can download a copy from your IRS business tax account, or ask the IRS for a 147C letter. Sole proprietors without an EIN use their own name and SSN or ITIN.</td></tr>
+    <tr><td>Business address and phone</td><td>A street address, the same one your paperwork uses. Stripe doesn’t accept a PO box as the business address, even if your website lists one.</td></tr>
+    <tr><td>Owner’s details</td><td>Name, date of birth, home address and SSN, even when the business has an EIN. Stripe verifies the people behind the business.</td></tr>
+    <tr><td>Business bank account</td><td>Routing and account numbers. Type them into Stripe yourself; never into a chat.</td></tr>
+    <tr><td>Website</td><td>Your site with the policies page live. A complete social media profile can stand in if you have no website.</td></tr>
+  </tbody>
+</table></div>
+
+<aside class="trip" id="name-mismatch">
+  <h3>A name that doesn’t match the IRS</h3>
+  <p>Stripe checks your legal name and EIN against IRS records. “Joe’s Plumbing” won’t match if the IRS has “Joseph Smith Plumbing LLC”. A mismatch can stop payouts until you fix it. Copy the name from the IRS letter exactly, including “LLC” or “Inc.” and punctuation. Your trade name, if different, goes in the “doing business as” field.</p>
+</aside>
+
+<h2 id="step-2">2. Check that Stripe will take your business</h2>
+<p>Every payment company has a list of businesses it won’t serve, or will serve only with extra review. Read Stripe’s <a href="https://stripe.com/legal/restricted-businesses">prohibited and restricted businesses list</a> before you sign up. Common surprises include some supplements and CBD products, firearms parts, travel bookings, some financial and credit services, adult content, and anything sold as a subscription with a free trial that’s hard to cancel.</p>
+
+<aside class="trip" id="restricted">
+  <h3>Signing up a business that’s on the list</h3>
+  <p>If your business is on the list and you sign up anyway, Stripe may approve the account at first and close it after the review, sometimes holding funds you’ve already collected for months. If you’re unsure, ask Stripe’s support before you sign up, or use a payment company that specializes in your category.</p>
+</aside>
+
+<h2 id="step-3">3. Activate the account</h2>
+<p>Sign up at <a href="https://stripe.com">stripe.com</a> with your business email and fill in the activation form. For the business description, ChatGPT can help:</p>
+<pre class="prompt" data-label="Prompt: business description">
+Using our business brief, write a 2–3 sentence description of what we sell, for a payment company's account review. Say what customers pay for, roughly what a typical payment is, whether we charge before or after the work, and how customers reach us. Plain facts, no marketing language.
+</pre>
+
+<aside class="trip" id="website-review">
+  <h3>A website that doesn’t show what you sell</h3>
+  <p>Stripe <a href="https://support.stripe.com/questions/business-website-for-account-activation-faq">reviews your website</a>. A page that says only “Coming soon”, or that doesn’t show what you sell, how to reach you and your refund policy, can lead to more questions, a delay or a closed account. Finish <a href="front-door.html#step-3">project 2’s policies page</a> first.</p>
+</aside>
+
+<h2 id="step-4">4. Set what customers see on their statement</h2>
+<p>The statement descriptor is the short name on your customer’s card statement, up to 22 characters. Set it in your Stripe settings to the name customers know you by, such as <code>JOES PLUMBING</code>, not your LLC name, and add your phone number as the support contact.</p>
+
+<aside class="trip" id="descriptor">
+  <h3>A charge customers don’t recognize</h3>
+  <p>When a customer sees “JSP HOLDINGS LLC” on their statement and doesn’t remember it, they call their bank and dispute it. Each dispute costs you a $15 fee you don’t get back, the payment is held, and contesting it costs another $15 that’s returned only if you win. That happens even if they really did buy from you. A clear descriptor prevents most of these.</p>
+</aside>
+
+<h2 id="step-5">5. Make a payment link and an invoice</h2>
+<p>For most small businesses you need two things, and neither needs a website change:</p>
+<ul>
+  <li><b>A payment link</b> for a fixed-price item (a deposit, a class, a gift card). Create it under Payment Links, then text or email the link, or print it as a QR code at the counter.</li>
+  <li><b>An invoice</b> for custom jobs. Create a template under Invoicing with your logo, payment terms and a short note.</li>
+</ul>
+<pre class="prompt" data-label="Prompt: invoice and receipt wording">
+Using our business brief, write:
+1. A one-line product description for a payment link for [item, e.g. "$100 deposit for a kitchen remodel estimate"], including whether it's refundable.
+2. A short invoice footer with our payment terms ([e.g. due in 15 days]) and how to reach us with questions.
+3. A friendly payment-reminder email for an invoice that's [7] days late. Polite, firm, no threats.
+</pre>
+
+<aside class="trip" id="card-by-text">
+  <h3>Taking card numbers by phone, text or email</h3>
+  <p>Writing down a card number a customer reads to you, or one they text or email you, puts you on the hook if it leaks, and typed-in cards carry higher fraud risk. Send a payment link or invoice instead and let the customer enter their own card.</p>
+</aside>
+
+<h2 id="step-6">6. Test it, then know when money arrives</h2>
+<ol>
+  <li>Pay your own payment link with your own card for a small amount, then refund it. Check the email receipt and the descriptor on your statement.</li>
+  <li>Look up your payout schedule in Stripe. Your first payout typically arrives 7 to 14 days after your first live payment; later ones come faster. Don’t plan payroll around the first one.</li>
+  <li>Turn on email alerts for disputes and for “action required” messages about your account.</li>
+</ol>
+
+<aside class="trip" id="ignored-dispute">
+  <h3>Ignoring a dispute email</h3>
+  <p>When a customer disputes a charge, you have a deadline to respond with evidence: the invoice, messages, photos of the finished work, your refund policy. Miss it and you lose automatically. Stripe’s current dispute fees are on its <a href="https://support.stripe.com/questions/june-2025-pricing-updates-for-disputes">pricing page</a>. Keep a folder per customer so the evidence takes five minutes to gather, and use ChatGPT to write a clear, factual response from it.</p>
+</aside>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>Legal name and EIN match my IRS letter exactly</li>
+  <li>My business isn’t on the restricted list, or I’ve confirmed with Stripe</li>
+  <li>The account is activated and payouts go to the business bank account</li>
+  <li>The statement descriptor is a name customers recognize</li>
+  <li>A payment link and an invoice template are ready</li>
+  <li>I tested a payment and a refund on my own card</li>
+  <li>Dispute and account alerts go to an inbox I read</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>Get a developer if you need to pay other people from customer payments (contractors, sellers on a marketplace), charge subscriptions with changing amounts, or connect payments to your own booking or ordering system. Talk to your accountant about sales tax on what you sell before you start charging, and to Stripe support if your account is under review and you don’t know why.</p>
+</section>

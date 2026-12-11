@@ -1,0 +1,86 @@
+<p>Everything after this project leans on two things you set up here: a ChatGPT workspace that belongs to the business, and a business brief. The brief is one page that tells ChatGPT who you are, what you sell, where you work and how you talk, so you never explain it again.</p>
+
+<h2 id="step-1">1. Set up the workspace</h2>
+<p>Use ChatGPT Business (OpenWorks businesses get three months at no cost), or another paid plan made for teams. A business workspace keeps conversations in the company’s account rather than in each person’s, and by default OpenAI doesn’t train its models on what you put in it.</p>
+<ol>
+  <li>Sign up with a business email address, such as <code>owner@yourbusiness.com</code>. Not a personal Gmail.</li>
+  <li>Invite the staff who will use it, also with their business emails.</li>
+  <li>Keep yourself as the only owner. Put a reminder in your calendar a week before any free period ends, so you decide on purpose whether to keep paying.</li>
+</ol>
+
+<aside class="trip" id="personal-accounts">
+  <h3>Staff using their own personal accounts</h3>
+  <p>When someone uses a free personal account for work, the business’s information sits in their account. It may be used to train AI models unless they’ve turned that off, and it leaves with them when they quit. Give everyone a seat in the business workspace and ask them to use only that for work.</p>
+</aside>
+
+<h2 id="rules">2. Agree on what never goes in</h2>
+<p>Print this list and put it by the computer. It applies to every AI tool, including the business workspace.</p>
+<div class="tablewrap"><table class="stack">
+  <thead><tr><th>Never paste</th><th>Why</th><th>Do this instead</th></tr></thead>
+  <tbody>
+    <tr><td>Card numbers, bank account and routing numbers</td><td>Card rules forbid storing them outside approved systems, and a leak is on you</td><td>Write “card ending 4242”</td></tr>
+    <tr><td>Social Security numbers, EINs with names, driver’s licenses</td><td>Identity theft</td><td>Leave them out; AI never needs them</td></tr>
+    <tr><td>Passwords, security codes, API keys</td><td>Anyone who reads the chat can use them</td><td>Keep them in a password manager (<a href="security.html">project 12</a>)</td></tr>
+    <tr><td>Patient or client health details</td><td>Health privacy law (HIPAA) for clinics, therapists and anyone working for them</td><td>Ask your compliance contact before using AI with any of it</td></tr>
+    <tr><td>Customer names, phones and emails</td><td>They didn’t agree to it, and you don’t need it</td><td>Replace with “Customer A”, “555-0100”</td></tr>
+  </tbody>
+</table></div>
+
+<aside class="trip" id="sensitive-data">
+  <h3>Pasting a spreadsheet with customer details</h3>
+  <p>The quickest way to break rule 1 is uploading a whole export: a customer list, a payment report, a patient schedule. Before uploading any file, open it and delete the columns AI doesn’t need. Names, phones, emails and anything with “card”, “account” or “SSN” in the header usually go.</p>
+</aside>
+
+<h2 id="step-3">3. Make a project for the business</h2>
+<p>A ChatGPT project is a folder that keeps related chats together, with files and instructions every chat in it can use. Create one called your business name. Everything in this guide happens inside it.</p>
+
+<h2 id="step-4">4. Let ChatGPT interview you for the brief</h2>
+<p>Instead of writing the brief from scratch, have ChatGPT ask you questions. Answer out loud into your phone’s dictation if typing is slow. Take about 20 minutes.</p>
+<pre class="prompt" data-label="Prompt: interview me">
+I run [business name], a [type of business] in [city]. Interview me to write a one-page business brief that I'll reuse for marketing, customer replies and forms.
+
+Ask me one question at a time, and wait for my answer. Cover:
+- What we sell, with real prices or price ranges
+- Who our customers are and where we serve them
+- Hours, how to reach us, and how people usually find us
+- What makes us different, in words a customer would use
+- Policies: deposits, cancellations, refunds, guarantees
+- How we talk: formal or casual, words we use and words we never use
+- Things we do NOT offer, so you never suggest them
+
+When you have enough, write the brief under clear headings. Mark anything you guessed with [CHECK] instead of inventing it.
+</pre>
+
+<aside class="trip" id="invented-facts">
+  <h3>A brief with invented facts</h3>
+  <p>If you leave a gap, AI fills it with something plausible: a warranty you don’t give, a service area you don’t cover, “family owned since 1998”. Every later project copies the brief, so one wrong line spreads into your website, ads and customer replies. Read it line by line and fix every <code>[CHECK]</code>.</p>
+</aside>
+
+<h2 id="step-5">5. Save the brief where every chat can see it</h2>
+<ol>
+  <li>Copy the finished brief into a document and save it as <code>Business brief.docx</code> (or a Google Doc).</li>
+  <li>Upload it to your ChatGPT project’s files.</li>
+  <li>In the project’s instructions, paste the prompt below.</li>
+</ol>
+<pre class="prompt" data-label="Project instructions">
+You work for [business name]. Always use the attached business brief as the source of truth about our services, prices, area, hours and policies. If something isn't in the brief, say you don't know and ask me. Never invent prices, guarantees, credentials or policies. Write the way the brief says we talk. Keep customer-facing text short.
+</pre>
+
+<h2 id="step-6">6. Test it like a customer would</h2>
+<p>Open a new chat in the project and ask three questions you got from real customers this week, for example “Do you service [nearby town]?” or “How much for [common job]?”. Compare the answers to what you’d say. If one is wrong, fix the brief, not the answer.</p>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>The workspace is under a business email, and I’m the only owner</li>
+  <li>Everyone who uses AI for work has a seat in it</li>
+  <li>The “never paste” list is printed and posted</li>
+  <li>The brief has no <code>[CHECK]</code> left, and every price and policy is real</li>
+  <li>The brief is uploaded and the project instructions are set</li>
+  <li>Three test questions got answers I’d stand behind</li>
+  <li>A calendar reminder is set before any free period ends</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>If you handle health records, legal files or financial accounts for clients, talk to your compliance contact or attorney before staff use AI with client information. A short written policy for staff is worth having in any business with employees.</p>
+</section>

@@ -1,0 +1,75 @@
+<p>Small businesses rarely get hacked by clever code. They get locked out of accounts someone else set up, or tricked into paying a fake invoice. This project puts every account in the business’s name, protects the important ones, and sets one rule that stops the most expensive scam.</p>
+
+<h2 id="step-1">1. List every account</h2>
+<p>Go through your last two months of bank and card statements and list every app and service you pay for. Add the free ones you use: email, Google profile, social media pages. Remove account numbers before pasting anything.</p>
+<pre class="prompt" data-label="Prompt: account inventory">
+Turn this list of services [business name] uses into a table with columns: Service, What we use it for, Login email, Who is the owner/admin, Two-step sign-in on? (yes/no/unknown), Who else has access, How it's paid. Fill in what you can from the list and leave the rest blank for me. Sort the most important first: email, domain, bank, payments, website, books, phone.
+
+[paste your list]
+</pre>
+
+<h2 id="step-2">2. Put everything in the business’s name</h2>
+<p>For each important account, check that:</p>
+<ul>
+  <li>The owner login uses a business email address you control.</li>
+  <li>You, the owner, are an admin, and there’s a second trusted admin in case you’re locked out.</li>
+  <li>Recovery phone numbers and emails are yours, not a former employee’s or web designer’s.</li>
+  <li>The domain from <a href="front-door.html#step-1">project 2</a> is registered to the business with auto-renew on.</li>
+</ul>
+
+<aside class="trip" id="recovery-ex">
+  <h3>Account recovery that goes to someone else</h3>
+  <p>If the recovery phone on your business email is an ex-employee’s, they can reset your password, and you can’t. Email is the master key, since every other account resets through it. Check its recovery options first.</p>
+</aside>
+
+<h2 id="step-3">3. Use a password manager and two-step sign-in</h2>
+<ol>
+  <li>Set up a password manager for the business, such as 1Password or Bitwarden. Give staff their own logins in it, so you can share passwords without texting them and remove access in one place.</li>
+  <li>Turn on two-step sign-in, using an authenticator app or passkey where offered, in this order: business email, bank, payment company, domain registrar, website, accounting, social media.</li>
+  <li>Save the backup codes in the password manager.</li>
+</ol>
+
+<aside class="trip" id="shared-password">
+  <h3>One password everybody knows</h3>
+  <p>A shared login for the Facebook page, the bank or the website means you can’t tell who did what, and you can’t remove one person without changing it for everyone. Give each person their own login wherever the service allows it.</p>
+</aside>
+
+<h2 id="step-4">4. Set the payment-change rule</h2>
+<p>Write this down and tell everyone who pays bills:</p>
+<div class="note"><b>We never change where we send money because of an email, text or call.</b> If a vendor, landlord or employee asks to change their bank details, we call them back at the number we already have on file, not one in the message, and confirm before paying.</div>
+
+<aside class="trip" id="invoice-fraud">
+  <h3>An email that changes where you send money</h3>
+  <p>Business email compromise is one of the costliest crimes reported to the FBI. A scammer takes over or imitates a vendor’s email and sends “our bank details have changed” just before a real invoice is due. The email looks right because it often is from the vendor’s real account. The callback rule stops it. If you’ve already paid, call your bank immediately to try to recall the transfer, then report it at <a href="https://www.ic3.gov">ic3.gov</a>.</p>
+</aside>
+
+<aside class="trip" id="voice-clone">
+  <h3>A call that sounds like someone you know</h3>
+  <p>AI can now copy a voice from a short clip. Scammers use it to call staff pretending to be the owner (“I’m in a meeting, buy gift cards and send me the codes”), or to call owners pretending to be family. Agree a code word with staff for urgent money requests, and hang up and call back on a known number.</p>
+</aside>
+
+<h2 id="step-5">5. Make an offboarding checklist</h2>
+<pre class="prompt" data-label="Prompt: offboarding">
+Using this account list, write a checklist for when an employee leaves [business name]: which accounts to remove them from, which shared passwords to change, devices and keys to collect, and automations or forwarding rules they may have set up. Order it by risk.
+
+[paste your account table, without passwords]
+</pre>
+
+<h2 id="step-6">6. Keep your own copy</h2>
+<p>Once a month, export the things you couldn’t recreate: your customer list, your booking history, your website content and photos. Save them to the business’s cloud storage. If a vendor locks you out or closes, you still have your business.</p>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>Every account is listed, with owner and admins</li>
+  <li>Important accounts use a business email, with me and one other trusted admin</li>
+  <li>Recovery phones and emails are ours</li>
+  <li>A password manager is set up, and shared passwords are gone</li>
+  <li>Two-step sign-in is on for email, bank, payments, domain and books</li>
+  <li>The payment-change rule is written down and staff know it</li>
+  <li>An offboarding checklist and monthly exports are in place</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>If you think an account has been taken over, or you’ve paid a fraudulent invoice, call your bank first, then an IT professional. Bring in an IT provider when you have more than a handful of staff or devices, handle health or financial records, or need to meet a client’s or insurer’s security requirements.</p>
+</section>

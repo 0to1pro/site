@@ -1,0 +1,77 @@
+<p>AI makes a monthly newsletter easy to write. The hard part is getting it delivered. Gmail, Yahoo and Outlook now check that mail really comes from your domain, and they quietly send everything else to spam.</p>
+
+<h2 id="step-1">1. Pick an email service for bulk mail</h2>
+<p>Use a newsletter service such as Mailchimp, Constant Contact, Kit or MailerLite, or the one built into your booking or point-of-sale system. They handle unsubscribes and bounces, and many are free for small lists.</p>
+
+<aside class="trip" id="bulk-from-gmail">
+  <h3>Sending a newsletter from your regular inbox</h3>
+  <p>Pasting 300 addresses into BCC from Gmail or Outlook looks like spam to the receiving servers. It gets your messages filtered and can get your account limited, which also stops your everyday email to customers. Send newsletters from a newsletter service, never from your personal or business inbox.</p>
+</aside>
+
+<h2 id="step-2">2. Prove the mail is yours</h2>
+<p>Your newsletter service will ask you to “authenticate” or “verify” your domain. This means adding a few records to your domain’s DNS settings, at the registrar from <a href="front-door.html#step-1">project 2</a>. There are three, and you need all of them:</p>
+<div class="tablewrap"><table class="stack">
+  <thead><tr><th>Record</th><th>What it proves</th><th>Where it comes from</th></tr></thead>
+  <tbody>
+    <tr><td>SPF</td><td>Which services may send mail for your domain</td><td>Your newsletter service gives you the text to add</td></tr>
+    <tr><td>DKIM</td><td>That the message wasn’t changed on the way</td><td>Your newsletter service gives you the record</td></tr>
+    <tr><td>DMARC</td><td>What to do with mail that fails the other two</td><td>You add it yourself; start with <code>v=DMARC1; p=none;</code></td></tr>
+  </tbody>
+</table></div>
+<p>Copy each record exactly. If the DNS screen confuses you, paste a screenshot into ChatGPT with the instructions from your newsletter service and ask where each value goes. Remove any personal details from the screenshot first.</p>
+
+<aside class="trip" id="two-spf">
+  <h3>Two SPF records</h3>
+  <p>Your domain can have only one SPF record. If you add a second one for your newsletter service, both stop working, and your everyday email can start failing too. If one already exists (it starts with <code>v=spf1</code>), add the new service to it instead. Ask ChatGPT: “Here is my current SPF record and the one my newsletter service wants. Combine them into one.”</p>
+</aside>
+
+<aside class="trip" id="gmail-rules">
+  <h3>Skipping DMARC because the service didn’t ask for it</h3>
+  <p>Since 2024, Gmail and Yahoo require every sender to authenticate, and require large senders (close to 5,000 messages a day to Gmail) to have SPF, DKIM, DMARC, one-click unsubscribe, and a spam-complaint rate kept under 0.1% and never reaching 0.3%. Gmail has been rejecting more non-compliant mail since late 2025. Even if you’re far below that, mail without DMARC is more likely to land in spam. Since May 2025, Outlook.com sends mail from large senders without SPF, DKIM and DMARC to Junk. (<a href="https://support.google.com/a/answer/81126">Google’s sender guidelines</a>)</p>
+</aside>
+
+<h2 id="step-3">3. Build the list the right way</h2>
+<p>Only email people who gave you their address and expect to hear from you: customers, people who signed up on your website or at the counter. Import them into the newsletter service, with a note of where each one came from.</p>
+
+<aside class="trip" id="bought-list">
+  <h3>Buying or scraping a list</h3>
+  <p>Purchased lists are full of old and trap addresses that providers use to catch spammers. A single send can get your domain marked as spam for months, which also hurts your everyday email. It isn’t worth it at any price.</p>
+</aside>
+
+<h2 id="step-4">4. Write the newsletter</h2>
+<pre class="prompt" data-label="Prompt: newsletter">
+Write this month's customer email for [business name] using our business brief.
+Topic: [what's new: seasonal tip, new service, holiday hours, a job we're proud of].
+- Subject line under 50 characters, no ALL CAPS or "FREE!!!"
+- Under 200 words, one main point, one clear link: [link]
+- Sound like the owner talking to a regular customer
+- End with our name, address and a line saying how they joined the list
+Give me three subject lines to choose from.
+</pre>
+
+<aside class="trip" id="can-spam">
+  <h3>No address or unsubscribe link</h3>
+  <p>The federal CAN-SPAM Act requires marketing email to include a valid postal address (a PO box or private mailbox works) and a clear way to opt out, which you must honor within 10 business days. Newsletter services add both automatically, but only if you fill in your address in the account settings. The maximum penalty is $53,088 per email. (<a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">FTC guide</a>)</p>
+</aside>
+
+<h2 id="step-5">5. Test before you send</h2>
+<ol>
+  <li>Send a test to a Gmail address and an Outlook address you own.</li>
+  <li>Check it arrived in the inbox, not spam or promotions-only, and that links work.</li>
+  <li>In Gmail, open the message, choose “Show original”, and check that SPF, DKIM and DMARC all say PASS.</li>
+</ol>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>Newsletters go out from a newsletter service, not my inbox</li>
+  <li>SPF, DKIM and DMARC are set, with only one SPF record</li>
+  <li>“Show original” in Gmail shows PASS for all three</li>
+  <li>Everyone on the list gave us their address</li>
+  <li>The footer has our postal address and an unsubscribe link</li>
+  <li>The first newsletter is written, tested and scheduled</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>Get help if your everyday email starts bouncing after a DNS change, if several services send mail for your domain (booking system, invoices, website forms), or if you plan to send more than a few thousand messages a week. Those setups need DMARC moved from monitoring to enforcement carefully, and mistakes there block your own mail.</p>
+</section>

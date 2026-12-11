@@ -1,0 +1,60 @@
+<p>If you copy the same information from one app to another every day, such as a website form into a spreadsheet, or a new booking into your calendar and a welcome email, an automation can do it. Tools like Zapier and Make connect apps without code, and AI can plan the steps with you. The trap is that automations break quietly.</p>
+
+<h2 id="step-1">1. Find the hour worth saving</h2>
+<pre class="prompt" data-label="Prompt: find the task">
+I run [business name]. Here are tasks where I copy information between apps by hand: [list them, e.g. "copy website contact form into my lead spreadsheet", "add new Square customers to Mailchimp"]. For each, estimate time per week, and rank them by time saved versus risk if the automation fails. Recommend one to automate first, and say why.
+</pre>
+<p>Pick a task with a clear start (“when a form is submitted”) and a clear end (“a row is added and I get an email”). Avoid anything that sends money or texts customers for your first automation.</p>
+
+<h2 id="step-2">2. Check for a built-in connection first</h2>
+<p>Many apps already connect to each other: your booking app may already add customers to your newsletter service. Look in each app’s settings under Integrations or Apps before building anything. A built-in connection is supported by the vendor and usually more reliable.</p>
+
+<h2 id="step-3">3. Plan it, then build it</h2>
+<pre class="prompt" data-label="Prompt: plan the automation">
+Help me build this in [Zapier / Make]: when [trigger, e.g. "a new submission arrives in my Squarespace contact form"], then [steps, e.g. "add a row to my Google Sheet 'Leads' and email me a summary"]. List the steps as the tool names them, what each field should map to, and how to test it without bothering real customers. Tell me what happens if a step fails.
+</pre>
+<p>Sign up for the automation tool with the business email, connect the apps with a business admin login, and build it step by step. Test with fake entries (“Test Customer, 555-0100”) and delete them after.</p>
+
+<aside class="trip" id="runs-twice">
+  <h3>An automation that runs twice, or forever</h3>
+  <p>If step 3 changes something that is also the trigger for step 1, the automation can trigger itself in a loop, sending dozens of emails or creating hundreds of rows. Retries after an error can also create duplicates. Test with one entry, watch the result, and turn the automation off before you edit it.</p>
+</aside>
+
+<h2 id="step-4">4. Make failures loud</h2>
+<p>Turn on error notifications in the automation tool and send them to an inbox you read. Then break it on purpose: disconnect one app or change a column name, submit a test, and confirm the alert arrives.</p>
+
+<aside class="trip" id="silent-failure">
+  <h3>An automation that stops without telling you</h3>
+  <p>Connections between apps expire when someone changes a password, leaves the company, or when a vendor changes something. The automation stops, leads stop arriving in your sheet, and nobody notices for weeks. Error alerts plus a glance at the run history each month prevent this.</p>
+</aside>
+
+<aside class="trip" id="employee-account">
+  <h3>Automations built on an employee’s account</h3>
+  <p>When the person who built an automation used their own login, the automation stops the day their account is closed. Build everything with a business admin account, and write down what each automation does.</p>
+</aside>
+
+<h2 id="step-5">5. Write it down</h2>
+<pre class="prompt" data-label="Prompt: how it works">
+Write a one-page note about this automation for whoever looks after it next: what it does, which apps and accounts it uses (no passwords), what triggers it, where errors are sent, how to turn it off, and how to test it. Here's the setup: [paste or describe the steps].
+</pre>
+<p>Save it in a shared folder with a list of all your automations.</p>
+
+<aside class="trip" id="task-costs">
+  <h3>A bill that grows with your business</h3>
+  <p>Automation tools charge by the number of tasks or runs. A busy month, a loop, or an automation that checks every few minutes can move you to a higher plan automatically. Check your usage after the first week and set a usage alert if the tool offers one.</p>
+</aside>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>I picked one task with a clear start and end, not involving money or texts</li>
+  <li>I checked for a built-in connection first</li>
+  <li>It’s built on a business account, tested with fake entries</li>
+  <li>Error alerts reach me, and I tested them by breaking it</li>
+  <li>A one-page note explains how it works and how to turn it off</li>
+  <li>I’ve checked my usage after the first week</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>Get a developer when an automation moves money, texts customers, or touches health or financial records; when the business would stop if it broke; when you’re paying for thousands of runs a month; or when an app you depend on has no connection to the others. At that point a small custom integration is often cheaper and sturdier.</p>
+</section>

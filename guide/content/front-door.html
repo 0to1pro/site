@@ -1,0 +1,68 @@
+<p>Your Google listing and website are the first thing customers see. They’re also what Stripe and the phone carriers check before they approve you, in projects 4 and 6. Getting them right now saves a rejection later.</p>
+
+<h2 id="step-1">1. Make sure you control the website</h2>
+<p>Before you change anything, find out who owns the pieces. You need to be able to sign in to each of these yourself:</p>
+<ul>
+  <li><b>The domain</b> (yourbusiness.com), at the registrar where it’s paid for, such as GoDaddy, Squarespace Domains, Namecheap or Cloudflare.</li>
+  <li><b>The website</b>, at Squarespace, Wix, WordPress, Shopify or wherever it’s built.</li>
+  <li><b>Your Google Business Profile</b>, at <a href="https://business.google.com">business.google.com</a>.</li>
+</ul>
+
+<aside class="trip" id="domain-owner">
+  <h3>Someone else owns your domain</h3>
+  <p>It’s common for a web designer, a former employee or a relative to have registered the domain under their own account. If they stop paying or stop answering, your website and your email go down, and you can’t prove the name is yours. Ask them to transfer it to an account in the business’s name now, while everyone’s on good terms. <a href="security.html#step-2">Project 12</a> has the checklist.</p>
+</aside>
+
+<h2 id="step-2">2. Clean up your Google Business Profile</h2>
+<p>Open your profile and check every field against your business brief: name, category, hours (including holidays), phone, website, service area and services. Then let ChatGPT write the description.</p>
+<pre class="prompt" data-label="Prompt: Google description">
+Using our business brief, write a Google Business Profile description, under 750 characters. Plain language, no hype, no ALL CAPS, no phone numbers or links in the text. Mention our main services and the area we serve. Don't mention anything that isn't in the brief.
+</pre>
+
+<aside class="trip" id="keyword-name">
+  <h3>Extra words in your business name</h3>
+  <p>“Joe’s Plumbing” is your name. “Joe’s Plumbing – 24/7 Emergency Plumber Oakland” adds information that isn’t part of your name. Google doesn’t allow taglines, services, locations or phone numbers in the name field, and can <a href="https://support.google.com/business/answer/3038177">suspend the profile</a>, which takes you off Maps until an appeal goes through. Use your real name exactly as it appears on your sign and paperwork, and put the rest in the description and services.</p>
+</aside>
+
+<h2 id="step-3">3. Write the policies page</h2>
+<p>Payment companies and phone carriers review your website before approving you. They look for a way to contact you, what you sell and what it costs, and your refund and privacy policies. One page covering all of it is enough for most small businesses.</p>
+<pre class="prompt" data-label="Prompt: policies page">
+Using our business brief, draft a "Policies" page for our website with these sections:
+1. Contact: business legal name [legal name exactly as on IRS/state paperwork], mailing address [address or PO box], phone, email, hours.
+2. What we sell and how pricing works.
+3. Payments, deposits and cancellations.
+4. Refunds and returns: [describe your real policy, e.g. "full refund within 14 days if work hasn't started"].
+5. Privacy: what customer information we collect, why, how long we keep it, and that we don't sell it.
+6. Text messages: if customers give us their mobile number, we text them only about [their appointments / their orders / replies to their questions]. Message frequency varies, message and data rates may apply, reply STOP to opt out and HELP for help. Mobile numbers and text messaging consent are never shared with or sold to third parties for marketing.
+
+Plain English, short paragraphs. Mark anything you're unsure of with [CHECK]. Add a note at the top that this is a draft for our attorney to review.
+</pre>
+<p>Publish it at an address like <code>yourbusiness.com/policies</code> and link it from your site’s footer.</p>
+
+<aside class="trip" id="policy-you-dont-follow">
+  <h3>A policy you don’t actually follow</h3>
+  <p>An AI-written refund policy often sounds more generous than yours, like “100% satisfaction guaranteed”. Customers can hold you to what your website promises, and payment companies side with the customer in disputes when your own policy says they’re right. Write down what you really do, even if it’s strict.</p>
+</aside>
+
+<aside class="trip" id="no-sms-section">
+  <h3>No texting section in your privacy policy</h3>
+  <p>Carrier reviewers read your privacy policy when you register to text customers. If it doesn’t say you won’t share mobile numbers and consent for marketing, they commonly reject the application, and you wait again after you fix it. The prompt above includes that section; keep it even if you don’t text customers yet.</p>
+</aside>
+
+<h2 id="step-4">4. Match your details everywhere</h2>
+<p>Your legal name, address and phone should read the same on your website, your Google profile, your IRS paperwork and, later, your Stripe and texting registrations. Reviewers compare them. Write the exact versions in your business brief so every project uses the same ones.</p>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>I can sign in to the domain registrar, the website and the Google profile myself</li>
+  <li>The domain is registered to the business, with auto-renew on</li>
+  <li>The Google profile uses our real name and has current hours, services and area</li>
+  <li>The policies page is live, linked in the footer, and describes what we really do</li>
+  <li>It includes contact details, refunds, privacy and the texting section</li>
+  <li>Legal name, address and phone match everywhere</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>Have an attorney review the policies page if you take deposits, sell subscriptions, offer guarantees, or collect sensitive information. If a former web designer won’t hand over your domain, an attorney’s letter usually settles it; your registrar also has a dispute process.</p>
+</section>

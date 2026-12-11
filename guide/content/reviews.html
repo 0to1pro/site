@@ -1,0 +1,71 @@
+<p>You probably answer the same ten questions every week, by text, email and phone. This project turns your best answers into a library you and your staff can paste from, and sets up a review request you send to every customer, the way Google and the FTC allow.</p>
+
+<h2 id="step-1">1. Collect the questions</h2>
+<p>Go through your last few weeks of texts, emails, website messages and social media messages. Copy 20 or so customer questions into a document. Replace names, phone numbers, addresses and anything personal with placeholders like “Customer A”.</p>
+
+<h2 id="step-2">2. Turn them into a reply library</h2>
+<pre class="prompt" data-label="Prompt: reply library">
+Here are real customer questions for [business name], with personal details removed. Using our business brief:
+1. Group them into the 8–12 questions we get most.
+2. For each, write a reply under 60 words that I can paste into a text or email. Sound like us. Include a link where it helps: [website pages].
+3. Mark any answer that depends on information not in the brief with [CHECK], and don't guess prices, timing or policies.
+
+[paste the questions]
+</pre>
+
+<aside class="trip" id="reply-invents">
+  <h3>A reply that promises what you don’t offer</h3>
+  <p>An AI reply can quietly add “same-day service”, a discount or a guarantee. Once a customer has it in writing, they’ll expect it. Read each reply as if you’ll be held to it, because you will be.</p>
+</aside>
+
+<h2 id="step-3">3. Put the replies where you type</h2>
+<ul>
+  <li><b>On your phone</b>: save each as a text replacement (iPhone: Settings, General, Keyboard, Text Replacement; Android: your keyboard’s dictionary or clipboard), so typing <code>;hrs</code> expands into your hours reply.</li>
+  <li><b>In Gmail or Outlook</b>: save them as templates.</li>
+  <li><b>In your booking or messaging app</b>: most have saved replies.</li>
+</ul>
+
+<h2 id="step-4">4. Ask every customer for a review</h2>
+<p>Find your review link in your Google Business Profile (look for “Ask for reviews” or “Get more reviews”). Then write one request you send after every job or sale, to every customer.</p>
+<pre class="prompt" data-label="Prompt: review request">
+Write a short review request for [business name] that I'll send to every customer after [a job / a visit / an order], by [text / email]. Thank them, ask for an honest review, include the link [review link], and keep it under 40 words. Don't offer anything in return and don't ask only if they were happy.
+</pre>
+
+<aside class="trip" id="review-gating">
+  <h3>Asking only happy customers</h3>
+  <p>A message that says “Happy with us? Leave a review! Not happy? Contact us first” is called review gating. Google’s rules forbid selectively asking for positive reviews, and the FTC’s guidance says the same. Send the same request to everyone, and handle complaints separately.</p>
+</aside>
+
+<aside class="trip" id="review-incentives">
+  <h3>Paying for good reviews, or writing them yourself</h3>
+  <p>The FTC’s rule on reviews, in force since October 2024, bans fake reviews (including AI-written ones posing as customers), buying fake reviews, offering a reward for a positive review, and undisclosed reviews from staff or family. Penalties can reach $53,088 per violation. Google also forbids offering anything in exchange for a review. No discounts, entries or gifts for reviews. (<a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">FTC rule</a>, <a href="https://support.google.com/contributionpolicy/answer/7400114">Google policy</a>)</p>
+</aside>
+
+<h2 id="step-5">5. Answer reviews, including the bad ones</h2>
+<pre class="prompt" data-label="Prompt: reply to a review">
+Draft a public reply to this review of [business name]. Thank them, take responsibility for what's fair, don't argue, and offer to talk directly at [phone or email]. Under 80 words. Don't mention any details about the customer or their job that they didn't put in the review themselves.
+
+[paste the review]
+</pre>
+
+<aside class="trip" id="reply-privacy">
+  <h3>Revealing private details in a reply</h3>
+  <p>“As you know, you missed two payments” or “your dog’s treatment was complicated” in a public reply exposes the customer. For clinics, dentists, therapists and vets, it can also break health privacy rules. Reply in general terms and take the details offline.</p>
+</aside>
+
+<h2 id="step-6">6. If you add a chat box to your website</h2>
+<p>Website chat assistants can answer the library’s questions around the clock. If you try one, load it with only your business brief and reply library, and test it with the hardest questions from step 1 before customers see it. The same rule as answering bots in <a href="phone.html#bot-promises">project 7</a> applies: you’re responsible for what it says.</p>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>20 real questions, with personal details removed, are turned into replies</li>
+  <li>Every reply is checked, with no <code>[CHECK]</code> left</li>
+  <li>The replies are saved where I and my staff type</li>
+  <li>The same review request goes to every customer, with nothing offered in return</li>
+  <li>I’ve replied to recent reviews without revealing private details</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>Talk to an attorney about a review you believe is fake or defamatory before you respond to it or threaten the reviewer; unfounded threats can themselves break the FTC rule. Get a developer when you want review requests sent automatically after each job from your booking or job software.</p>
+</section>

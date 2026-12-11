@@ -1,5 +1,6 @@
 // The site is plain HTML, CSS and JS, so building it means copying site/ to dist/,
-// the folder Cloudflare Pages publishes.
+// the folder Cloudflare Pages publishes. The field guide is generated from guide/ into dist/guide/.
+import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -21,4 +22,5 @@ if (missing.length) {
 
 rmSync(dist, { recursive: true, force: true });
 cpSync(site, dist, { recursive: true });
+execFileSync(process.execPath, [fileURLToPath(new URL('../guide/build.mjs', import.meta.url)), dist + 'guide'], { stdio: 'inherit' });
 console.log('Built dist/');

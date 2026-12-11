@@ -1,0 +1,68 @@
+<p>Most small businesses run on a spreadsheet: jobs, inventory, orders, schedules. AI can clean it up, write the formulas you never learned, and give you a weekly summary. But it can also produce a total that looks right and isn’t. This project builds a tracker you can trust.</p>
+
+<h2 id="step-1">1. Make a copy and clean it up</h2>
+<p>Work on a copy, not the real sheet. Then make it tidy enough that formulas, and AI, can read it:</p>
+<ul>
+  <li>One header row at the top, one row per thing (job, order, item).</li>
+  <li>No merged cells, blank rows or totals in the middle of the data.</li>
+  <li>Dates as dates, amounts as numbers. “$1,200 (paid)” should be two columns: an amount and a status.</li>
+  <li>Delete columns with names, phones, emails or account numbers from any copy you’ll upload.</li>
+</ul>
+
+<h2 id="step-2">2. Ask AI what’s wrong with it</h2>
+<p>Upload the cleaned copy to your ChatGPT project.</p>
+<pre class="prompt" data-label="Prompt: review my sheet">
+This is the spreadsheet [business name] uses to track [jobs / inventory / orders]. Describe what each column holds, then list problems that would break formulas or summaries: mixed formats, typos in categories, missing values, duplicates, dates stored as text. Don't fix anything yet; tell me what you found and how many rows each problem affects.
+</pre>
+<p>Fix the problems in your copy yourself, or ask ChatGPT for a cleaned file and compare it against the original.</p>
+
+<h2 id="step-3">3. Build the summary with formulas you understand</h2>
+<pre class="prompt" data-label="Prompt: summary tab">
+I use [Google Sheets / Excel]. My data is on a tab called [Data] with columns [list them]. Write formulas for a Summary tab showing:
+- [this week's revenue, jobs completed, average job size]
+- [items below reorder level / unpaid invoices over 30 days / jobs by type]
+For each formula, explain in one sentence what it does, and tell me a row I can check by hand to prove it's right.
+</pre>
+
+<aside class="trip" id="wrong-formula">
+  <h3>A formula that looks right but isn’t</h3>
+  <p>AI-written formulas often point at the wrong range, stop at row 100 when you have 140, or count a category spelled two ways as two. The result still looks like a sensible number. Check every formula against a few rows you add up by hand, and again after you add new rows.</p>
+</aside>
+
+<h2 id="step-4">4. Add a chart and three numbers</h2>
+<p>A dashboard is a summary you can read in ten seconds. Pick the three numbers you’d want to know every Monday, put them at the top of the Summary tab in large type, and add one chart, such as revenue by week. Ask ChatGPT how to make the chart in your spreadsheet app if you haven’t before.</p>
+
+<h2 id="step-5">5. Get a weekly summary from AI</h2>
+<pre class="prompt" data-label="Prompt: weekly summary">
+Attached is this week's export of our [tracker]. Write a 5-line summary for me: totals compared with last week, anything unusual, and one thing I should act on. Show the totals you calculated so I can check them against my Summary tab.
+</pre>
+
+<aside class="trip" id="ai-math">
+  <h3>Trusting AI’s totals without checking</h3>
+  <p>When ChatGPT analyzes a file it usually runs real calculations, but it can still read the wrong column, skip rows or misread dates. Ask it to show its totals, compare them with your spreadsheet’s, and never send a figure to your accountant, lender or staff that you haven’t checked.</p>
+</aside>
+
+<aside class="trip" id="anyone-with-link">
+  <h3>A sheet anyone with the link can open</h3>
+  <p>“Anyone with the link can view” is convenient and permanent: the link ends up in old emails and chats, and anyone who finds it can read your customer list or prices. Share with named people instead, and check sharing on your existing sheets.</p>
+</aside>
+
+<aside class="trip" id="many-copies">
+  <h3>Three copies of the same sheet</h3>
+  <p>Once there’s “Inventory”, “Inventory (2)” and “Inventory FINAL”, nobody knows which one is true. Keep one live sheet, rename or delete the rest, and give everyone the same link.</p>
+</aside>
+
+<h2 id="check">Check your work</h2>
+<ul class="check">
+  <li>The sheet has one header row, one row per item, and clean dates and numbers</li>
+  <li>Uploaded copies have no personal or account details</li>
+  <li>Each summary formula is checked against rows I added up by hand</li>
+  <li>The three Monday numbers and a chart are at the top</li>
+  <li>The weekly AI summary shows totals that match my sheet</li>
+  <li>The sheet is shared only with named people, and there’s one live copy</li>
+</ul>
+
+<section class="help">
+  <h2 id="help">When to bring in help</h2>
+  <p>A spreadsheet has outgrown itself when several people edit it at once and overwrite each other, when it’s the only record of money or inventory, or when you’re copying data into it from other systems every day. That’s when a small database or app built for your process pays for itself.</p>
+</section>
