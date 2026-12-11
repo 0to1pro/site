@@ -224,7 +224,6 @@ const oldRules = {
 function show() {
   const on = names.filter((n) => order.includes(n));
   for (const name of names) toy.elements[name].checked = on.includes(name);
-  toy.classList.toggle('today', today);
   if (!today) verdict.textContent = oldRules[on.join(' ')];
   else if (on.length === 3) verdict.textContent = 'All three. The tools got dramatically better. Stop settling for two.';
   else verdict.textContent = 'Why settle? Turn them all on.';
