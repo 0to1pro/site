@@ -95,9 +95,43 @@ input[role='switch']:focus-visible { border-radius: 44px; }
 .verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 44px; padding: 24px 28px; border-radius: var(--radius); background: var(--mist); }
 .verdict output { flex: 1 1 18em; font-size: 1.3125rem; font-weight: 650; line-height: 1.35; min-height: 1.35em; }
 /* The new rules are always on the page, so someone who scrolls past the toy still reads them */
-.reasons { margin-top: clamp(56px, 7vw, 88px); }
 .reasons h3 { font-size: clamp(1.6rem, 2.4vw, 2rem); }
-.reasons > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(28px, 4vw, 56px); }
+.reasons-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+/* The new rules start dim. They come up on hover (with a mouse), on a tap, or with the button. */
+.reasons { position: relative; }
+.reasons h3, .reasons > div:last-child { opacity: 0.25; transition: opacity 240ms var(--ease-out); }
+.reasons.shown h3, .reasons.shown > div:last-child, .today .reasons h3, .today .reasons > div:last-child { opacity: 1; }
+.peek { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 20px; background: var(--on); font-size: 0.9375rem; font-weight: 650; transition: opacity 160ms ease; }
+.peek svg { fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.peek .tap { fill: none; stroke: var(--ink); stroke-width: 2; }
+.peek .tap circle:first-child { fill: var(--ink); }
+.peek > span { display: contents; }
+.peek .hover { display: none; }
+/* A hand-drawn note with a dotted arrow up to the button */
+.nudge { position: absolute; font-size: 1.125rem; font-weight: 700; font-variation-settings: 'CASL' 1; white-space: nowrap; transition: opacity 160ms ease; }
+.nudge svg { position: absolute; bottom: calc(100% - 4px); fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.nudge .dots { stroke-dasharray: 0 8; }
+.reasons.shown :is(.peek, .nudge), .today .reasons :is(.peek, .nudge) { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .peek .hover { display: contents; }
+  .peek .touch { display: none; }
+  .reasons:hover h3, .reasons:hover > div:last-child { opacity: 1; }
+  .reasons:hover :is(.peek, .nudge) { opacity: 0; }
+}
+/* Wide screens: the button is on the right, so the note sits at the end of the heading row */
+@media (min-width: 641px) {
+  .reasons { margin-top: 88px; }
+  .reasons-head { padding-right: 220px; min-height: 2.75rem; }
+  .nudge { top: 0.6rem; right: 0; }
+  .nudge svg { right: 104px; }
+}
+/* Phones: the button is on the left, so the note sits above the heading, under it */
+@media (max-width: 640px) {
+  .reasons { margin-top: 112px; }
+  .nudge { bottom: calc(100% + 8px); left: 0; }
+  .nudge svg { left: 6px; }
+}
+.reasons > div:last-child { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(28px, 4vw, 56px); }
 .reasons p { padding-top: 24px; color: var(--soft); }
 .reasons b { display: block; margin-bottom: 4px; font-size: 1.1875rem; font-weight: 750; color: var(--ink); }
 
@@ -222,7 +256,7 @@ footer .button { background: var(--on); color: var(--ink); }
   .story { grid-template-columns: 1fr; }
   .switches { grid-template-columns: 1fr; gap: 28px; }
   .switches label { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
-  .reasons > div { grid-template-columns: 1fr; }
+  .reasons > div:last-child { grid-template-columns: 1fr; }
   .reasons p { padding-top: 20px; }
   input[role='switch'] { width: 128px; height: 64px; border-radius: 32px; }
   input[role='switch']::before, input[role='switch']::after { top: 6px; width: 52px; height: 52px; font-size: 1.5rem; }

@@ -227,6 +227,7 @@ function show() {
   if (!today) verdict.textContent = oldRules[on.join(' ')];
   else if (on.length === 3) verdict.textContent = 'All three. The tools got dramatically better. Stop settling for two.';
   else verdict.textContent = 'Why settle? Turn them all on.';
+  toy.closest('section').classList.toggle('today', today);
   rule.textContent = today ? 'Back to the old rules' : 'Use today’s rules';
 }
 
@@ -242,9 +243,14 @@ toy.addEventListener('change', (event) => {
   } else show();
 });
 
+// A tap (or click) on the dim new rules brings them up until you go back to the old rules.
+const reasons = document.querySelector('.reasons');
+reasons.addEventListener('click', () => reasons.classList.add('shown'));
+
 rule.addEventListener('click', () => {
   today = !today;
   order = today ? [...names] : ['good', 'fast'];
+  if (!today) reasons.classList.remove('shown');
   show();
 });
 toy.addEventListener('submit', (event) => event.preventDefault());
