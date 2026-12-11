@@ -83,10 +83,13 @@ const out = {};
 
 pages.forEach((p, i) => {
   let body = fill(raw[p.slug]);
+  // The home page's hero is a full-width band above the sidebar and text, not part of the article.
+  let band = '';
+  if (p.slug === 'index') { const m = body.match(/<section class="hero">([\s\S]*?)<\/section>/); if (m) { band = `<section class="hero"><div class="heroin">${m[1]}</div></section>`; body = body.replace(m[0], ''); } }
   let intro = '';
   if (p.n) { const m = body.match(/^\s*<p>([\s\S]*?)<\/p>/); if (m) { intro = `<p class="intro">${m[1]}</p>`; body = body.slice(m[0].length); } }
   const head = p.n ? projectHead(p).replace('<dl class="facts">', intro + '\n  <dl class="facts">') : '';
-  const full = head + body;
+  const full = band + head + body;
   ids[p.slug] = new Set(["main", ...[...full.matchAll(/\sid="([\w-]+)"/g)].map((m) => m[1])]);
 
   const h2s = [...full.matchAll(/<h2 id="([\w-]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], t: strip(m[2]) }));
@@ -125,6 +128,7 @@ pages.forEach((p, i) => {
   <button class="searchbtn" type="button" aria-haspopup="dialog"><span>Search</span><kbd>/</kbd></button>
   <button class="menubtn" type="button" aria-expanded="false" aria-controls="side">Menu</button>
 </header>
+${band}
 <div class="shell">
   <nav class="side" id="side" aria-label="Guide">${sideNav(p.slug)}</nav>
   <main id="main">
