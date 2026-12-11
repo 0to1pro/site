@@ -217,7 +217,7 @@ footer .button { background: var(--on); color: var(--ink); }
 
 @media (max-width: 640px) {
   .top { padding-block: 18px 6px; flex-wrap: wrap; }
-  .top nav { gap: 10px; font-size: clamp(0.875rem, 4vw, 1rem); width: 100%; justify-content: space-between; }
+  .top nav { flex-wrap: wrap; gap: 0 22px; width: 100%; }
   .pitch p { margin-top: 20px; font-size: 1.125rem; }
   .story { grid-template-columns: 1fr; }
   .switches { grid-template-columns: 1fr; gap: 28px; }

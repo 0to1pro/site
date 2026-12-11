@@ -12,7 +12,8 @@ const missing = [];
 for (const page of ['index.html', '404.html']) {
   const html = readFileSync(site + page, 'utf8');
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
-    if (url !== '/' && !existsSync(site + url.slice(1))) missing.push(`${page}: ${url}`);
+    // /guide/ is generated from guide/ below, so it isn't in site/
+    if (url !== '/' && url !== '/guide/' && !existsSync(site + url.slice(1))) missing.push(`${page}: ${url}`);
   }
 }
 if (missing.length) {
