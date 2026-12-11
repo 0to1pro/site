@@ -128,8 +128,12 @@ let introStart = null;
 function tick(now) {
   if (!introDone && introStart === null) introStart = now;
   const busy = paint(now, introDone ? null : introStart);
-  if (!busy) introDone = true;
+  if (!busy) finishIntro();
   frame = busy ? requestAnimationFrame(tick) : 0;
+}
+function finishIntro() {
+  introDone = true;
+  for (const logo of logos) logo.classList.remove('off');
 }
 const wake = () => { frame ||= requestAnimationFrame(tick); };
 
@@ -164,9 +168,37 @@ function resized() {
   if (innerWidth === lastWidth && canvas.clientHeight === lastHeight) return;
   lastWidth = innerWidth;
   lastHeight = canvas.clientHeight;
-  introDone = true;
+  finishIntro();
   layout();
   wake();
+}
+
+// ───────── The logo: switch it off and Roman goes back to zeros, then on again ─────────
+
+const logos = document.querySelectorAll('.logo');
+function replay() {
+  if (!introDone || logos[0].classList.contains('off')) return;
+  for (const logo of logos) logo.classList.add('off');
+  if (location.hash) history.replaceState(null, '', '/');
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    introDone = false;
+    introStart = null;
+    wake();
+  };
+  if (scrollY < 2) return setTimeout(start, 280); // let the switch reach 0 first
+  scrollTo({ top: 0, behavior: 'smooth' });
+  addEventListener('scrollend', start, { once: true });
+  setTimeout(start, 900); // in case scrollend never comes
+}
+for (const logo of logos) {
+  logo.addEventListener('click', (event) => {
+    if (calm.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    replay();
+  });
 }
 
 // ───────── Good, fast, cheap ─────────
