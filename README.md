@@ -16,6 +16,7 @@ Cloudflare Pages runs the build and publishes `dist/` on every push to `main`. O
 | `site/portrait.js` | Portrait data, generated from `scripts/source.jpg` by `scripts/portrait.py` |
 | `site/img/` | Product screenshots. The leads in Call Returner and the Tee Factory artwork are made up for this site |
 | `guide/` | The Small Business AI Field Guide at 0to1.pro/guide. Edit pages in `guide/content/`, the page list in `guide/pages.mjs`; `node guide/build.mjs` builds it alone into `guide/dist/` |
-| `ops/` | The private mail client at ops.0to1.pro, a separate Worker ([README](ops/README.md)) |
+
+The private mail client at ops.0to1.pro, and client work, live in the private repo [0to1pro/ops](https://github.com/0to1pro/ops).
 
 A product's progress mark is `data-stage` in `index.html`, from 1 (prototype) to 4 (live).
