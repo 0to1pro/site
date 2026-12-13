@@ -1,8 +1,9 @@
 // Builds the field guide into dist/: wraps each content fragment in the shared layout,
 // generates the home map, the tripwire index, per-page contents, search data, and checks links.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { site, phases, projects, pages } from './pages.mjs';
+import { site, phases, projects, pages, seo } from './pages.mjs';
 
 // Paths are relative to this folder. The output folder is the first argument (default: guide/dist).
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
@@ -77,6 +78,26 @@ const projectHead = (p) => {
 </header>`;
 };
 
+// Structured data: each page is an article by Roman in the guide, with a breadcrumb back to the site.
+// dateModified is the last commit that touched the page's content, left out if git can't say.
+const modified = (slug) => {
+  try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', `content/${slug}.html`], { encoding: 'utf8' }).trim(); }
+  catch { return ''; }
+};
+const guideId = 'https://0to1.pro/guide/#guide';
+const author = { '@type': 'Person', '@id': 'https://0to1.pro/#roman', name: 'Roman Gurovich', url: 'https://0to1.pro/#about' };
+const publisher = { '@type': 'Organization', '@id': 'https://0to1.pro/#business', name: '0 to 1 Pro', url: 'https://0to1.pro/', logo: 'https://0to1.pro/img/apple-touch-icon.png' };
+function structuredData(p, url, description) {
+  const date = modified(p.slug);
+  const crumbs = [{ name: '0 to 1 Pro', item: 'https://0to1.pro/' }, { name: site.title, item: 'https://0to1.pro/guide/' }];
+  if (p.slug !== 'index') crumbs.push({ name: p.title, item: url });
+  const page = p.slug === 'index'
+    ? { '@type': 'CollectionPage', '@id': guideId, name: site.title, description, url, author, publisher }
+    : { '@type': 'Article', headline: p.title, description, url, mainEntityOfPage: url, author, publisher, isPartOf: { '@id': guideId, name: site.title, url: 'https://0to1.pro/guide/' } };
+  if (date) page.dateModified = date;
+  return { '@context': 'https://schema.org', '@graph': [page, { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) }] };
+}
+
 const searchData = [];
 const ids = {};
 const out = {};
@@ -106,8 +127,10 @@ pages.forEach((p, i) => {
 
   const prev = pages[i - 1], next = pages[i + 1];
   const pn = `<nav class="pn" aria-label="Previous and next">${prev ? `<a class="prev" href="${href(prev.slug)}"><small>Previous</small>${esc(prev.nav)}</a>` : '<span></span>'}${next ? `<a class="next" href="${href(next.slug)}"><small>Next</small>${esc(next.nav)}</a>` : ''}</nav>`;
-  const title = p.slug === 'index' ? `${site.title} | 0 to 1 Pro` : `${p.title} | 0 to 1 Pro ${site.short}`;
+  const title = seo[p.slug] ? `${seo[p.slug].title} | 0 to 1 Pro` : p.slug === 'index' ? `${site.title} | 0 to 1 Pro` : `${p.title} | 0 to 1 Pro ${site.short}`;
+  const description = seo[p.slug]?.description || p.summary;
   const canonical = `https://0to1.pro/guide/${p.slug === 'index' ? '' : p.slug}`;
+  const ld = JSON.stringify(structuredData(p, canonical, description), null, 1).replace(/</g, '\\u003c');
   const search = `${p.title}: ${p.summary} A page of a documentation site for small business owners, with step-by-step projects, copyable prompts, yellow tripwire warnings and checklists. Also called a handbook, workbook or course.`.slice(0, 590);
 
   out[p.slug] = `<!DOCTYPE html>
@@ -118,7 +141,7 @@ pages.forEach((p, i) => {
 <title>${esc(title)}</title>
 <meta name="claude:search" content="${esc(search)}">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="${esc(p.summary)}">
+<meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="${p.slug === 'index' ? 'website' : 'article'}">
 <meta property="og:site_name" content="0 to 1 Pro">
@@ -127,6 +150,9 @@ pages.forEach((p, i) => {
 <meta property="og:description" content="${esc(p.summary)}">
 <meta property="og:image" content="https://0to1.pro/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+${ld}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2325143f'/%3E%3Crect x='13' y='9' width='14' height='14' rx='7' fill='%23ffd94f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 </head>
