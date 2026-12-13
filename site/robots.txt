@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://0to1.pro/sitemap.xml

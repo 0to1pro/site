@@ -106,7 +106,8 @@ pages.forEach((p, i) => {
 
   const prev = pages[i - 1], next = pages[i + 1];
   const pn = `<nav class="pn" aria-label="Previous and next">${prev ? `<a class="prev" href="${href(prev.slug)}"><small>Previous</small>${esc(prev.nav)}</a>` : '<span></span>'}${next ? `<a class="next" href="${href(next.slug)}"><small>Next</small>${esc(next.nav)}</a>` : ''}</nav>`;
-  const title = p.slug === 'index' ? site.title : `${p.title} · ${site.short}`;
+  const title = p.slug === 'index' ? `${site.title} | 0 to 1 Pro` : `${p.title} | 0 to 1 Pro ${site.short}`;
+  const canonical = `https://0to1.pro/guide/${p.slug === 'index' ? '' : p.slug}`;
   const search = `${p.title}: ${p.summary} A page of a documentation site for small business owners, with step-by-step projects, copyable prompts, yellow tripwire warnings and checklists. Also called a handbook, workbook or course.`.slice(0, 590);
 
   out[p.slug] = `<!DOCTYPE html>
@@ -118,6 +119,14 @@ pages.forEach((p, i) => {
 <meta name="claude:search" content="${esc(search)}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="${esc(p.summary)}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="${p.slug === 'index' ? 'website' : 'article'}">
+<meta property="og:site_name" content="0 to 1 Pro">
+<meta property="og:url" content="${canonical}">
+<meta property="og:title" content="${esc(p.slug === 'index' ? site.title : p.title)}">
+<meta property="og:description" content="${esc(p.summary)}">
+<meta property="og:image" content="https://0to1.pro/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2325143f'/%3E%3Crect x='13' y='9' width='14' height='14' rx='7' fill='%23ffd94f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -165,8 +174,11 @@ for (const [slug, html] of Object.entries(out)) {
     if (hash && !ids[target === 'index' ? 'index' : target]?.has(hash)) { console.log(`${slug}: missing anchor ${url}`); bad++; }
   }
 }
-for (const [slug, html] of Object.entries(out)) writeFileSync(`${OUT}/${href(slug)}`, html);
-writeFileSync(`${OUT}/search.json`, '[\n' + searchData.map((r) => JSON.stringify(r)).join(',\n') + '\n]\n');
+// Links are checked as page.html above, but ship as the clean URLs Cloudflare serves
+// (workspace.html redirects to /guide/workspace), so nobody, crawlers included, goes through a redirect.
+const clean = (url) => url.replace(/^([\w-]+)\.html(?=#|$)/, (m, slug) => (!out[slug] ? m : slug === 'index' ? './' : slug));
+for (const [slug, html] of Object.entries(out)) writeFileSync(`${OUT}/${href(slug)}`, html.replace(/href="([^"]+)"/g, (m, url) => `href="${clean(url)}"`));
+writeFileSync(`${OUT}/search.json`, '[\n' + searchData.map((r) => JSON.stringify({ ...r, u: clean(r.u) })).join(',\n') + '\n]\n');
 const words = Object.values(raw).reduce((n, h) => n + strip(h).split(' ').length, 0);
 console.log(`Built ${pages.length} pages, ${tripCount} tripwires, ${searchData.length} search sections, about ${words} words.`);
 if (bad) { console.log(`${bad} broken links`); process.exit(1); }
