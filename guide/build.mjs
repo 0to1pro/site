@@ -148,7 +148,7 @@ ${band}
 </div>
 <footer class="foot">
   <div>
-    <p><b>${esc(site.title)}</b> by Roman Gurovich, <a href="/">0 to 1 Pro</a>. Rules and prices checked ${esc(site.checked)}; vendors change them, so check before you rely on one.</p>
+    <p><b>${esc(site.title)}</b> by Roman Gurovich, <a href="/">0 to 1 Pro</a>, who also <a href="/ai-for-small-business">builds AI tools for small businesses</a>. Rules and prices checked ${esc(site.checked)}; vendors change them, so check before you rely on one.</p>
     <p>This is practical guidance, not legal, tax or accounting advice.</p>
   </div>
 </footer>

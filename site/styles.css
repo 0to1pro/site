@@ -232,6 +232,7 @@ footer .button { background: var(--on); color: var(--ink); }
 .cards .price { margin-top: 6px; color: var(--ink); font-size: 1.125rem; font-weight: 750; }
 .note { margin-top: 32px; max-width: 40em; font-size: 1.125rem; }
 .cards.areas { grid-template-columns: repeat(4, 1fr); }
+.cards.two { grid-template-columns: 1fr 1fr; }
 .example .lead { margin-top: 20px; max-width: 34em; font-size: 1.125rem; }
 .example { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(36px, 6vw, 88px); align-items: center; margin-top: 52px; }
 .builds li { position: relative; padding: 14px 0 14px 34px; border-top: 2px solid var(--line); color: var(--soft); }
@@ -313,7 +314,7 @@ figcaption { margin-top: 16px; color: var(--soft); }
   .record li { grid-template-columns: 1fr; gap: 2px; }
   .record li > p { grid-column: 1; margin-top: 6px; }
   .foot .links { margin-left: 0; width: 100%; }
-  .cards, .cards.areas, .owns ul { grid-template-columns: 1fr; }
+  .cards, .cards.areas, .cards.two, .owns ul { grid-template-columns: 1fr; }
   .cards { margin-top: 36px; }
 }
 
