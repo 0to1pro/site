@@ -231,12 +231,15 @@ footer .button { background: var(--on); color: var(--ink); }
 .cards p { margin-top: 10px; color: var(--soft); }
 .cards .price { margin-top: 6px; color: var(--ink); font-size: 1.125rem; font-weight: 750; }
 .note { margin-top: 32px; max-width: 40em; font-size: 1.125rem; }
+.cards.areas { grid-template-columns: repeat(4, 1fr); }
+.example .lead { margin-top: 20px; max-width: 34em; font-size: 1.125rem; }
 .example { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(36px, 6vw, 88px); align-items: center; margin-top: 52px; }
 .builds li { position: relative; padding: 14px 0 14px 34px; border-top: 2px solid var(--line); color: var(--soft); }
 .builds li:last-child { border-bottom: 2px solid var(--line); }
 .builds li::before { content: ''; position: absolute; left: 2px; top: 1.32em; width: 14px; height: 14px; border-radius: 50%; background: var(--on); box-shadow: 0 0 0 3px var(--ink); }
 .builds b, figcaption b { color: var(--ink); font-weight: 700; }
 figure { margin: 0; }
+figure > img { width: 100%; border-radius: var(--radius); }
 figcaption { margin-top: 16px; color: var(--soft); }
 .owns ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 56px); margin-top: clamp(36px, 5vw, 64px); font-size: 1.125rem; color: #e6defa; }
 .owns b { display: block; margin-bottom: 4px; color: #fff; font-weight: 750; }
@@ -279,6 +282,7 @@ figcaption { margin-top: 16px; color: var(--soft); }
   .free article:last-child:nth-child(odd) img { grid-row: 1 / -1; }
   .cards { grid-template-columns: 1fr 1fr; }
   .cards.three { grid-template-columns: 1fr; max-width: 40em; }
+  .cards.areas { grid-template-columns: 1fr 1fr; }
   .example, .faq > div { grid-template-columns: 1fr; }
   .example figure { max-width: 34rem; }
   .owns ul { grid-template-columns: 1fr 1fr; }
@@ -309,7 +313,7 @@ figcaption { margin-top: 16px; color: var(--soft); }
   .record li { grid-template-columns: 1fr; gap: 2px; }
   .record li > p { grid-column: 1; margin-top: 6px; }
   .foot .links { margin-left: 0; width: 100%; }
-  .cards, .owns ul { grid-template-columns: 1fr; }
+  .cards, .cards.areas, .owns ul { grid-template-columns: 1fr; }
   .cards { margin-top: 36px; }
 }
 

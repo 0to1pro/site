@@ -10,7 +10,7 @@ const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
 // Catch a broken local link or image before it ships. Pages are linked by their clean URL
 // (/custom-software serves custom-software.html), the way Cloudflare Pages serves them.
-const sitePages = ['index.html', '404.html', 'custom-software.html', 'trades.html'];
+const sitePages = ['index.html', '404.html', 'custom-software.html', 'trades.html', 'bay-area.html'];
 const guideSlugs = new Set(pages.map((p) => p.slug));
 const exists = (url) => {
   // The guide is generated from guide/ below, so it isn't in site/
@@ -56,6 +56,7 @@ const urls = [
   { loc: 'https://0to1.pro/', file: 'site/index.html' },
   { loc: 'https://0to1.pro/custom-software', file: 'site/custom-software.html' },
   { loc: 'https://0to1.pro/trades', file: 'site/trades.html' },
+  { loc: 'https://0to1.pro/bay-area', file: 'site/bay-area.html' },
   ...pages.map((p) => ({ loc: `https://0to1.pro/guide/${p.slug === 'index' ? '' : p.slug}`, file: `guide/content/${p.slug}.html` })),
 ];
 writeFileSync(dist + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
