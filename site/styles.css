@@ -150,6 +150,8 @@ input[role='switch']:focus-visible { border-radius: 44px; }
 .how li:last-child::before { background: linear-gradient(90deg, var(--line), transparent); }
 .how li:last-child::after { background: var(--on); }
 .how li p { margin-top: 10px; color: var(--soft); }
+.how .more { margin-top: 48px; font-weight: 650; }
+.how .more a { padding-block: 10px; }
 
 /* Workshop */
 .workshop { background: var(--mist); padding-block: clamp(72px, 9vw, 128px); }
@@ -215,6 +217,33 @@ footer .button { background: var(--on); color: var(--ink); }
 .foot .logo { color: #fff; }
 .foot .logo i { background: #5b4587; }
 
+/* Service pages: a short hero, then cards, lists and questions */
+.hero.short { min-height: 0; }
+.hero.short .pitch { padding-block: clamp(24px, 4vw, 56px) clamp(64px, 8vw, 112px); }
+.hero.short .pitch > * { max-width: 42rem; }
+.hero.short .pitch h1 { max-width: 11em; }
+.section { padding-block: clamp(72px, 9vw, 128px); }
+.tint { background: var(--mist); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); margin-top: 48px; }
+.cards li { padding: clamp(22px, 2.4vw, 32px); border-radius: var(--radius); background: var(--mist); }
+.tint .cards li { background: #fff; }
+.cards h3 { font-size: 1.25rem; }
+.cards p { margin-top: 10px; color: var(--soft); }
+.cards .price { margin-top: 6px; color: var(--ink); font-size: 1.125rem; font-weight: 750; }
+.note { margin-top: 32px; max-width: 40em; font-size: 1.125rem; }
+.example { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(36px, 6vw, 88px); align-items: center; margin-top: 52px; }
+.builds li { position: relative; padding: 14px 0 14px 34px; border-top: 2px solid var(--line); color: var(--soft); }
+.builds li:last-child { border-bottom: 2px solid var(--line); }
+.builds li::before { content: ''; position: absolute; left: 2px; top: 1.32em; width: 14px; height: 14px; border-radius: 50%; background: var(--on); box-shadow: 0 0 0 3px var(--ink); }
+.builds b, figcaption b { color: var(--ink); font-weight: 700; }
+figure { margin: 0; }
+figcaption { margin-top: 16px; color: var(--soft); }
+.owns ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 56px); margin-top: clamp(36px, 5vw, 64px); font-size: 1.125rem; color: #e6defa; }
+.owns b { display: block; margin-bottom: 4px; color: #fff; font-weight: 750; }
+.faq > div { display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(36px, 6vw, 88px); margin-top: 48px; }
+.faq h3 { font-size: 1.25rem; }
+.faq p { margin-top: 10px; color: var(--soft); max-width: 36em; }
+
 @media (hover: hover) and (pointer: fine) {
   .button:hover { background: #3d2465; }
   footer .button:hover { background: #ffe483; }
@@ -248,6 +277,11 @@ footer .button { background: var(--on); color: var(--ink); }
   .ventures article:last-child:nth-child(odd) > img { grid-row: 1 / -1; }
   .free article:last-child:nth-child(odd) > a { display: contents; }
   .free article:last-child:nth-child(odd) img { grid-row: 1 / -1; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .cards.three { grid-template-columns: 1fr; max-width: 40em; }
+  .example, .faq > div { grid-template-columns: 1fr; }
+  .example figure { max-width: 34rem; }
+  .owns ul { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -275,6 +309,8 @@ footer .button { background: var(--on); color: var(--ink); }
   .record li { grid-template-columns: 1fr; gap: 2px; }
   .record li > p { grid-column: 1; margin-top: 6px; }
   .foot .links { margin-left: 0; width: 100%; }
+  .cards, .owns ul { grid-template-columns: 1fr; }
+  .cards { margin-top: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
