@@ -8,13 +8,20 @@ import { pages } from '../guide/pages.mjs';
 const site = fileURLToPath(new URL('../site/', import.meta.url));
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
-// Catch a broken local link or image before it ships.
+// Catch a broken local link or image before it ships. Pages are linked by their clean URL
+// (/custom-software serves custom-software.html), the way Cloudflare Pages serves them.
+const sitePages = ['index.html', '404.html', 'custom-software.html'];
+const guideSlugs = new Set(pages.map((p) => p.slug));
+const exists = (url) => {
+  // The guide is generated from guide/ below, so it isn't in site/
+  if (url.startsWith('/guide/')) return guideSlugs.has(url.slice('/guide/'.length) || 'index');
+  return url === '/' || existsSync(site + url.slice(1)) || existsSync(site + url.slice(1) + '.html');
+};
 const missing = [];
-for (const page of ['index.html', '404.html']) {
+for (const page of sitePages) {
   const html = readFileSync(site + page, 'utf8');
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
-    // /guide/ is generated from guide/ below, so it isn't in site/
-    if (url !== '/' && url !== '/guide/' && !existsSync(site + url.slice(1))) missing.push(`${page}: ${url}`);
+    if (!exists(url)) missing.push(`${page}: ${url}`);
   }
 }
 if (missing.length) {
@@ -26,6 +33,18 @@ rmSync(dist, { recursive: true, force: true });
 cpSync(site, dist, { recursive: true });
 execFileSync(process.execPath, [fileURLToPath(new URL('../guide/build.mjs', import.meta.url)), dist + 'guide'], { stdio: 'inherit' });
 
+// The guide checks its own links; its links out to the rest of the site are checked here.
+for (const p of pages) {
+  const file = `guide/${p.slug}.html`;
+  for (const [, url] of readFileSync(dist + file, 'utf8').matchAll(/href="(\/[^"#?]*)/g)) {
+    if (!exists(url)) missing.push(`${file}: ${url}`);
+  }
+}
+if (missing.length) {
+  console.error('Missing files:\n  ' + missing.join('\n  '));
+  process.exit(1);
+}
+
 // sitemap.xml: the home page and every guide page, at the clean URLs Cloudflare serves.
 // lastmod is the last commit that touched the page's source, left out if git can't say.
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -35,6 +54,7 @@ const lastmod = (file) => {
 };
 const urls = [
   { loc: 'https://0to1.pro/', file: 'site/index.html' },
+  { loc: 'https://0to1.pro/custom-software', file: 'site/custom-software.html' },
   ...pages.map((p) => ({ loc: `https://0to1.pro/guide/${p.slug === 'index' ? '' : p.slug}`, file: `guide/content/${p.slug}.html` })),
 ];
 writeFileSync(dist + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>

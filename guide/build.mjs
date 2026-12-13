@@ -166,7 +166,8 @@ ${band}
 let bad = 0;
 for (const [slug, html] of Object.entries(out)) {
   for (const [, url] of html.matchAll(/href="([^"]+)"/g)) {
-    if (/^(https?:|mailto:|data:|tel:)/.test(url) || url === '/') continue;
+    // Links to the rest of the site (/, /custom-software) are checked by scripts/build.mjs.
+    if (/^(https?:|mailto:|data:|tel:)/.test(url) || url.startsWith('/')) continue;
     const [file, hash] = url.split('#');
     const target = file ? file.replace(/\.html$/, '') : slug;
     if (file && !file.startsWith('assets/') && !out[target]) { console.log(`${slug}: missing page ${url}`); bad++; continue; }
