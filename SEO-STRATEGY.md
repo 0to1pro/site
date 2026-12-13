@@ -70,7 +70,7 @@ Each page needs a specific problem, a screenshot or story from the workshop (Cal
 | Answer customers and earn reviews | how to ask for Google reviews FTC rules |
 | Fix your front door | Google Business Profile suspended, business name rules |
 
-For each: put the query's words in the title and first paragraph, add `FAQPage` or `HowTo` JSON-LD where the page really is steps or Q&A, and link from the guide page to the matching service page ("Want this built for you?"). The guide gets the links and visits; the service pages turn them into email.
+For each: put the query's words in the title and first paragraph, and add `Article` and `BreadcrumbList` JSON-LD with Roman as author (Google retired HowTo rich results in 2023, so HowTo markup isn't worth adding). Link from the guide to the service pages; the guide footer already does. The guide gets the links and visits; the service pages turn them into email. Done in December 2026: the target searches are in `guide/pages.mjs` under `seo`. They're informed guesses until Search Console shows which searches each page actually appears for, so revisit them after 4–6 weeks of data.
 
 **Software comparison pages** (the honest way to show up near "small business software"): a few pages such as "Off-the-shelf small business software vs. custom: when each makes sense" and "Small business software for trades: what to buy and what to build". These sit in the same search space as the Capterra lists but answer a question they don't.
 

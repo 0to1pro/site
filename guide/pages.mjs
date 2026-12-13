@@ -94,3 +94,41 @@ export const pages = [
   { slug: 'program', section: 'For facilitators', nav: 'Program plan', title: 'Program plan',
     summary: 'The twelve-month schedule, what each business leaves with, and how the program is measured.' },
 ];
+
+// What each page is found for in search. The title goes in <title> (with "| 0 to 1 Pro" after it) and
+// the description in the meta description; the page itself keeps its own title and summary. Each title
+// leads with the words owners search for. Pages not listed use their own title and summary.
+export const seo = {
+  index: { title: 'Small Business AI Field Guide: 12 free hands-on projects',
+    description: 'Twelve free, hands-on projects that teach small business owners to use AI themselves, from ChatGPT to payments, texting and the books, and the traps that cost weeks.' },
+  workspace: { title: 'How to set up ChatGPT for a small business',
+    description: 'Set up ChatGPT Business for your company, write the one-page business brief every prompt uses, and learn what never goes into an AI chat.' },
+  'front-door': { title: 'Fix your Google Business Profile and website policies',
+    description: 'Clean up your Google Business Profile and publish the contact, refund and privacy policies that Stripe and the phone carriers check before they approve you.' },
+  email: { title: 'Business emails going to spam? Set up SPF, DKIM and DMARC',
+    description: 'Why Gmail, Yahoo and Outlook send small business email to spam, and how to set up SPF, DKIM and DMARC so your newsletter arrives. With prompts to write it.' },
+  payments: { title: 'Set up Stripe for a small business without frozen payouts',
+    description: 'Activate Stripe without a review hold: the paperwork to gather, the details that must match your IRS records, and a statement name customers recognize.' },
+  bookkeeping: { title: 'AI bookkeeping in QuickBooks Online, without duplicate sales',
+    description: 'Connect QuickBooks Online to your bank, Stripe and Square without counting sales twice, then close a month with AI’s help, bank rules and a month-end checklist.' },
+  texting: { title: '10DLC registration for small businesses, approved first time',
+    description: 'Register your business with the US carriers to text customers (10DLC): the details that must match your IRS letter, messages they approve, and handling STOP.' },
+  phone: { title: 'Missed business calls: voicemail to text and AI answering',
+    description: 'Find where missed calls go, write a better greeting, get voicemail as text, test an AI answering service safely, and check call forwarding every month.' },
+  reviews: { title: 'How to ask for Google reviews, the way Google and the FTC allow',
+    description: 'Ask every customer for a Google review without breaking Google’s rules or the FTC’s, answer bad reviews well, and build replies for the questions you get daily.' },
+  marketing: { title: 'A month of small business marketing with ChatGPT',
+    description: 'Plan a month of social posts and one small local ad with ChatGPT, using your own photos, claims you can back up, and ad settings that don’t overspend.' },
+  dashboards: { title: 'Build a small business dashboard from your spreadsheet with AI',
+    description: 'Clean up the Google Sheets or Excel file you run the business on, build a dashboard with formulas you understand, and get a weekly AI summary you can check.' },
+  automations: { title: 'Automate small business tasks with Zapier or Make',
+    description: 'Build one automation that saves an hour a week with Zapier, Make or a built-in connection, and set it up so you hear about it when it fails or runs twice.' },
+  security: { title: 'Small business security checklist: accounts and invoice fraud',
+    description: 'Put every account in the business’s name, turn on two-step sign-in, and set the one rule that stops fake-invoice and payment-change fraud.' },
+  tripwires: { title: 'Common small business mistakes with payments, texting and AI',
+    description: 'Every pitfall from the twelve projects on one page: frozen payouts, rejected texting registrations, sales counted twice, emails in spam, and more.' },
+  'get-help': { title: 'When a small business should hire help, and who to call',
+    description: 'The signs a job has outgrown do-it-yourself, and when to call a software developer, accountant, attorney, IT provider or marketer instead.' },
+  glossary: { title: 'Small business tech glossary: 10DLC, DMARC, chargebacks and more',
+    description: 'Plain definitions of the terms payment companies, phone carriers, email services and accountants use, with the project where each comes up.' },
+};
