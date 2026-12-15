@@ -1,5 +1,5 @@
 // Keeps the card working with no signal: answer from the cache, then refresh it for next time.
-const CACHE = 'qr-business-card-5';
+const CACHE = 'qr-business-card-6';
 const FILES = ['./', 'qrcode.js', 'vcard.js', 'styles.js', 'link.js', 'photo.js', 'jsqr.js', 'icon.svg', 'icon-180.png', 'icon-512.png', 'manifest.webmanifest',
   ...['recursive', 'friendly', 'classic', 'classic-ext', 'modern', 'modern-ext', 'typewriter', 'typewriter-ext'].map((f) => `fonts/${f}.woff2`)];
 
