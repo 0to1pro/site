@@ -15,7 +15,7 @@ Cloudflare Pages runs the build and publishes `dist/` on every push to `main`. O
 | `site/main.js` | The 0/1 portrait and the "pick two" switches |
 | `site/portrait.js` | Portrait data, generated from `scripts/source.jpg` by `scripts/portrait.py` |
 | `site/img/` | Product screenshots. The leads in Call Returner and the Tee Factory artwork are made up for this site |
-| `site/card/` | The QR business card at 0to1.pro/card. Nothing people type or upload leaves their browser. `npm test` checks it. Change the number in `CACHE` in `sw.js` when its list of files changes |
+| `site/card/` | The QR business card at 0to1.pro/card. Nothing people type or upload leaves their browser. `npm test` checks it. Installed copies open as just the finished card (`card-only` in `index.html`). Change the number in `CACHE` in `sw.js` when its list of files changes |
 | `guide/` | The Small Business AI Field Guide at 0to1.pro/guide. Edit pages in `guide/content/`, the page list in `guide/pages.mjs`; `node guide/build.mjs` builds it alone into `guide/dist/` |
 
 The private mail client at ops.0to1.pro, and client work, live in the private repo [0to1pro/ops](https://github.com/0to1pro/ops).

@@ -18,7 +18,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" id="manifest" href="manifest.webmanifest">
+<script>
+  // Only browsers with their own install button get the manifest. Safari would use it to open an
+  // installed card at the plain address, when it needs the address that has the card in it.
+  if ('onbeforeinstallprompt' in window) document.head.append(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'manifest.webmanifest' }));
+  // An installed card opens as just the card. Set before anything is drawn, so the form never flashes up.
+  if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('card-only');
+</script>
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Recursive; src: url(fonts/recursive.woff2) format('woff2'); font-weight: 300 1000; font-display: swap; }
@@ -147,6 +153,12 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
   .card { max-width: min(400px, 100svh - 330px); min-width: 300px; }
   .edit { padding: 56px 5vw; }
 }
+/* Just the finished card: how it opens once it's installed or moved to another device */
+.card-only .edit, .card-only .show .actions:not(#view-actions), html:not(.card-only) #view-actions, html:not(.card-only) #view-steps { display: none; }
+.card-only main { display: block; }
+.card-only .show { position: static; height: auto; min-height: 100vh; min-height: 100dvh; align-content: center; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.card-only .card { max-width: max(260px, min(480px, 100dvh - 250px)); }
+#view-steps { max-width: 25rem; text-align: center; font-weight: 600; }
 @media (hover: hover) and (pointer: fine) { button:hover { filter: brightness(1.2); } button.plain:hover { background: #25143f14; filter: none; } .show button.plain:hover { background: color-mix(in srgb, var(--on-page) 12%, transparent); } .preset:hover svg { box-shadow: 0 0 0 2px var(--line); } .preset:has(:checked):hover svg { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink); } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
 </style>
@@ -171,6 +183,12 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
       <button type="button" id="keep" hidden>Put it on your devices</button>
       <button type="button" id="save-image" class="plain" hidden>Save QR image</button>
       <button type="button" id="send-file" class="plain" hidden>Send contact file</button>
+      <button type="button" id="done" hidden>Done</button>
+    </div>
+    <p id="view-steps" role="status" hidden></p>
+    <div class="actions" id="view-actions">
+      <button type="button" id="view-install">Add it to this device</button>
+      <button type="button" id="edit-card" class="plain">Edit</button>
     </div>
   </section>
 
@@ -234,7 +252,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
       <h2 id="devices-title">Put it on your devices</h2>
       <div class="way" id="way-install">
         <h3>Home screen or desktop</h3>
-        <p>Open your card like an app, even with no signal.</p>
+        <p>Opens straight to your finished card, like an app, even with no signal.</p>
         <button type="button" id="install-button">Add it to this device</button>
         <p id="install-steps" role="status" hidden></p>
       </div>
@@ -257,7 +275,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
         <div id="move" hidden>
           <svg id="move-qr" role="img" aria-label="QR code that opens your card on another device"><path fill="#25143f"></path></svg>
           <div>
-            <p>This one is for you, not for the people you meet. It carries your details and style.<span id="photo-stays" hidden> Your photo is too big to fit, so add it again there.</span></p>
+            <p>This one is for you, not for the people you meet. It carries your details and style.<span id="photo-stays" hidden> Your photo is too big for a code. Copy the link to bring it along.</span></p>
             <button type="button" id="copy-link" class="plain">Copy link instead</button>
           </div>
         </div>
@@ -279,10 +297,10 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
 <script src="photo.js"></script>
 <script>
 {
-  const KEY = 'qr-business-card';
+  const KEY = 'qr-business-card', TIME_KEY = 'qr-business-card-time';
   const SAMPLE = { first: 'Alex', last: 'Rivera', title: 'Garden designer', company: 'Fern & Stone', mobile: '+1 415 555 0132', email: 'alex@example.com', website: 'example.com' };
   const hosted = !window.claude && location.protocol.startsWith('http'); // claude.ai previews can't be installed or opened by link
-  const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  let installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   const $ = (id) => document.getElementById(id);
   const form = $('form');
   const fields = [...form.elements].filter((el) => el.name);
@@ -378,6 +396,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
     $('move-button').setAttribute('aria-expanded', 'false');
     $('move-button').textContent = 'Show the code';
     $('send-file').hidden = isSample || !ready || Boolean(window.claude); // claude.ai pages can't hand out .vcf files
+    $('done').hidden = !installed || isSample || !ready;
     $('clear').hidden = isSample && !undo;
     $('clear').textContent = isSample && undo ? 'Undo clear' : 'Clear details';
   }
@@ -386,6 +405,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
     const c = read();
     try {
       if (filled(c)) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY);
+      localStorage.setItem(TIME_KEY, Date.now());
     } catch { $('saved').textContent = 'This browser won’t remember your details, so save the QR image. Nothing is uploaded.'; }
   }
 
@@ -507,6 +527,11 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
       await usePhoto({ src: c.toDataURL('image/jpeg', 0.85), tone: photo?.tone, clarity: photo?.clarity });
       storePhoto();
     } catch { note('That file couldn’t be opened as a photo. Try a JPEG or PNG.'); } finally { URL.revokeObjectURL(url); }
+  }
+  function removePhoto() {
+    clearTimeout(photoTimer); photoTimer = 0; checkRun++;
+    photo = null;
+    storePhoto(); note(''); showPhotoTools(); draw();
   }
   function changePhoto(change) {
     Object.assign(photo, change);
@@ -636,7 +661,29 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
   // Moving the card to another device, or into an installed copy of this page
   const styleForLink = () => PRESETS.find((p) => sameStyle(p, style))?.id ?? style;
   const styleFromLink = (s) => (typeof s === 'string' ? PRESETS.find((p) => p.id === s) : s);
-  const cardLinkUrl = () => location.origin + location.pathname + '#' + cardLink.pack(read(), styleForLink());
+  // A QR code has no room for the photo, but an address does, once it's cropped and shrunk to what the code shows
+  function smallPhoto() {
+    const c = Object.assign(document.createElement('canvas'), { width: 192, height: 192 });
+    cropInto(c);
+    return { src: c.toDataURL('image/jpeg', 0.6), tone: photo.tone, clarity: photo.clarity };
+  }
+  const cardLinkUrl = (withPhoto) => location.origin + location.pathname + '#'
+    + cardLink.pack(read(), styleForLink(), { time: Date.now(), ...(withPhoto && photo ? { photo: smallPhoto() } : {}) });
+
+  // Either the whole page, or just the finished card
+  function showCardOnly(on) {
+    document.documentElement.classList.toggle('card-only', on);
+    $('view-install').hidden = !hosted || installed;
+    scrollTo(0, 0);
+  }
+  $('edit-card').addEventListener('click', () => { showCardOnly(false); $('edit-title').scrollIntoView(); });
+  $('done').addEventListener('click', () => showCardOnly(true));
+  // Chrome turns the open tab into the installed window, so switch when that happens too
+  matchMedia('(display-mode: standalone)').addEventListener('change', (e) => {
+    installed = e.matches;
+    $('way-install').hidden = !hosted || installed;
+    if (installed && !isSample) showCardOnly(true);
+  });
 
   $('way-move').hidden = !hosted;
   $('move-button').addEventListener('click', () => {
@@ -646,14 +693,14 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
     $('move-button').textContent = open ? 'Hide the code' : 'Show the code';
     if (!open) return;
     const qr = qrcode(0, 'L');
-    qr.addData(cardLinkUrl(), 'Byte'); qr.make();
+    qr.addData(cardLinkUrl(false), 'Byte'); qr.make();
     const n = qr.getModuleCount();
     $('move-qr').setAttribute('viewBox', `-2 -2 ${n + 4} ${n + 4}`);
     $('move-qr').firstElementChild.setAttribute('d', qrPath(n, (r, c) => qr.isDark(r, c), 'square'));
     $('copy-link').textContent = 'Copy link instead';
   });
   $('copy-link').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(cardLinkUrl()); $('copy-link').textContent = 'Link copied'; }
+    try { await navigator.clipboard.writeText(cardLinkUrl(true)); $('copy-link').textContent = 'Link copied'; }
     catch { $('copy-link').textContent = 'Couldn’t copy. Use the code'; }
   });
 
@@ -661,29 +708,28 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
   let installPrompt = null;
   $('way-install').hidden = !hosted || installed;
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
-  addEventListener('appinstalled', () => { $('install-steps').hidden = false; $('install-steps').textContent = 'Done. Look for “My card” with your other apps.'; });
-  $('install-button').addEventListener('click', async () => {
+  const steps = (text) => { for (const id of ['install-steps', 'view-steps']) { $(id).textContent = text; $(id).hidden = false; } };
+  addEventListener('appinstalled', () => steps('Done. Look for “My card” with your other apps.'));
+  async function install() {
     if (installPrompt) {
       const prompt = installPrompt;
       installPrompt = null; // it can only be used once
       await prompt.prompt();
       return;
     }
-    if (!('onbeforeinstallprompt' in window)) {
-      // Safari gives an installed page its own empty storage. Putting the card in the address
-      // means the installed copy opens with it. The manifest would override that address.
-      $('manifest')?.remove();
-      history.replaceState(null, '', cardLinkUrl());
-    }
-    $('install-steps').hidden = false;
-    $('install-steps').textContent = 'standalone' in navigator && navigator.maxTouchPoints > 1 ? 'Tap the Share button (it may be inside the ••• menu), then Add to Home Screen.'
-      : /Macintosh/.test(navigator.userAgent) && !('onbeforeinstallprompt' in window) && !/Firefox/.test(navigator.userAgent) ? 'In the menu bar, choose File, then Add to Dock.'
-      : 'Open your browser’s menu and choose Install or Add to Home Screen. If you see neither, bookmark this page.';
-    if (photo && !('onbeforeinstallprompt' in window)) $('install-steps').textContent += ' Your photo won’t come along, so add it again there.';
-  });
+    const safari = !('onbeforeinstallprompt' in window);
+    // Safari gives an installed page its own empty storage. Putting the card in the address
+    // means the installed copy opens with it.
+    if (safari) history.replaceState(null, '', cardLinkUrl(true));
+    steps('standalone' in navigator && navigator.maxTouchPoints > 1 ? 'Tap the Share button (it may be inside the ••• menu), then Add to Home Screen.'
+      : /Macintosh/.test(navigator.userAgent) && safari && !/Firefox/.test(navigator.userAgent) ? 'In the menu bar, choose File, then Add to Dock.'
+      : 'Open your browser’s menu and choose Install or Add to Home Screen. If you see neither, bookmark this page.');
+  }
+  $('install-button').addEventListener('click', install);
+  $('view-install').addEventListener('click', install);
 
   $('photo-file').addEventListener('change', (e) => { const [file] = e.target.files; if (file) pickPhoto(file); e.target.value = ''; });
-  $('photo-remove').addEventListener('click', () => { clearTimeout(photoTimer); photoTimer = 0; checkRun++; photo = null; storePhoto(); note(''); showPhotoTools(); draw(); });
+  $('photo-remove').addEventListener('click', removePhoto);
   $('zoom').addEventListener('input', (e) => changePhoto({ zoom: Number(e.target.value) }));
   $('tones').addEventListener('change', (e) => changePhoto({ tone: e.target.value }));
   $('clarities').addEventListener('change', (e) => changePhoto({ clarity: e.target.value }));
@@ -705,20 +751,33 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
   });
 
   let incoming = null;
-  const accept = (card) => { fill(card.details); undo = null; store(); applyStyle(styleFromLink(card.style)); };
+  async function accept(card) {
+    // A card moved by QR code comes without its photo. Keep the one here only if it's the same person.
+    if (!card.photo && !(photo && fullName(read()) === fullName(card.details))) removePhoto();
+    fill(card.details); undo = null; store(); applyStyle(styleFromLink(card.style));
+    showCardOnly(true);
+    if (!card.photo) return;
+    await usePhoto(card.photo).catch(() => {});
+    storePhoto();
+  }
+  // Returns true if the address had a card and it's now in use
   function receive() {
     const card = cardLink.unpack(location.hash);
-    if (!card) return;
+    if (!card) return false;
     history.replaceState(null, '', location.pathname);
     const mine = read();
-    if (!filled(mine)) accept(card);
-    // An installed copy opens with the same old address every time, so its own saved card wins
-    else if (!installed && JSON.stringify(mine) !== JSON.stringify(card.details)) {
+    let savedAt = 0;
+    try { savedAt = Number(localStorage.getItem(TIME_KEY)) || 0; } catch { /* storage is off */ }
+    // An installed copy opens at the same address every time, so whichever card is newer wins
+    if (!filled(mine) || (installed && card.time > savedAt)) { accept(card); return true; }
+    if (!installed && JSON.stringify(mine) !== JSON.stringify(card.details)) {
+      showCardOnly(false);
       incoming = card;
       $('incoming-text').textContent = `This link has a card for ${fullName(card.details) || 'someone'}. Replace the one saved here?`;
       $('incoming').hidden = false;
       $('incoming').scrollIntoView({ block: 'center' });
     }
+    return false;
   }
   $('use-incoming').addEventListener('click', () => { accept(incoming); $('incoming').hidden = true; });
   $('keep-mine').addEventListener('click', () => { $('incoming').hidden = true; });
@@ -741,8 +800,8 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
   let savedStyle;
   try { savedStyle = JSON.parse(localStorage.getItem(STYLE_KEY)); } catch { /* same */ }
   applyStyle(savedStyle, false);
-  receive();
-  try { usePhoto(JSON.parse(localStorage.getItem(PHOTO_KEY))).catch(() => {}); } catch { /* same */ }
+  showCardOnly(installed && !isSample);
+  if (!receive()) try { usePhoto(JSON.parse(localStorage.getItem(PHOTO_KEY))).catch(() => {}); } catch { /* same */ }
 
   if (!window.claude && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
