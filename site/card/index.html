@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QR business card</title>
+<meta name="claude:search" content="A digital business card maker. A person types their name, phone, email and links, and the page draws a QR code that opens the new contact screen on any phone that scans it. They pick a style, can turn the code into a pixelated version of an uploaded photo, and can save it as a wallpaper or an image. It opens as a lilac page with a white card holding a large QR code, beside a simple form. Also known as a vCard QR generator, photo QR code or contact QR code.">
+<meta name="description" content="Type your details, show the QR code, and anyone who scans it gets you as a new contact on their phone. Nothing is uploaded.">
+<link rel="canonical" href="https://0to1.pro/card/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0to1.pro/card/">
+<meta property="og:title" content="QR business card">
+<meta property="og:description" content="Type your details, show the QR code, and anyone who scans it gets you as a new contact on their phone.">
+<meta property="og:image" content="https://0to1.pro/card/icon-512.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cbb9f2">
+<meta name="apple-mobile-web-app-title" content="My card">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" id="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Recursive; src: url(fonts/recursive.woff2) format('woff2'); font-weight: 300 1000; font-display: swap; }
+/* Lettering for the name on the card. Each loads only when a style uses it. */
+@font-face { font-family: CardFriendly; src: url(fonts/friendly.woff2) format('woff2'); font-weight: 850; font-display: swap; }
+@font-face { font-family: CardClassic; src: url(fonts/classic.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: CardClassic; src: url(fonts/classic-ext.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: CardModern; src: url(fonts/modern.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: CardModern; src: url(fonts/modern-ext.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: CardTypewriter; src: url(fonts/typewriter.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: CardTypewriter; src: url(fonts/typewriter-ext.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+/* The form matches 0to1.pro: purple ink on white. The card side takes its colours from the chosen style. */
+:root { color-scheme: light; --ink: #25143f; --soft: #594a73; --lilac: #cbb9f2; --mist: #f3eefd; --line: #8d7cae; --on: #ffd94f; --ease-out: cubic-bezier(.23,1,.32,1);
+  --page: #cbb9f2; --card: #fff; --on-page: #25143f; --on-card: #25143f; --button-text: #fff; }
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; background: var(--page); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.5 Recursive, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, p, ol { margin: 0; padding: 0; }
+h1, h2 { font-variation-settings: 'CASL' .7; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100svh; }
+.show { color: var(--on-page); background: var(--page); display: grid; justify-items: center; align-content: start; gap: 20px;
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 36px max(20px, env(safe-area-inset-left)); }
+h1 { font-size: 1.25rem; font-weight: 800; text-align: center; }
+.card { position: relative; width: 100%; max-width: 400px; padding: 20px 20px 24px; border-radius: 24px; background: var(--card); color: var(--on-card); box-shadow: 0 18px 40px -18px #0009; text-align: center; }
+#qr { display: block; width: 100%; aspect-ratio: 1; }
+.name { margin-top: 12px; font-size: 1.75rem; line-height: 1.12; overflow-wrap: anywhere; }
+.role { margin-top: 6px; opacity: .86; overflow-wrap: anywhere; }
+.tag { position: absolute; top: -14px; left: 50%; translate: -50%; padding: 4px 14px; border-radius: 16px; background: var(--on-page); color: var(--button-text); font-size: .9375rem; font-weight: 700; white-space: nowrap; }
+#tip { max-width: 25rem; text-align: center; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: var(--ink); color: #fff; cursor: pointer;
+  font: 700 1rem/1 Recursive, system-ui, sans-serif; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform 140ms var(--ease-out); }
+button:active { transform: scale(.97); }
+button.plain { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.show button { background: var(--on-page); color: var(--button-text); }
+.show button.plain { background: none; color: var(--on-page); box-shadow: inset 0 0 0 2px var(--on-page); }
+.show :focus-visible { outline-color: var(--on-page); }
+
+.edit { background: #fff; padding: 36px max(20px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.edit > * { max-width: 620px; margin-inline: auto; }
+h2 { font-size: 1.75rem; font-weight: 800; }
+h2 + p { margin-top: 8px; color: var(--soft); }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; margin-top: 26px; }
+label { display: grid; gap: 6px; font-weight: 650; font-size: 1rem; align-content: start; }
+label.wide { grid-column: 1 / -1; }
+input, textarea { width: 100%; min-height: 50px; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 400 1.0625rem/1.5 Recursive, system-ui, sans-serif; }
+textarea { display: block; resize: vertical; }
+::placeholder { color: #7b6d93; opacity: 1; }
+input:focus, textarea:focus { outline: 3px solid var(--lilac); outline-offset: 0; border-color: var(--ink); border-radius: 12px; }
+
+#look { margin-bottom: 44px; }
+#look > * { margin-top: 0; }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 650; }
+.presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 12px; margin-top: 18px; }
+.preset, .seg label { position: relative; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.preset { grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; font-size: .9375rem; }
+.preset input, .seg input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.preset svg { display: block; width: 100%; max-width: 130px; border-radius: 14px; transition: box-shadow 140ms ease; }
+.preset:has(:checked) svg { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink); }
+.preset:has(:focus-visible) svg { outline: 3px solid var(--line); outline-offset: 7px; }
+details { margin-top: 22px; }
+#look details { margin-top: 22px; }
+summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 650; cursor: pointer; list-style: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; rotate: 45deg; translate: 0 -2px; }
+details[open] summary::after { rotate: 225deg; translate: 0 3px; }
+.adjust { display: grid; gap: 22px; padding-top: 10px; }
+.colours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+input[type=color] { height: 50px; padding: 5px; cursor: pointer; }
+input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type=color]::-webkit-color-swatch { border: 1px solid #25143f33; border-radius: 8px; }
+input[type=color]::-moz-color-swatch { border: 1px solid #25143f33; border-radius: 8px; }
+.seg div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 78px), 1fr)); gap: 4px; margin-top: 6px; padding: 4px; border-radius: 14px; background: var(--mist); }
+.seg label { display: grid; place-items: center; place-content: center; min-height: 44px; border-radius: 10px; font-weight: 600; }
+#clarities { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+#fonts { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+.seg label:has(:checked) { background: var(--ink); color: #fff; }
+.seg label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+#photo-part { margin-top: 30px; }
+#photo-part > p { margin-top: 6px; color: var(--soft); }
+#photo-part > #photo-note { margin-top: 12px; }
+#photo-tools { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 18px 20px; margin-top: 18px; }
+#photo-tools > div { display: grid; gap: 16px; align-content: start; }
+#photo-tools .wide { grid-column: 1 / -1; }
+#crop { display: block; width: 100%; aspect-ratio: 1; border-radius: 14px; cursor: grab; touch-action: none; }
+#crop:active { cursor: grabbing; }
+input[type=range] { margin: 0; appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+input[type=range]:focus { outline: none; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #d9cdf3; }
+input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: #d9cdf3; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 0; border-radius: 50%; background: var(--ink); }
+input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--ink); }
+input[type=range]:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ink); outline-offset: 3px; }
+input[type=range]:focus-visible::-moz-range-thumb { outline: 3px solid var(--ink); outline-offset: 3px; }
+.photo-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.button { position: relative; display: grid; place-items: center; place-content: center; min-height: 48px; padding: 0 22px; border-radius: 24px; background: var(--ink); color: #fff; font: 700 1rem/1 Recursive, system-ui, sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.button input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+.button:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+#style-note { color: var(--soft); font-size: 1rem; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 24px; }
+.foot p { flex: 1 1 16em; color: var(--soft); font-size: 1rem; }
+#devices { margin-top: 48px; scroll-margin-top: 24px; }
+#devices > * { margin-top: 0; }
+h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
+.way { padding-block: 22px; border-bottom: 1.5px solid #d9cdf3; }
+.way:last-child { border-bottom: 0; padding-bottom: 0; }
+.way p { margin-top: 6px; }
+.way button { margin-top: 14px; }
+#install-steps { font-weight: 650; }
+#move { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 18px; }
+#move-qr { display: block; width: 100%; aspect-ratio: 1; }
+#incoming { width: 100%; max-width: 400px; padding: 18px; border-radius: 18px; border: 2px solid var(--on-page); text-align: center; }
+#incoming p { margin-bottom: 14px; font-weight: 650; overflow-wrap: anywhere; }
+.how { margin-top: 36px; padding: 22px 24px; border-radius: 18px; background: var(--mist); }
+.how h2 { font-size: 1.25rem; }
+.how p { margin-top: 10px; color: var(--ink); }
+@media (max-width: 480px) { label.half { grid-column: 1 / -1; } #move { grid-template-columns: minmax(0, 1fr); } #photo-tools { grid-template-columns: 128px minmax(0, 1fr); gap: 16px; } #move-qr { max-width: 280px; } .show .actions { gap: 10px; } .show button { padding-inline: 16px; } }
+@media (max-width: 350px) { .preset, .colours label { font-size: .875rem; } .presets { column-gap: 8px; } }
+@media (min-width: 860px) {
+  main { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .show { position: sticky; top: 0; height: 100svh; min-height: 640px; align-content: center; }
+  .card { max-width: min(400px, 100svh - 330px); min-width: 300px; }
+  .edit { padding: 56px 5vw; }
+}
+@media (hover: hover) and (pointer: fine) { button:hover { filter: brightness(1.2); } button.plain:hover { background: #25143f14; filter: none; } .show button.plain:hover { background: color-mix(in srgb, var(--on-page) 12%, transparent); } .preset:hover svg { box-shadow: 0 0 0 2px var(--line); } .preset:has(:checked):hover svg { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink); } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="show" aria-label="Your card">
+    <div id="incoming" role="alert" hidden>
+      <p id="incoming-text"></p>
+      <div class="actions"><button type="button" id="use-incoming">Use this card</button><button type="button" id="keep-mine" class="plain">Keep mine</button></div>
+    </div>
+    <h1>Scan to save my contact</h1>
+    <div class="card">
+      <span class="tag" id="sample">Sample card</span>
+      <svg id="qr" role="img" aria-label="QR code" ><rect></rect><image></image><path></path></svg>
+      <p class="name" id="name"></p>
+      <p class="role" id="role"></p>
+    </div>
+    <p id="tip" role="status"></p>
+    <div class="actions">
+      <button type="button" id="start">Make it yours</button>
+      <button type="button" id="keep" hidden>Put it on your devices</button>
+      <button type="button" id="save-image" class="plain" hidden>Save QR image</button>
+      <button type="button" id="send-file" class="plain" hidden>Send contact file</button>
+    </div>
+  </section>
+
+  <section class="edit" aria-labelledby="edit-title">
+    <section id="look" aria-labelledby="look-title">
+      <h2 id="look-title">Style</h2>
+      <fieldset aria-label="Ready-made styles"><div class="presets" id="presets"></div></fieldset>
+      <div id="photo-part">
+        <h3>Photo in the code</h3>
+        <p>Turn the squares into a pixelated picture of your face, your logo or your work. Faces work best close up, on a plain background.</p>
+        <div id="photo-tools" hidden>
+          <canvas id="crop" width="320" height="320" tabindex="0" role="img" aria-label="Photo position. Drag the photo, or use the arrow keys, to move it."></canvas>
+          <div>
+            <label>Zoom<input type="range" id="zoom" min="1" max="4" step="0.05"></label>
+            <fieldset class="seg"><legend>Photo colors</legend><div id="tones"></div></fieldset>
+          </div>
+          <fieldset class="seg wide"><legend>Balance</legend><div id="clarities"></div></fieldset>
+        </div>
+        <div class="photo-buttons">
+          <label class="button">
+            <span id="photo-label">Choose a photo</span><input type="file" id="photo-file" accept="image/*">
+          </label>
+          <button type="button" id="photo-remove" class="plain" hidden>Remove photo</button>
+        </div>
+        <p id="photo-note" role="status" hidden></p>
+      </div>
+      <details id="adjust">
+        <summary>Adjust colors and lettering</summary>
+        <div class="adjust">
+          <div class="colours">
+            <label>Background<input type="color" id="page"></label>
+            <label>Card<input type="color" id="card"></label>
+            <label>Code<input type="color" id="code"></label>
+          </div>
+          <fieldset class="seg"><legend>Code shape</legend><div id="shapes"></div></fieldset>
+          <fieldset class="seg"><legend>Lettering</legend><div id="fonts"></div></fieldset>
+        </div>
+      </details>
+      <p id="style-note" role="status"></p>
+    </section>
+    <h2 id="edit-title">Your details</h2>
+    <p>Fill in only what you want to hand out. Everyone who scans the code gets all of it.</p>
+    <form id="form" autocomplete="on">
+      <label>First name<input id="first" name="first" autocomplete="given-name" autocapitalize="words" maxlength="60" enterkeyhint="next"></label>
+      <label>Last name<input id="last" name="last" autocomplete="family-name" autocapitalize="words" maxlength="60" enterkeyhint="next"></label>
+      <label class="half">Job title<input id="title" name="title" autocomplete="organization-title" maxlength="80" enterkeyhint="next"></label>
+      <label class="half">Company<input id="company" name="company" autocomplete="organization" maxlength="80" enterkeyhint="next"></label>
+      <label class="half">Mobile<input id="mobile" name="mobile" type="tel" autocomplete="tel" maxlength="30" placeholder="+1 415 555 0132" enterkeyhint="next"></label>
+      <label class="half">Work phone<input id="phone" name="phone" type="tel" autocomplete="work tel" maxlength="30" enterkeyhint="next"></label>
+      <label class="wide">Email<input id="email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="you@example.com" enterkeyhint="next"></label>
+      <label class="half">Website<input id="website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" placeholder="example.com" enterkeyhint="next"></label>
+      <label class="half">LinkedIn<input id="linkedin" name="linkedin" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="Link or username" enterkeyhint="next"></label>
+      <label class="wide">Address<input id="address" name="address" autocomplete="off" maxlength="160" enterkeyhint="next"></label>
+      <label class="wide">Note<textarea id="note" name="note" rows="2" maxlength="200" placeholder="Where you met, or what you do"></textarea></label>
+    </form>
+    <div class="foot">
+      <p id="saved">Your details stay in this browser. Nothing is uploaded.</p>
+      <button type="button" id="clear" class="plain" hidden>Clear details</button>
+    </div>
+    <section id="devices" aria-labelledby="devices-title" hidden>
+      <h2 id="devices-title">Put it on your devices</h2>
+      <div class="way" id="way-install">
+        <h3>Home screen or desktop</h3>
+        <p>Open your card like an app, even with no signal.</p>
+        <button type="button" id="install-button">Add it to this device</button>
+        <p id="install-steps" role="status" hidden></p>
+      </div>
+      <div class="way">
+        <h3>Lock screen</h3>
+        <p>A wallpaper with your code placed below the clock, so people can scan it while your phone is locked.</p>
+        <button type="button" id="save-wallpaper">Save wallpaper</button>
+      </div>
+      <div class="way">
+        <h3>Wallet</h3>
+        <p>Save the QR image to your phone first, then make a pass from it. Scan the finished pass once to check it.</p>
+        <p><b>iPhone 15 Pro or later:</b> open the image in Photos, swipe up on it, then tap Add Pass to Wallet if your phone offers it.</p>
+        <p><b>Android:</b> in Google Wallet, tap Add to Wallet, then Photo, and choose the image.</p>
+        <button type="button" id="save-for-wallet">Save QR image</button>
+      </div>
+      <div class="way" id="way-move">
+        <h3>Another device</h3>
+        <p>Made your card on a computer? Scan a code with your own phone and the card opens there, ready to keep.</p>
+        <button type="button" id="move-button" aria-expanded="false" aria-controls="move">Show the code</button>
+        <div id="move" hidden>
+          <svg id="move-qr" role="img" aria-label="QR code that opens your card on another device"><path fill="#25143f"></path></svg>
+          <div>
+            <p>This one is for you, not for the people you meet. It carries your details and style.<span id="photo-stays" hidden> Your photo is too big to fit, so add it again there.</span></p>
+            <button type="button" id="copy-link" class="plain">Copy link instead</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="how">
+      <h2>What happens when someone scans it</h2>
+      <p><b>iPhone:</b> they point the Camera at it, tap the contact banner, then save.</p>
+      <p><b>Android:</b> they use the Camera or Google Lens, tap to add the contact, then save.</p>
+      <p>Your details are inside the code, so it works without signal. If they change, show or print the new code, because old copies keep the old details.</p>
+    </div>
+  </section>
+</main>
+
+<script src="qrcode.js"></script>
+<script src="vcard.js"></script>
+<script src="styles.js"></script>
+<script src="link.js"></script>
+<script src="photo.js"></script>
+<script>
+{
+  const KEY = 'qr-business-card';
+  const SAMPLE = { first: 'Alex', last: 'Rivera', title: 'Garden designer', company: 'Fern & Stone', mobile: '+1 415 555 0132', email: 'alex@example.com', website: 'example.com' };
+  const hosted = !window.claude && location.protocol.startsWith('http'); // claude.ai previews can't be installed or opened by link
+  const installed = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const $ = (id) => document.getElementById(id);
+  const form = $('form');
+  const fields = [...form.elements].filter((el) => el.name);
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8']; // accents and non-Latin names
+
+  const STYLE_KEY = 'qr-business-card-style';
+  const { PRESETS, SHAPES, FONTS, tidy, sameStyle, palette, finder, qrPath, contrast } = cardStyles;
+  let style = tidy(), colours = palette(style);
+
+  let current = SAMPLE, isSample = true, undo = null;
+
+  const read = () => Object.fromEntries(fields.map((el) => [el.name, el.value]));
+  const fill = (c) => fields.forEach((el) => { el.value = typeof c?.[el.name] === 'string' ? c[el.name] : ''; });
+  const filled = (c) => Object.values(c).some((v) => v.trim());
+
+  function encode(text) {
+    // Medium error correction survives glare and smudges. Long cards use the low level to keep the squares big.
+    const qr = qrcode(0, new TextEncoder().encode(text).length > 300 ? 'L' : 'M');
+    qr.addData(text, 'Byte');
+    qr.make();
+    return qr;
+  }
+
+  // `look` is the code as it's drawn everywhere: on screen, in the saved image and on the wallpaper
+  const plainLook = (qr) => {
+    const size = qr.getModuleCount();
+    return { size, path: qrPath(size, (r, c) => qr.isDark(r, c), style.shape), art: null };
+  };
+  let look = null;
+
+  // Draws the code at 1 unit per square, with its top left corner at 0, 0
+  function drawLook(g, { size, path, art }) {
+    if (art) {
+      g.imageSmoothingEnabled = false;
+      g.drawImage(art, 0, 0, size, size);
+      g.fillStyle = colours.ground;
+      for (const [x, y] of [[0, 0], [size - 8, 0], [0, size - 8]]) g.fillRect(x, y, 8, 8);
+    }
+    g.fillStyle = colours.ink;
+    g.fill(new Path2D(path));
+  }
+
+  function showCode(ready) {
+    const svg = $('qr'), size = ready ? look.size : 25;
+    const edge = colours.panel ? 4 : 2, full = size + edge * 2; // a white panel needs its own clear margin
+    svg.setAttribute('viewBox', `${-edge} ${-edge} ${full} ${full}`);
+    const [panel, picture, code] = svg.children;
+    for (const [k, v] of Object.entries({ x: -edge, y: -edge, width: full, height: full, rx: colours.panel ? 3 : 0, fill: colours.ground })) panel.setAttribute(k, v);
+    code.setAttribute('fill', colours.ink);
+    code.setAttribute('d', ready ? look.path : '');
+    if (ready && look.art) {
+      const big = Object.assign(document.createElement('canvas'), { width: size * 9, height: size * 9 }), g = big.getContext('2d');
+      g.scale(9, 9);
+      drawLook(g, look);
+      for (const [k, v] of Object.entries({ x: 0, y: 0, width: size, height: size, href: big.toDataURL() })) picture.setAttribute(k, v);
+      svg.dataset.photo = '1';
+    } else { picture.removeAttribute('href'); delete svg.dataset.photo; }
+  }
+
+  function draw() {
+    const typed = read();
+    isSample = !filled(typed);
+    current = isSample ? SAMPLE : typed;
+    const name = fullName(current);
+    const text = vcard(current);
+    let qr = null;
+    try { qr = encode(text); } catch { /* more text than a QR code can hold */ }
+    look = qr && plainLook(qr);
+
+    // A contact needs a name. Without one, phones save a blank entry or refuse the code.
+    const ready = Boolean(name && qr);
+    const svg = $('qr');
+    if (!ready || !photo) showCode(ready);
+    else { // a photo takes a moment to work in, so wait for a pause in typing
+      clearTimeout(photoTimer);
+      photoTimer = setTimeout(photoLook, svg.dataset.photo ? 160 : 0);
+      if (!svg.dataset.photo) showCode(true);
+    }
+    svg.setAttribute('aria-label', ready ? `QR code with the contact details of ${name}` : 'No QR code yet');
+
+    $('name').textContent = name || 'Your name';
+    const title = current.title?.trim(), company = current.company?.trim();
+    $('role').textContent = [title, company !== name && company].filter(Boolean).join(', ');
+    $('tip').textContent = !name ? 'Add your name or company to get your code.'
+      : !qr ? 'That’s more than a QR code can hold. Shorten the note or address.'
+      : look.size > 101 ? 'This code is too dense to scan reliably. Shorten the note, address or links.'
+      : look.size > 77 ? 'This code is dense. Cut the note or address and it will scan faster.'
+      : isSample ? 'Type your details and this becomes your card.' : '';
+    $('tip').hidden = !$('tip').textContent;
+    $('sample').hidden = $('start').hidden = !isSample;
+    $('save-image').hidden = $('keep').hidden = $('devices').hidden = isSample || !ready;
+    $('move').hidden = true;
+    $('move-button').setAttribute('aria-expanded', 'false');
+    $('move-button').textContent = 'Show the code';
+    $('send-file').hidden = isSample || !ready || Boolean(window.claude); // claude.ai pages can't hand out .vcf files
+    $('clear').hidden = isSample && !undo;
+    $('clear').textContent = isSample && undo ? 'Undo clear' : 'Clear details';
+  }
+
+  function store() {
+    const c = read();
+    try {
+      if (filled(c)) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY);
+    } catch { $('saved').textContent = 'This browser won’t remember your details, so save the QR image. Nothing is uploaded.'; }
+  }
+
+  // Photo codes. The photo is kept on this device, next to the details.
+  const PHOTO_KEY = 'qr-business-card-photo';
+  const TONES = { photo: 'From photo', card: 'From card' };
+  const CLARITIES = { photo: 'More photo', balanced: 'Balanced', scan: 'Clearer code' };
+  let photo = null, photoTimer = 0, checkRun = 0;
+
+  const note = (text) => { $('photo-note').textContent = text; $('photo-note').hidden = !text; };
+  const cropBox = () => { // the square part of the photo in use
+    const { naturalWidth: w, naturalHeight: h } = photo.image, side = Math.min(w, h) / photo.zoom;
+    return { side, x: (w - side) * photo.x, y: (h - side) * photo.y, roomX: w - side, roomY: h - side };
+  };
+  function cropInto(canvas) {
+    const g = canvas.getContext('2d', { willReadFrequently: true }), { side, x, y } = cropBox();
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(photo.image, x, y, side, side, 0, 0, canvas.width, canvas.height);
+    return g;
+  }
+
+  function makePhotoLook(clarity) {
+    const text = vcard(current), bytes = new TextEncoder().encode(text).length, version = photoCode.pickVersion(bytes);
+    if (!version) return null;
+    const qr = qrcode(version, 'L');
+    qr.addData(text, 'Byte'); qr.make();
+    const size = qr.getModuleCount(), cells = Uint8Array.from({ length: size * size }, (_, i) => (qr.isDark(Math.floor(i / size), i % size) ? 1 : 0));
+    const art = Object.assign(document.createElement('canvas'), { width: size * 3, height: size * 3 }), g = cropInto(art);
+    const pixels = photoCode.level(g.getImageData(0, 0, size * 3, size * 3).data), { want, weight } = photoCode.wishes(pixels, size);
+    const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const painted = photoCode.paint({
+      cells: photoCode.choosePadding(cells, size, bytes, want, weight), size, pixels, want, clarity,
+      twoTone: photo.tone === 'card' ? { ink: rgb(colours.ink), ground: rgb(colours.ground) } : null,
+    });
+    g.putImageData(new ImageData(painted, size * 3), 0, 0);
+    return { size, art, path: finder(0, 0, style.shape) + finder(size - 7, 0, style.shape) + finder(0, size - 7, style.shape) };
+  }
+
+  function photoLook(clarity = photo.clarity) {
+    clearTimeout(photoTimer); photoTimer = 0;
+    const made = makePhotoLook(clarity);
+    if (!made) { showCode(true); note('There’s too much text to fit a photo as well. Shorten the note, address or links.'); return; }
+    look = made;
+    showCode(true);
+    check(clarity);
+  }
+  // Saving must never use a code that's a moment out of date
+  const settledLook = () => { if (photoTimer) photoLook(); return look; };
+
+  let reader = null;
+  const loadReader = () => (reader ??= new Promise((done, fail) => {
+    document.head.append(Object.assign(document.createElement('script'), { src: 'jsqr.js', onload: done, onerror: () => { reader = null; fail(new Error('offline')); } }));
+  }));
+  // Reads the code back the way a camera might see it: small and slightly out of focus
+  function reads(which, perSquare, blur) {
+    const side = Math.round((which.size + 8) * perSquare), big = document.createElement('canvas'), small = document.createElement('canvas');
+    big.width = big.height = (which.size + 8) * 9; small.width = small.height = side;
+    const g = big.getContext('2d'), s = small.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = colours.ground; g.fillRect(0, 0, big.width, big.height);
+    g.scale(9, 9); g.translate(4, 4); drawLook(g, which);
+    s.imageSmoothingQuality = 'high';
+    if (blur) { // shrink and stretch, since Safari's canvas has no blur filter
+      const soft = document.createElement('canvas');
+      soft.width = soft.height = Math.round((which.size + 8) * blur);
+      const f = soft.getContext('2d');
+      f.imageSmoothingQuality = 'high'; f.drawImage(big, 0, 0, soft.width, soft.height);
+      s.drawImage(soft, 0, 0, side, side);
+    } else s.drawImage(big, 0, 0, side, side);
+    const found = jsQR(s.getImageData(0, 0, side, side).data, side, side, { inversionAttempts: 'dontInvert' });
+    return Boolean(found) && new TextDecoder().decode(Uint8Array.from(found.binaryData)) === vcard(current);
+  }
+  async function check(clarity) {
+    const run = ++checkRun, which = look;
+    try { await loadReader(); } catch { note('The photo code couldn’t be checked while you’re offline. Scan it yourself before you use it.'); return; }
+    await new Promise((done) => setTimeout(done, 250)); // let a drag or some typing finish first
+    if (run !== checkRun || look !== which) return;
+    if (reads(which, 6, 0) && reads(which, 5, 3)) {
+      note((clarity !== photo.clarity ? 'Made a little clearer so it can be read. ' : '') + 'This code passed a scan check. Photo codes need a closer, steadier scan than plain ones, so try it with a phone before you print it.');
+      return;
+    }
+    const order = Object.keys(CLARITIES), next = order[order.indexOf(clarity) + 1];
+    if (next) photoLook(next);
+    else note('This photo makes a code that’s hard to read. Try one with a plainer background, or remove it.');
+  }
+
+  function showPhotoTools() {
+    $('photo-tools').hidden = $('photo-remove').hidden = !photo;
+    $('photo-stays').hidden = !photo;
+    $('photo-label').textContent = photo ? 'Change photo' : 'Choose a photo';
+    if (!photo) return;
+    $('zoom').value = photo.zoom;
+    $('tone-' + photo.tone).checked = $('clarity-' + photo.clarity).checked = true;
+    cropInto($('crop'));
+  }
+  function storePhoto() {
+    try {
+      if (!photo) localStorage.removeItem(PHOTO_KEY);
+      else { const { image, ...rest } = photo; localStorage.setItem(PHOTO_KEY, JSON.stringify(rest)); }
+    } catch { /* full or off: the photo works until the page closes */ }
+  }
+  const openImage = (src) => new Promise((done, fail) => { const i = new Image(); i.onload = () => done(i); i.onerror = fail; i.src = src; });
+  async function usePhoto(saved) {
+    if (!/^data:image\/jpeg;base64,/.test(saved?.src)) return;
+    const between = (v, low, high, other) => (Number.isFinite(v) ? Math.min(high, Math.max(low, v)) : other);
+    photo = {
+      src: saved.src, image: await openImage(saved.src),
+      x: between(saved.x, 0, 1, 0.5), y: between(saved.y, 0, 1, 0.35), zoom: between(saved.zoom, 1, 4, 1),
+      tone: Object.hasOwn(TONES, saved.tone) ? saved.tone : 'photo', clarity: Object.hasOwn(CLARITIES, saved.clarity) ? saved.clarity : 'balanced',
+    };
+    showPhotoTools(); draw();
+  }
+  async function pickPhoto(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const image = await openImage(url), scale = Math.min(1, 640 / Math.min(image.naturalWidth, image.naturalHeight), 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+      const c = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(image.naturalWidth * scale)), height: Math.max(1, Math.round(image.naturalHeight * scale)) }), g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); // logos are often see-through
+      g.drawImage(image, 0, 0, c.width, c.height);
+      await usePhoto({ src: c.toDataURL('image/jpeg', 0.85), tone: photo?.tone, clarity: photo?.clarity });
+      storePhoto();
+    } catch { note('That file couldn’t be opened as a photo. Try a JPEG or PNG.'); } finally { URL.revokeObjectURL(url); }
+  }
+  function changePhoto(change) {
+    Object.assign(photo, change);
+    cropInto($('crop')); storePhoto(); draw();
+  }
+
+  // The saved picture is the card as it looks on screen
+  async function qrImage(which = settledLook()) {
+    const W = 1200, pad = 80, inner = W - pad * 2, n = which.size;
+    const name = fullName(current), role = $('role').textContent, { css } = FONTS[style.font];
+    await Promise.all([document.fonts.load(css.replace('1em', '76px'), name), document.fonts.load('400 40px Recursive', role)]).catch(() => {});
+    const cell = Math.floor((inner - 40) / (n + 8)), box = cell * (n + 8); // 4 clear squares each side, as the standard asks
+    const top = pad + Math.round((inner - box) / 2), room = inner - 100;
+    const canvas = document.createElement('canvas'), g = canvas.getContext('2d');
+    // A long name goes on two lines, and shrinks only if that still isn't enough
+    const nameFont = (px) => css.replace('1em', px + 'px');
+    g.font = nameFont(76);
+    const first = current.first?.trim(), last = current.last?.trim();
+    const lines = g.measureText(name).width > room && first && last ? [first, last] : [name];
+    const H = top + box + (role ? 250 : 190) + (lines.length - 1) * 88 + pad;
+    Object.assign(canvas, { width: W, height: H });
+    const rounded = (x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
+    g.fillStyle = colours.page; g.fillRect(0, 0, W, H);
+    rounded(pad, pad, inner, H - pad * 2, 56, colours.card);
+    const left = Math.round((W - box) / 2);
+    if (colours.panel) rounded(left, top, box, box, cell * 3, colours.ground);
+    g.save();
+    g.translate(left + cell * 4, top + cell * 4); g.scale(cell, cell);
+    drawLook(g, which);
+    g.restore();
+    g.fillStyle = colours.onCard; g.textAlign = 'center';
+    const write = (text, font, px, y) => {
+      g.font = font(px);
+      const w = g.measureText(text).width;
+      if (w > room) g.font = font(Math.max(20, Math.floor(px * room / w)));
+      g.fillText(text, W / 2, y, room);
+    };
+    let y = top + box + (colours.panel ? 110 : 80);
+    for (const line of lines) { write(line, nameFont, 76, y); y += 88; }
+    if (role) write(role, (px) => `400 ${px}px Recursive, system-ui, sans-serif`, 40, y - 18);
+    return new Promise((done) => canvas.toBlob(done, 'image/png'));
+  }
+
+  // A picture the shape of this phone's screen. The clock sits in the top third and the torch and
+  // camera buttons in the bottom eighth, so the code goes between them.
+  async function wallpaper() {
+    const phone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600;
+    const [short, long] = phone ? [screen.width, screen.height].sort((a, b) => a - b).map((v) => Math.round(v * devicePixelRatio)) : [1206, 2622];
+    const which = settledLook(), n = which.size, name = fullName(current), { css } = FONTS[style.font];
+    await document.fonts.load(css.replace('1em', '60px'), name).catch(() => {});
+    const canvas = Object.assign(document.createElement('canvas'), { width: short, height: long }), g = canvas.getContext('2d');
+    const cell = Math.floor(Math.min(short * 0.78, long * 0.4) / (n + 8)), box = cell * (n + 8);
+    const left = Math.round((short - box) / 2), top = Math.round(long * 0.59 - box / 2);
+    g.fillStyle = colours.page; g.fillRect(0, 0, short, long);
+    g.beginPath(); g.roundRect(left, top, box, box, cell * 3); g.fillStyle = colours.ground; g.fill();
+    g.save(); g.translate(left + cell * 4, top + cell * 4); g.scale(cell, cell);
+    drawLook(g, which); g.restore();
+    let px = Math.round(short * 0.055);
+    g.font = css.replace('1em', px + 'px');
+    px = Math.min(px, Math.floor(px * box / g.measureText(name).width));
+    g.font = css.replace('1em', px + 'px');
+    g.fillStyle = colours.onPage; g.textAlign = 'center';
+    g.fillText(name, short / 2, top + box + short * 0.085, box);
+    return new Promise((done) => canvas.toBlob(done, 'image/png'));
+  }
+
+  // Phones get the share sheet (Photos, AirDrop, Messages); computers get a download
+  async function deliver(blob, filename) {
+    if (window.claude?.use) {
+      const downloads = await window.claude.use('downloads');
+      if (!downloads) throw new Error('unavailable');
+      await downloads.save({ filename, data: blob });
+      return;
+    }
+    const file = new File([blob], filename, { type: blob.type });
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) return navigator.share({ files: [file] });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: filename });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }
+  const fileName = () => fullName(current).replace(/[\\/:*?"<>|]+/g, '').trim() || 'contact';
+  const handOver = (make, ext) => async () => {
+    try { await deliver(await make(), `${fileName()}${ext}`); }
+    catch (e) {
+      if (e?.name === 'AbortError' || e?.code === 'declined') return; // they changed their mind
+      $('tip').hidden = false;
+      $('tip').textContent = 'The file wasn’t saved. A screenshot of the code works just as well.';
+      $('tip').scrollIntoView({ block: 'center' });
+    }
+  };
+
+  function swatch(p) {
+    const c = palette(p);
+    return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="${c.page}"/><rect x="12" y="8" width="36" height="44" rx="6" fill="${c.card}"/>`
+      + `<rect x="18" y="12" width="24" height="24" rx="3" fill="${c.ground}"/><path fill="${c.ink}" transform="translate(20 14) scale(2.857)" d="${finder(0, 0, p.shape)}"/>`
+      + `<text x="30" y="48" text-anchor="middle" fill="${c.onCard}" style="font:${FONTS[p.font].css.replace('1em', '11px').replaceAll('"', "'")}">Aa</text></svg>`;
+  }
+  const option = (group, value, label) => `<input type="radio" name="${group}" id="${group}-${value}" value="${value}">${label}`;
+  $('tones').innerHTML = Object.entries(TONES).map(([id, name]) => `<label>${option('tone', id, name)}</label>`).join('');
+  $('clarities').innerHTML = Object.entries(CLARITIES).map(([id, name]) => `<label>${option('clarity', id, name)}</label>`).join('');
+  $('presets').innerHTML = PRESETS.map((p) => `<label class="preset">${option('preset', p.id, swatch(p) + p.name)}</label>`).join('');
+  $('shapes').innerHTML = Object.entries(SHAPES).map(([id, name]) => `<label>${option('shape', id, name)}</label>`).join('');
+  $('fonts').innerHTML = Object.entries(FONTS).map(([id, f]) => `<label>${option('font', id, f.name)}</label>`).join('');
+
+  function applyStyle(next, save = true) {
+    style = tidy(next);
+    colours = palette(style);
+    const root = document.documentElement.style;
+    for (const [k, v] of Object.entries({ page: colours.page, card: colours.card, 'on-page': colours.onPage, 'on-card': colours.onCard })) root.setProperty('--' + k, v);
+    root.setProperty('--button-text', contrast(colours.page, colours.onPage) >= 4.5 ? colours.page : colours.onPage === '#ffffff' ? '#111111' : '#ffffff');
+    $('name').style.font = FONTS[style.font].css.replace('1em', '1.75rem/1.12');
+    document.querySelector('meta[name=theme-color]').content = colours.page;
+    for (const p of PRESETS) $('preset-' + p.id).checked = sameStyle(p, style);
+    for (const k of ['page', 'card', 'code']) $(k).value = style[k];
+    $('shape-' + style.shape).checked = $('font-' + style.font).checked = true;
+    $('style-note').textContent = colours.darkened ? 'That code color is too pale for phones to read, so the card uses a darker shade of it.' : '';
+    $('style-note').hidden = !colours.darkened;
+    if (save) try { localStorage.setItem(STYLE_KEY, JSON.stringify(style)); } catch { /* storage is off */ }
+    draw();
+  }
+  $('presets').addEventListener('change', (e) => applyStyle(PRESETS.find((p) => p.id === e.target.value)));
+  $('adjust').addEventListener('input', (e) => {
+    const key = e.target.type === 'radio' ? e.target.name : e.target.id;
+    applyStyle({ ...style, [key]: e.target.value });
+  });
+
+  // Moving the card to another device, or into an installed copy of this page
+  const styleForLink = () => PRESETS.find((p) => sameStyle(p, style))?.id ?? style;
+  const styleFromLink = (s) => (typeof s === 'string' ? PRESETS.find((p) => p.id === s) : s);
+  const cardLinkUrl = () => location.origin + location.pathname + '#' + cardLink.pack(read(), styleForLink());
+
+  $('way-move').hidden = !hosted;
+  $('move-button').addEventListener('click', () => {
+    const open = $('move').hidden;
+    $('move').hidden = !open;
+    $('move-button').setAttribute('aria-expanded', open);
+    $('move-button').textContent = open ? 'Hide the code' : 'Show the code';
+    if (!open) return;
+    const qr = qrcode(0, 'L');
+    qr.addData(cardLinkUrl(), 'Byte'); qr.make();
+    const n = qr.getModuleCount();
+    $('move-qr').setAttribute('viewBox', `-2 -2 ${n + 4} ${n + 4}`);
+    $('move-qr').firstElementChild.setAttribute('d', qrPath(n, (r, c) => qr.isDark(r, c), 'square'));
+    $('copy-link').textContent = 'Copy link instead';
+  });
+  $('copy-link').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(cardLinkUrl()); $('copy-link').textContent = 'Link copied'; }
+    catch { $('copy-link').textContent = 'Couldn’t copy. Use the code'; }
+  });
+
+  // Chrome, Edge and Android can install from a button. Safari and Firefox need the person to do it.
+  let installPrompt = null;
+  $('way-install').hidden = !hosted || installed;
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
+  addEventListener('appinstalled', () => { $('install-steps').hidden = false; $('install-steps').textContent = 'Done. Look for “My card” with your other apps.'; });
+  $('install-button').addEventListener('click', async () => {
+    if (installPrompt) {
+      const prompt = installPrompt;
+      installPrompt = null; // it can only be used once
+      await prompt.prompt();
+      return;
+    }
+    if (!('onbeforeinstallprompt' in window)) {
+      // Safari gives an installed page its own empty storage. Putting the card in the address
+      // means the installed copy opens with it. The manifest would override that address.
+      $('manifest')?.remove();
+      history.replaceState(null, '', cardLinkUrl());
+    }
+    $('install-steps').hidden = false;
+    $('install-steps').textContent = 'standalone' in navigator && navigator.maxTouchPoints > 1 ? 'Tap the Share button (it may be inside the ••• menu), then Add to Home Screen.'
+      : /Macintosh/.test(navigator.userAgent) && !('onbeforeinstallprompt' in window) && !/Firefox/.test(navigator.userAgent) ? 'In the menu bar, choose File, then Add to Dock.'
+      : 'Open your browser’s menu and choose Install or Add to Home Screen. If you see neither, bookmark this page.';
+    if (photo && !('onbeforeinstallprompt' in window)) $('install-steps').textContent += ' Your photo won’t come along, so add it again there.';
+  });
+
+  $('photo-file').addEventListener('change', (e) => { const [file] = e.target.files; if (file) pickPhoto(file); e.target.value = ''; });
+  $('photo-remove').addEventListener('click', () => { clearTimeout(photoTimer); photoTimer = 0; checkRun++; photo = null; storePhoto(); note(''); showPhotoTools(); draw(); });
+  $('zoom').addEventListener('input', (e) => changePhoto({ zoom: Number(e.target.value) }));
+  $('tones').addEventListener('change', (e) => changePhoto({ tone: e.target.value }));
+  $('clarities').addEventListener('change', (e) => changePhoto({ clarity: e.target.value }));
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  // Moves the picture by a share of the box's width, the way the finger goes
+  const slide = (dx, dy) => { const { side, roomX, roomY } = cropBox(); changePhoto({ x: roomX ? clamp(photo.x - dx * side / roomX) : 0.5, y: roomY ? clamp(photo.y - dy * side / roomY) : 0.5 }); };
+  let held = null;
+  $('crop').addEventListener('pointerdown', (e) => { held = [e.clientX, e.clientY]; e.target.setPointerCapture(e.pointerId); });
+  $('crop').addEventListener('pointermove', (e) => {
+    if (!held) return;
+    const w = e.target.clientWidth;
+    slide((e.clientX - held[0]) / w, (e.clientY - held[1]) / w);
+    held = [e.clientX, e.clientY];
+  });
+  for (const type of ['pointerup', 'pointercancel']) $('crop').addEventListener(type, () => { held = null; });
+  $('crop').addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: [-0.04, 0], ArrowRight: [0.04, 0], ArrowUp: [0, -0.04], ArrowDown: [0, 0.04] }[e.key];
+    if (step) { e.preventDefault(); slide(...step); }
+  });
+
+  let incoming = null;
+  const accept = (card) => { fill(card.details); undo = null; store(); applyStyle(styleFromLink(card.style)); };
+  function receive() {
+    const card = cardLink.unpack(location.hash);
+    if (!card) return;
+    history.replaceState(null, '', location.pathname);
+    const mine = read();
+    if (!filled(mine)) accept(card);
+    // An installed copy opens with the same old address every time, so its own saved card wins
+    else if (!installed && JSON.stringify(mine) !== JSON.stringify(card.details)) {
+      incoming = card;
+      $('incoming-text').textContent = `This link has a card for ${fullName(card.details) || 'someone'}. Replace the one saved here?`;
+      $('incoming').hidden = false;
+      $('incoming').scrollIntoView({ block: 'center' });
+    }
+  }
+  $('use-incoming').addEventListener('click', () => { accept(incoming); $('incoming').hidden = true; });
+  $('keep-mine').addEventListener('click', () => { $('incoming').hidden = true; });
+  addEventListener('hashchange', receive);
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); document.activeElement?.blur(); });
+  form.addEventListener('input', () => { undo = null; store(); draw(); });
+  $('start').addEventListener('click', () => $('first').focus());
+  $('save-image').addEventListener('click', handOver(() => qrImage(), ' QR.png'));
+  $('save-for-wallet').addEventListener('click', handOver(() => qrImage(plainLook(encode(vcard(current)))), ' QR.png')); // wallets find a plain code more easily
+  $('save-wallpaper').addEventListener('click', handOver(wallpaper, ' lock screen.png'));
+  $('keep').addEventListener('click', () => $('devices').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  $('send-file').addEventListener('click', handOver(async () => new Blob([vcard(current)], { type: 'text/vcard' }), '.vcf'));
+  $('clear').addEventListener('click', () => {
+    if (isSample && undo) { fill(undo); undo = null; } else { undo = read(); fill({}); }
+    store(); draw();
+  });
+
+  try { fill(JSON.parse(localStorage.getItem(KEY))); } catch { /* first visit, or storage is off */ }
+  let savedStyle;
+  try { savedStyle = JSON.parse(localStorage.getItem(STYLE_KEY)); } catch { /* same */ }
+  applyStyle(savedStyle, false);
+  receive();
+  try { usePhoto(JSON.parse(localStorage.getItem(PHOTO_KEY))).catch(() => {}); } catch { /* same */ }
+
+  if (!window.claude && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+</script>
+</body>
+</html>
