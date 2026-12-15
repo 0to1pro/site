@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>QR business card</title>
 <meta name="claude:search" content="A digital business card maker. A person types their name, phone, email and links, and the page draws a QR code that opens the new contact screen on any phone that scans it. They pick a style, can turn the code into a pixelated version of an uploaded photo, and can save it as a wallpaper or an image. It opens as a lilac page with a white card holding a large QR code, beside a simple form. Also known as a vCard QR generator, photo QR code or contact QR code.">
-<meta name="description" content="Type your details, show the QR code, and anyone who scans it gets you as a new contact on their phone. Nothing is uploaded.">
+<meta name="description" content="Type your details, show the QR code, and anyone who scans it gets you as a new contact on their phone. Free, no account.">
 <link rel="canonical" href="https://0to1.pro/card/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://0to1.pro/card/">
@@ -153,6 +153,25 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
   .card { max-width: min(400px, 100svh - 330px); min-width: 300px; }
   .edit { padding: 56px 5vw; }
 }
+/* "Want to hear from Roman?" Both answers look the same on purpose: consent only counts if no is as easy as yes. */
+#hello { width: min(100% - 32px, 480px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 26px 24px; border: 0; border-radius: 24px; color: var(--ink); background: #fff; }
+#hello::backdrop { background: #25143f99; }
+#hello form { display: block; margin: 0; }
+#hello h2 { font-size: 1.5rem; }
+#hello p { margin-top: 12px; }
+#hello label { margin-top: 16px; }
+#hello dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 14px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--mist); }
+#hello dt { color: var(--soft); }
+#hello dd { margin: 0; overflow-wrap: anywhere; }
+#hello .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 20px; }
+#hello .small, #roman .small { font-size: .9375rem; color: var(--soft); }
+#hello-error { font-weight: 650; }
+#hello b { overflow-wrap: anywhere; }
+#hello h2:focus { outline: none; }
+#roman { margin-top: 48px; padding-top: 28px; border-top: 1.5px solid #d9cdf3; }
+#roman p, #roman button { margin-top: 12px; }
+.edit a, #hello a { color: var(--ink); text-underline-offset: .18em; }
+
 /* Just the finished card: how it opens once it's installed or moved to another device */
 .card-only .edit, .card-only .show .actions:not(#view-actions), html:not(.card-only) #view-actions, html:not(.card-only) #view-steps { display: none; }
 .card-only main { display: block; }
@@ -245,7 +264,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
       <label class="wide">Note<textarea id="note" name="note" rows="2" maxlength="200" placeholder="Where you met, or what you do"></textarea></label>
     </form>
     <div class="foot">
-      <p id="saved">Your details stay in this browser. Nothing is uploaded.</p>
+      <p id="saved">Your card is made and saved in this browser. Nothing is sent anywhere unless you say yes to hearing from Roman. <a href="/privacy">Privacy</a></p>
       <button type="button" id="clear" class="plain" hidden>Clear details</button>
     </div>
     <section id="devices" aria-labelledby="devices-title" hidden>
@@ -281,6 +300,12 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
         </div>
       </div>
     </section>
+    <section id="roman" aria-labelledby="roman-title" hidden>
+      <h3 id="roman-title">Made by Roman at 0 to 1 Pro</h3>
+      <p id="roman-text"></p>
+      <button type="button" id="roman-button" class="plain">Hear from Roman</button>
+      <p class="small"><a id="my-data" href="https://my.0to1.pro/my-data">See, stop or delete what you sent</a> · <a href="/privacy">Privacy</a></p>
+    </section>
     <div class="how">
       <h2>What happens when someone scans it</h2>
       <p><b>iPhone:</b> they point the Camera at it, tap the contact banner, then save.</p>
@@ -289,6 +314,23 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
     </div>
   </section>
 </main>
+
+<dialog id="hello" aria-labelledby="hello-title">
+  <form id="hello-form" method="dialog" novalidate>
+    <h2 id="hello-title" tabindex="-1" autofocus>Want to hear from Roman?</h2>
+    <p>Roman Gurovich made this free tool. His business, 0 to 1 Pro, builds software for small businesses. If you say yes, he can email you about what he could build for yours.</p>
+    <label>Your email<input id="hello-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" enterkeyhint="done"></label>
+    <div id="hello-also"><p class="small">He’d also get this, and nothing else from your card:</p><dl id="hello-list"></dl></div>
+    <p id="hello-error" role="alert" hidden></p>
+    <div class="answers"><button type="submit" id="hello-yes">Yes, send these</button><button type="button" id="hello-no">No thanks</button></div>
+    <p class="small">Your card works the same either way. If you say yes, you’ll confirm by email first, and you can stop or delete it any time. <a href="/privacy" target="_blank">Privacy</a></p>
+  </form>
+  <div id="hello-sent" hidden>
+    <h2 id="hello-sent-title" tabindex="-1">Check your email</h2>
+    <p>We sent a message to <b id="hello-to"></b>. Press the button in it and Roman can write to you. Until then, he won’t.</p>
+    <div class="answers"><button type="button" id="hello-next"></button></div>
+  </div>
+</dialog>
 
 <script src="qrcode.js"></script>
 <script src="vcard.js"></script>
@@ -392,6 +434,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
     $('tip').hidden = !$('tip').textContent;
     $('sample').hidden = $('start').hidden = !isSample;
     $('save-image').hidden = $('keep').hidden = $('devices').hidden = isSample || !ready;
+    $('roman').hidden = !hosted || isSample || !ready;
     $('move').hidden = true;
     $('move-button').setAttribute('aria-expanded', 'false');
     $('move-button').textContent = 'Show the code';
@@ -406,7 +449,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
     try {
       if (filled(c)) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY);
       localStorage.setItem(TIME_KEY, Date.now());
-    } catch { $('saved').textContent = 'This browser won’t remember your details, so save the QR image. Nothing is uploaded.'; }
+    } catch { $('saved').textContent = 'This browser won’t remember your details, so save the QR image.'; }
   }
 
   // Photo codes. The photo is kept on this device, next to the details.
@@ -623,6 +666,66 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
     }
   };
 
+  // Hearing from Roman. Everyone who makes a card is asked once, the first time they take it away, and
+  // nothing is sent without a yes. The words they agree to are in src/card-consent.js in the ops repo:
+  // if the dialog's meaning changes, add a version there first, then change CONSENT_VERSION here.
+  const CONSENT_VERSION = '2026-12-15';
+  const HELLO_KEY = 'qr-business-card-hello'; // 'yes' or 'no', so nobody is asked twice
+  const LEADS = location.hostname === '0to1.pro' ? 'https://my.0to1.pro' : 'https://my-staging.0to1.pro';
+  $('my-data').href = LEADS + '/my-data';
+  let hello = null, afterHello = null, sending = false;
+  try { hello = localStorage.getItem(HELLO_KEY); } catch { /* storage is off */ }
+  function setHello(answer, email) {
+    hello = answer;
+    try { localStorage.setItem(HELLO_KEY, answer); } catch { /* same */ }
+    $('roman-text').textContent = email ? `Check ${email} for a message from Roman, and press the button in it to confirm. Until you do, he won’t write to you.`
+      : answer === 'yes' ? 'You asked to hear from Roman. He can write to you once you’ve pressed the button in the email you got.'
+      : 'Need software for your business? Roman can email you about what he could build.';
+    $('roman-button').hidden = answer === 'yes';
+  }
+  const helloDetails = () => ({ name: fullName(current), title: (current.title || '').trim(), company: (current.company || '').trim(), website: (current.website || '').trim() });
+  function askHello(then) {
+    afterHello = then;
+    const d = helloDetails();
+    $('hello-email').value = (current.email || '').trim();
+    $('hello-list').replaceChildren(...[['Name', d.name], ['Job title', d.title], ['Company', d.company], ['Website', d.website]].filter(([, v]) => v)
+      .flatMap(([k, v]) => [Object.assign(document.createElement('dt'), { textContent: k }), Object.assign(document.createElement('dd'), { textContent: v })]));
+    $('hello-error').hidden = $('hello-sent').hidden = true;
+    $('hello-form').hidden = false;
+    $('hello').showModal();
+    $('hello-title').focus(); // not the email box, which would open the keyboard over the question
+  }
+  function endHello() { const then = afterHello; afterHello = null; if ($('hello').open) $('hello').close(); then?.(); }
+  // Runs an action, asking first if they haven't been asked. An installed or moved copy never asks: it may be a second device.
+  const firstAsk = (action) => () => (hosted && !hello && !isSample && !installed && navigator.onLine ? askHello(action) : action());
+  $('hello-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    const email = $('hello-email').value.trim();
+    const error = (text) => { $('hello-error').textContent = text; $('hello-error').hidden = false; };
+    if (!email || !$('hello-email').checkValidity()) { error('Enter your email address, or choose No thanks.'); $('hello-email').focus(); return; }
+    sending = true;
+    $('hello-yes').textContent = 'Sending…';
+    try {
+      const res = await fetch(LEADS + '/card/join', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, ...helloDetails(), consent: CONSENT_VERSION }), credentials: 'omit', referrerPolicy: 'no-referrer' });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || '');
+      setHello('yes', email);
+      // Phones only allow a save or share right after a tap, so the next step gets its own button
+      $('hello-to').textContent = email;
+      $('hello-next').textContent = afterHello ? 'Continue with my card' : 'Done';
+      $('hello-form').hidden = true;
+      $('hello-sent').hidden = false;
+      $('hello-sent-title').focus();
+    } catch (err) { error((err instanceof TypeError ? '' : err.message) || 'That didn’t go through. Try again, or choose No thanks to carry on.'); }
+    finally { sending = false; $('hello-yes').textContent = 'Yes, send these'; }
+  });
+  $('hello-no').addEventListener('click', () => { if (hello !== 'yes') setHello('no'); endHello(); });
+  $('hello-next').addEventListener('click', endHello);
+  $('hello').addEventListener('cancel', (e) => { e.preventDefault(); if (hello === 'yes') endHello(); else if (!sending) $('hello-no').click(); }); // Esc or the back gesture is a no
+  $('roman-button').addEventListener('click', () => askHello(null));
+  setHello(hello === 'yes' ? 'yes' : hello);
+
   function swatch(p) {
     const c = palette(p);
     return `<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="${c.page}"/><rect x="12" y="8" width="36" height="44" rx="6" fill="${c.card}"/>`
@@ -686,7 +789,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
   });
 
   $('way-move').hidden = !hosted;
-  $('move-button').addEventListener('click', () => {
+  $('move-button').addEventListener('click', firstAsk(() => {
     const open = $('move').hidden;
     $('move').hidden = !open;
     $('move-button').setAttribute('aria-expanded', open);
@@ -698,7 +801,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
     $('move-qr').setAttribute('viewBox', `-2 -2 ${n + 4} ${n + 4}`);
     $('move-qr').firstElementChild.setAttribute('d', qrPath(n, (r, c) => qr.isDark(r, c), 'square'));
     $('copy-link').textContent = 'Copy link instead';
-  });
+  }));
   $('copy-link').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(cardLinkUrl(true)); $('copy-link').textContent = 'Link copied'; }
     catch { $('copy-link').textContent = 'Couldn’t copy. Use the code'; }
@@ -725,7 +828,7 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
       : /Macintosh/.test(navigator.userAgent) && safari && !/Firefox/.test(navigator.userAgent) ? 'In the menu bar, choose File, then Add to Dock.'
       : 'Open your browser’s menu and choose Install or Add to Home Screen. If you see neither, bookmark this page.');
   }
-  $('install-button').addEventListener('click', install);
+  $('install-button').addEventListener('click', firstAsk(install));
   $('view-install').addEventListener('click', install);
 
   $('photo-file').addEventListener('change', (e) => { const [file] = e.target.files; if (file) pickPhoto(file); e.target.value = ''; });
@@ -786,13 +889,20 @@ h3 { margin: 0; font-size: 1.1875rem; font-weight: 750; line-height: 1.2; }
   form.addEventListener('submit', (e) => { e.preventDefault(); document.activeElement?.blur(); });
   form.addEventListener('input', () => { undo = null; store(); draw(); });
   $('start').addEventListener('click', () => $('first').focus());
-  $('save-image').addEventListener('click', handOver(() => qrImage(), ' QR.png'));
-  $('save-for-wallet').addEventListener('click', handOver(() => qrImage(plainLook(encode(vcard(current)))), ' QR.png')); // wallets find a plain code more easily
-  $('save-wallpaper').addEventListener('click', handOver(wallpaper, ' lock screen.png'));
+  $('save-image').addEventListener('click', firstAsk(handOver(() => qrImage(), ' QR.png')));
+  $('save-for-wallet').addEventListener('click', firstAsk(handOver(() => qrImage(plainLook(encode(vcard(current)))), ' QR.png'))); // wallets find a plain code more easily
+  $('save-wallpaper').addEventListener('click', firstAsk(handOver(wallpaper, ' lock screen.png')));
   $('keep').addEventListener('click', () => $('devices').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-  $('send-file').addEventListener('click', handOver(async () => new Blob([vcard(current)], { type: 'text/vcard' }), '.vcf'));
+  $('send-file').addEventListener('click', firstAsk(handOver(async () => new Blob([vcard(current)], { type: 'text/vcard' }), '.vcf')));
   $('clear').addEventListener('click', () => {
-    if (isSample && undo) { fill(undo); undo = null; } else { undo = read(); fill({}); }
+    if (isSample && undo) {
+      fill(undo.details); photo = undo.photo; undo = null;
+      if (photo) { storePhoto(); showPhotoTools(); }
+    } else {
+      undo = { details: read(), photo };
+      removePhoto(); // clearing means everything, the photo too
+      fill({});
+    }
     store(); draw();
   });
 
