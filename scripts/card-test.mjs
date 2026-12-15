@@ -41,6 +41,8 @@ const { pack, unpack } = cardLink;
 const trip = unpack('#' + pack({ first: 'Zoë', company: '株式会社', note: '', extra: 'x' }, 'night'));
 assert.equal(trip.details.first + trip.details.company + trip.style, 'Zoë株式会社night');
 assert.ok(!('extra' in trip.details));
+assert.equal(unpack(pack({ first: 'Ana' }, 'night', { time: 5, photo: { src: 'x'.repeat(20000) } })).photo.src.length, 20000);
+assert.equal(unpack(pack({ first: 'Ana' }, 'night', { time: 'soon' })).time, 0);
 const raw = (o) => '#card=' + Buffer.from(JSON.stringify(o)).toString('base64url');
 assert.equal(unpack(raw({ d: { first: 'x'.repeat(999), last: { a: 1 } } })).details.first.length, 60);
 for (const bad of ['', '#card=', '#card=%%%', '#card=abcd', '#other', raw(null), raw({ d: {} })]) assert.equal(unpack(bad), null, bad);
