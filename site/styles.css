@@ -257,6 +257,28 @@ figcaption { margin-top: 16px; color: var(--soft); }
 .faq h3 { font-size: 1.25rem; }
 .faq p { margin-top: 10px; color: var(--soft); max-width: 36em; }
 
+/* Media pack: pictures of each file, with its downloads underneath */
+.pack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px clamp(16px, 2vw, 24px); margin-top: 48px; }
+.pack.four { grid-template-columns: repeat(4, 1fr); }
+.pack.two { grid-template-columns: 1fr 1fr; }
+.pack.one { grid-template-columns: 1fr; }
+.pack + .pack { margin-top: 36px; }
+.tile { display: grid; grid-template-rows: 100%; place-items: center; height: 240px; padding: 24px; border-radius: var(--radius); background: var(--mist); overflow: hidden; }
+.tile img { width: 100%; max-width: 280px; max-height: 100%; object-fit: contain; }
+.tile.ink { background: var(--ink); }
+.tile.round img { width: auto; height: 100%; border-radius: 50%; }
+.tile.shot { display: block; height: auto; padding: 0; }
+.tile.shot img { max-width: none; }
+.pack figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; margin-top: 8px; }
+.pack .links { gap: 0 18px; color: var(--ink); }
+blockquote { margin: 24px 0 0; padding: clamp(22px, 2.4vw, 32px); border-radius: var(--radius); background: #fff; font-size: 1.1875rem; }
+#words .example { margin-top: 0; }
+.swatches { display: grid; gap: 14px; margin-top: 24px; }
+.swatches li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; min-height: 56px; padding-left: 76px; position: relative; }
+.swatches li::before { content: ''; position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 50%; background: var(--c); }
+.swatches code { font: inherit; }
+.swatches span { width: 100%; margin-top: -8px; color: var(--soft); }
+
 @media (hover: hover) and (pointer: fine) {
   .button:hover { background: #3d2465; }
   footer .button:hover { background: #ffe483; }
@@ -296,6 +318,7 @@ figcaption { margin-top: 16px; color: var(--soft); }
   .free article:last-child:nth-child(odd) img { grid-row: 1 / -1; }
   .cards { grid-template-columns: 1fr 1fr; }
   .cards.three { grid-template-columns: 1fr; max-width: 40em; }
+  .pack, .pack.four { grid-template-columns: 1fr 1fr; }
   .cards.areas { grid-template-columns: 1fr 1fr; }
   .example, .faq > div { grid-template-columns: 1fr; }
   .example figure { max-width: 34rem; }
@@ -329,6 +352,8 @@ figcaption { margin-top: 16px; color: var(--soft); }
   .foot .links { margin-left: 0; width: 100%; }
   .cards, .cards.areas, .cards.two, .owns ul { grid-template-columns: 1fr; }
   .cards { margin-top: 36px; }
+  .pack, .pack.two { grid-template-columns: 1fr; }
+  .pack.four { gap: 24px 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
