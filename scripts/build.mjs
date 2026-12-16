@@ -3,14 +3,14 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { pages } from '../guide/pages.mjs';
+import { pages, projects } from '../guide/pages.mjs';
 
 const site = fileURLToPath(new URL('../site/', import.meta.url));
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
 // Catch a broken local link or image before it ships. Pages are linked by their clean URL
 // (/custom-software serves custom-software.html), the way Cloudflare Pages serves them.
-const sitePages = ['index.html', '404.html', 'custom-software.html', 'trades.html', 'bay-area.html', 'ai-for-small-business.html', 'privacy.html'];
+const sitePages = ['index.html', '404.html', 'custom-software.html', 'trades.html', 'bay-area.html', 'ai-for-small-business.html', 'workshops.html', 'privacy.html'];
 const guideSlugs = new Set(pages.map((p) => p.slug));
 const exists = (url) => {
   // The guide is generated from guide/ below, so it isn't in site/
@@ -26,6 +26,14 @@ for (const page of sitePages) {
 }
 if (missing.length) {
   console.error('Missing files:\n  ' + missing.join('\n  '));
+  process.exit(1);
+}
+
+// The workshops form offers the guide's projects. ops keeps the same list, in src/workshops.js.
+const offered = [...readFileSync(site + 'workshops.html', 'utf8').matchAll(/<option value="([^"]+)">([^<]*)/g)].map(([, slug, title]) => `${slug}: ${title}`);
+const inGuide = projects.map((p) => `${p.slug}: ${p.title}`);
+if (offered.join('\n') !== inGuide.join('\n')) {
+  console.error('The projects in site/workshops.html don’t match guide/pages.mjs. Update the form and links there, and src/workshops.js in the ops repo.');
   process.exit(1);
 }
 
@@ -58,6 +66,7 @@ const urls = [
   { loc: 'https://0to1.pro/trades', file: 'site/trades.html' },
   { loc: 'https://0to1.pro/bay-area', file: 'site/bay-area.html' },
   { loc: 'https://0to1.pro/ai-for-small-business', file: 'site/ai-for-small-business.html' },
+  { loc: 'https://0to1.pro/workshops', file: 'site/workshops.html' },
   { loc: 'https://0to1.pro/privacy', file: 'site/privacy.html' },
   ...pages.map((p) => ({ loc: `https://0to1.pro/guide/${p.slug === 'index' ? '' : p.slug}`, file: `guide/content/${p.slug}.html` })),
 ];

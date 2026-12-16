@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI workshops for small businesses in San Francisco and Oakland | 0 to 1 Pro</title>
+<meta name="description" content="Free, in-person, hands-on workshops for small business owners in San Francisco and Oakland. Bring a laptop, work on your own business, and leave with something working. Say you’re interested.">
+<link rel="canonical" href="https://0to1.pro/workshops">
+<meta name="theme-color" content="#cbb9f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="0 to 1 Pro">
+<meta property="og:url" content="https://0to1.pro/workshops">
+<meta property="og:title" content="Free workshops for small business owners">
+<meta property="og:description" content="In person, in San Francisco and Oakland. Bring a laptop, work on your own business, and leave with something working.">
+<meta property="og:image" content="https://0to1.pro/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .signup { display: grid; grid-template-columns: 1.1fr minmax(0, 27rem); gap: 24px clamp(36px, 6vw, 96px); align-items: center; padding-block: 16px clamp(56px, 7vw, 96px); }
+  .hero.short .signup .pitch { padding: 24px 0; }
+  .form { position: relative; z-index: 1; padding: clamp(22px, 2.6vw, 32px); border-radius: 24px; background: #fff; }
+  .form h2 { font-size: 1.625rem; }
+  .form label, .form legend { display: block; padding: 0; font-weight: 650; }
+  .form form > label, .form fieldset { margin: 18px 0 0; }
+  .form fieldset { padding: 0; border: 0; }
+  .form small { font-size: inherit; font-weight: 400; color: var(--soft); }
+  .form :is(input:not([type='checkbox']), select) { display: block; width: 100%; min-height: 50px; margin-top: 6px; padding: 0 14px; border: 2px solid #8a78ab; border-radius: 12px; background: #fff; color: var(--ink); font: 400 1.0625rem/1.3 Recursive, system-ui, sans-serif; }
+  .form :is(input, select):focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; border-radius: 12px; }
+  .cities { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .cities label { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 14px; border: 2px solid #8a78ab; border-radius: 12px; line-height: 1.2; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .cities label:has(:checked) { border-color: var(--ink); background: var(--on); }
+  .cities label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .cities input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); outline: none; }
+  .form .small { margin-top: 18px; font-size: 0.9375rem; color: var(--soft); }
+  .form .button { width: 100%; margin-top: 16px; touch-action: manipulation; }
+  .form [role='alert'] { margin-top: 16px; font-weight: 650; }
+  .form h2:focus { outline: none; }
+  .form [hidden] { display: none; }
+  #sent p { margin-top: 14px; overflow-wrap: anywhere; }
+  .topics ul { margin-top: 8px; }
+  .topics ul li { padding: 0; background: none; }
+  .topics ul a { display: block; padding-block: 8px; }
+  @media (max-width: 900px) { .signup { grid-template-columns: 1fr; } .hero.short .signup .pitch { padding: 16px 0 0; } .form { width: 100%; max-width: 34rem; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "0 to 1 Pro", "item": "https://0to1.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Free workshops", "item": "https://0to1.pro/workshops" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero short">
+  <header class="wrap top">
+    <a class="logo" href="/" aria-label="0 to 1 Pro, home"><span aria-hidden="true">0<i><b>to</b></i>1 Pro</span></a>
+    <nav aria-label="Main">
+      <a href="/#how">How I work</a>
+      <a href="/#workshop">The workshop</a>
+      <a href="/guide/">Field guide</a>
+      <a href="/#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="wrap signup">
+    <div class="pitch">
+      <p class="eyebrow">Free · In person · San Francisco and Oakland</p>
+      <h1>Free workshops for small business owners</h1>
+      <p>Bring a laptop and your own business. In about 90 minutes we work through one project from my <a href="/guide/">field guide</a> together, and the goal is that you leave with it working.</p>
+      <p>I’m planning the first ones now. Tell me where you’d come and what you’d like to fix, and I’ll email you when there’s a date.</p>
+    </div>
+    <div class="form" id="signup">
+      <form id="interest" novalidate>
+        <h2>I’m interested</h2>
+        <label>Email <input id="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Your name <small>(optional)</small> <input id="name" autocomplete="name" maxlength="130"></label>
+        <label>Your business <small>(optional)</small> <input id="company" autocomplete="organization" maxlength="80"></label>
+        <fieldset>
+          <legend>Where could you come?</legend>
+          <div class="cities">
+            <label><input type="checkbox" name="city" value="sf"> San Francisco</label>
+            <label><input type="checkbox" name="city" value="oakland"> Oakland</label>
+          </div>
+        </fieldset>
+        <label>What would you come for first? <select id="project">
+          <option value="">Not sure yet</option>
+          <optgroup label="Set up">
+            <option value="workspace">Set up your AI workspace</option>
+            <option value="front-door">Fix your front door</option>
+            <option value="email">Send email that arrives</option>
+          </optgroup>
+          <optgroup label="Get paid">
+            <option value="payments">Take card payments</option>
+            <option value="bookkeeping">Let AI help with the books</option>
+          </optgroup>
+          <optgroup label="Talk to customers">
+            <option value="texting">Get approved to text customers</option>
+            <option value="phone">Never miss a call</option>
+            <option value="reviews">Answer customers and earn reviews</option>
+            <option value="marketing">Plan a month of marketing</option>
+          </optgroup>
+          <optgroup label="Run the place">
+            <option value="dashboards">Turn a spreadsheet into a dashboard</option>
+            <option value="automations">Connect your apps</option>
+            <option value="security">Keep it safe and keep it yours</option>
+          </optgroup>
+        </select></label>
+        <p class="small" id="consent">Send Roman Gurovich (0 to 1 Pro) my email, name, business and the choices above, so he can email me about his free workshops in San Francisco and Oakland. I can stop or delete this any time.</p>
+        <p id="error" role="alert" hidden></p>
+        <button class="button" id="send" aria-describedby="consent">Count me in</button>
+        <p class="small">You’ll confirm by email first. <a href="/privacy#workshops">Privacy</a></p>
+        <noscript><p>This form needs JavaScript. You can also <a href="mailto:roman@0to1.pro?subject=Free%20workshops">email me</a>.</p></noscript>
+      </form>
+      <div id="sent" hidden>
+        <h2 id="sent-title" tabindex="-1">Check your email</h2>
+        <p>I sent a message to <b id="to"></b>. Press the button in it and you’re on the list.</p>
+        <p>Nothing after a few minutes? Look in spam, or <a href="mailto:roman@0to1.pro?subject=Free%20workshops">email me</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="wrap section" aria-labelledby="how-title">
+    <div class="intro">
+      <h2 id="how-title">You do the work, I’m there when it gets stuck</h2>
+      <p>No background in tech needed. If you can fill in a form and copy and paste, you can do every project.</p>
+    </div>
+    <ul class="cards three">
+      <li><h3>One project at a time</h3><p>A short demo first, then most of the time goes to working on yours. We finish by checking for the mistakes that cost owners weeks.</p></li>
+      <li><h3>Your business, your accounts</h3><p>You set things up under your own name and type your own passwords, so you can do it again without me.</p></li>
+      <li><h3>No selling</h3><p>The guide is free and so is the workshop. Nobody pitches you anything in the room.</p></li>
+    </ul>
+  </section>
+
+  <section class="section tint" aria-labelledby="topics-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="topics-title">What we could work on</h2>
+        <p>Each workshop takes one of these twelve projects. What people pick helps me decide which comes first. They’re all in the guide, so you can also start today.</p>
+      </div>
+      <ul class="cards areas topics">
+        <li><h3>Set up</h3><ul><li><a href="/guide/workspace">Set up your AI workspace</a></li><li><a href="/guide/front-door">Fix your front door</a></li><li><a href="/guide/email">Send email that arrives</a></li></ul></li>
+        <li><h3>Get paid</h3><ul><li><a href="/guide/payments">Take card payments</a></li><li><a href="/guide/bookkeeping">Let AI help with the books</a></li></ul></li>
+        <li><h3>Talk to customers</h3><ul><li><a href="/guide/texting">Get approved to text customers</a></li><li><a href="/guide/phone">Never miss a call</a></li><li><a href="/guide/reviews">Answer customers and earn reviews</a></li><li><a href="/guide/marketing">Plan a month of marketing</a></li></ul></li>
+        <li><h3>Run the place</h3><ul><li><a href="/guide/dashboards">Turn a spreadsheet into a dashboard</a></li><li><a href="/guide/automations">Connect your apps</a></li><li><a href="/guide/security">Keep it safe and keep it yours</a></li></ul></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Good to know</h2>
+    <div>
+      <div><h3>When and where?</h3><p>There are no dates yet. I’m aiming to start soon, in San Francisco and Oakland, and I’ll email everyone on the list when a date and a room are set. Signing up here doesn’t commit you to anything.</p></div>
+      <div><h3>What should I bring?</h3><p>A laptop and the logins for whatever we’re working on that day. I’ll send the short list ahead of time.</p></div>
+      <div><h3>Do I need to know anything about AI?</h3><p>No. We use it to write drafts and fill in the boring parts, and you check everything before it goes anywhere.</p></div>
+      <div><h3>Have a room?</h3><p>If you run a library, chamber of commerce, small business center or coworking space in either city and would like to host one, <a href="mailto:roman@0to1.pro?subject=Hosting%20a%20workshop">email me</a>.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>What’s the most annoying part of your week?</h2>
+    <p>Tell me in a few sentences. No brief, no budget, no jargon needed. I’ll be the one who reads it and writes back, because there’s nobody else here.</p>
+    <p class="actions">
+      <a class="button" href="mailto:roman@0to1.pro">Email Roman</a>
+      <span class="address">roman@0to1.pro</span>
+    </p>
+    <div class="foot">
+      <a class="logo" href="/" aria-label="0 to 1 Pro, home"><span aria-hidden="true">0<i><b>to</b></i>1 Pro</span></a>
+      <p><a href="/bay-area">San Francisco Bay Area</a></p>
+      <p class="links"><a href="/custom-software">Custom software</a> <a href="/ai-for-small-business">AI for small business</a> <a href="/trades">For the trades</a> <a href="https://www.linkedin.com/in/romangurovich/">LinkedIn</a> <a href="https://github.com/romangurovich">GitHub</a> <a href="/resume.pdf">Résumé</a> <a href="/guide/">Field guide</a> <a href="/privacy">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+  // What #consent says is stored with each sign-up. The same words are in the ops repo, src/card-consent.js:
+  // if they change, add a version there first, then change both here.
+  const CONSENT_VERSION = 'workshops-2026-12-15';
+  const LEADS = location.hostname === '0to1.pro' ? 'https://my.0to1.pro' : 'https://my-staging.0to1.pro';
+  const $ = (id) => document.getElementById(id);
+  let sending = false;
+  $('interest').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    const error = (text, field) => { $('error').textContent = text; $('error').hidden = !text; field?.focus(); };
+    const email = $('email').value.trim();
+    const cities = [...document.querySelectorAll('[name=city]:checked')].map((c) => c.value).join(' ');
+    error('');
+    if (!email || !$('email').checkValidity()) return error('Enter your email address.', $('email'));
+    if (!cities) return error('Choose San Francisco, Oakland, or both.', document.querySelector('[name=city]'));
+    sending = true;
+    $('send').textContent = 'Sending…';
+    try {
+      const res = await fetch(LEADS + '/workshops/join', {
+        method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'omit', referrerPolicy: 'no-referrer',
+        body: JSON.stringify({ email, name: $('name').value.trim(), company: $('company').value.trim(), cities, project: $('project').value, consent: CONSENT_VERSION }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || '');
+      $('to').textContent = email;
+      $('interest').hidden = true;
+      $('sent').hidden = false;
+      $('sent-title').focus();
+    } catch (err) { error((err instanceof TypeError ? '' : err.message) || 'That didn’t go through. Try again, or email roman@0to1.pro.'); }
+    finally { sending = false; $('send').textContent = 'Count me in'; }
+  });
+</script>
+</body>
+</html>
