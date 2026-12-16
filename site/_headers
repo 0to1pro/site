@@ -7,3 +7,6 @@
 
 /img/*
   Cache-Control: public, max-age=86400
+
+/media-pack/*
+  Cache-Control: public, max-age=86400
