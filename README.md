@@ -12,6 +12,7 @@ Cloudflare Pages runs the build and publishes `dist/` on every push to `main`. O
 | Path | What |
 |---|---|
 | `site/index.html` | All the words |
+| `.call-terms` in `site/index.html` | What callers agree to about texts. The carriers’ registration for 0 to 1 Pro’s texts (10DLC) quotes it word for word, so keep it beside the phone number and don’t change it without updating the registration |
 | `site/main.js` | The 0/1 portrait and the "pick two" switches |
 | `site/portrait.js` | Portrait data, generated from `scripts/source.jpg` by `scripts/portrait.py` |
 | `site/img/` | Product screenshots. The leads in Call Returner and the Tee Factory artwork are made up for this site |
