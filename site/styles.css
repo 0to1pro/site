@@ -223,6 +223,7 @@ footer .button { background: var(--on); color: var(--ink); }
 .address button:active { transform: scale(0.97); }
 .call { margin-top: 16px; font-size: 1.1875rem; }
 .call a { display: inline-block; padding-block: 8px; font-weight: 650; white-space: nowrap; }
+.call-terms { margin-top: 4px; font-size: 1rem; line-height: 1.5; max-width: 38em; color: var(--lilac); }
 .foot { display: grid; grid-template: auto 1fr / 1fr auto; gap: 4px 32px; margin-top: clamp(72px, 9vw, 120px); padding-block: 32px 16px; border-top: 2px solid #45306b; color: var(--lilac); }
 /* Nine links in three groups: services, Roman, the rest of the site */
 .foot .links { grid-area: 1 / 2 / 3; gap: 24px clamp(40px, 6vw, 88px); }
