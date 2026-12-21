@@ -1,9 +1,11 @@
 // The site is plain HTML, CSS and JS, so building it means copying site/ to dist/,
-// the folder Cloudflare Pages publishes. The field guide is generated from guide/ into dist/guide/.
+// the folder Cloudflare Pages publishes. The field guide is generated from guide/ into dist/guide/,
+// and the blog from blog/posts/ into dist/blog/.
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { pages, projects } from '../guide/pages.mjs';
+import { blogDir, renderBlog } from '../blog/engine.mjs';
 
 const site = fileURLToPath(new URL('../site/', import.meta.url));
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -12,9 +14,17 @@ const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 // (/custom-software serves custom-software.html), the way Cloudflare Pages serves them.
 const sitePages = ['index.html', '404.html', 'custom-software.html', 'trades.html', 'bay-area.html', 'ai-for-small-business.html', 'workshops.html', 'media.html', 'privacy.html'];
 const guideSlugs = new Set(pages.map((p) => p.slug));
+let blog;
+try { blog = renderBlog(); }
+catch (e) { console.error(e.message); process.exit(1); }
 const exists = (url) => {
-  // The guide is generated from guide/ below, so it isn't in site/
+  // The guide and the blog are generated below, so they aren't in site/
   if (url.startsWith('/guide/')) return guideSlugs.has(url.slice('/guide/'.length) || 'index');
+  if (url.startsWith('/blog/img/')) return existsSync(blogDir + url.slice('/blog/'.length));
+  if (url === '/blog' || url.startsWith('/blog/')) {
+    const name = url.slice('/blog/'.length) || 'index';
+    return Object.hasOwn(blog.files, name) || Object.hasOwn(blog.files, name + '.html');
+  }
   return url === '/' || existsSync(site + url.slice(1)) || existsSync(site + url.slice(1) + '.html');
 };
 const missing = [];
@@ -40,12 +50,21 @@ if (offered.join('\n') !== inGuide.join('\n')) {
 rmSync(dist, { recursive: true, force: true });
 cpSync(site, dist, { recursive: true });
 execFileSync(process.execPath, [fileURLToPath(new URL('../guide/build.mjs', import.meta.url)), dist + 'guide'], { stdio: 'inherit' });
+mkdirSync(dist + 'blog');
+for (const [name, content] of Object.entries(blog.files)) writeFileSync(dist + 'blog/' + name, content);
+if (existsSync(blogDir + 'img')) cpSync(blogDir + 'img', dist + 'blog/img', { recursive: true });
 
-// The guide checks its own links; its links out to the rest of the site are checked here.
+// The guide checks its own links; its links out to the rest of the site are checked here, with every link in the blog.
 for (const p of pages) {
   const file = `guide/${p.slug}.html`;
   for (const [, url] of readFileSync(dist + file, 'utf8').matchAll(/href="(\/[^"#?]*)/g)) {
     if (!exists(url)) missing.push(`${file}: ${url}`);
+  }
+}
+for (const [name, html] of Object.entries(blog.files)) {
+  const p = blog.posts.find((q) => `${q.slug}.html` === name);
+  for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+    if (!exists(url)) missing.push(`${p ? p.file : 'blog/' + name}: ${url}`);
   }
 }
 if (missing.length) {
@@ -53,7 +72,7 @@ if (missing.length) {
   process.exit(1);
 }
 
-// sitemap.xml: the home page and every guide page, at the clean URLs Cloudflare serves.
+// sitemap.xml: the home page, every guide page and every blog post, at the clean URLs Cloudflare serves.
 // lastmod is the last commit that touched the page's source, left out if git can't say.
 const root = fileURLToPath(new URL('../', import.meta.url));
 const lastmod = (file) => {
@@ -70,10 +89,12 @@ const urls = [
   { loc: 'https://0to1.pro/media', file: 'site/media.html' },
   { loc: 'https://0to1.pro/privacy', file: 'site/privacy.html' },
   ...pages.map((p) => ({ loc: `https://0to1.pro/guide/${p.slug === 'index' ? '' : p.slug}`, file: `guide/content/${p.slug}.html` })),
+  ...(blog.posts.length ? [{ loc: 'https://0to1.pro/blog/', file: 'blog/posts' }] : []),
+  ...blog.posts.map((p) => ({ loc: `https://0to1.pro/blog/${p.slug}`, file: p.file })),
 ];
 writeFileSync(dist + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(({ loc, file }) => { const d = lastmod(file); return `  <url><loc>${loc}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}
 </urlset>
 `);
-console.log(`Built dist/ with a sitemap of ${urls.length} pages`);
+console.log(`Built ${blog.posts.length} blog posts, and dist/ with a sitemap of ${urls.length} pages`);
