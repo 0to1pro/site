@@ -5,6 +5,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
-    "test": "node scripts/card-test.mjs"
+    "test": "node scripts/card-test.mjs",
+    "new-post": "node scripts/new-post.mjs"
+  },
+  "devDependencies": {
+    "marked": "^18.4.2"
   }
 }
