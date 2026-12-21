@@ -39,6 +39,8 @@ createServer((req, res) => {
   else if (!isFile(file) && isFile(file + '.html')) file += '.html';
   const found = (file.startsWith(site) || file.startsWith(blogDir)) && isFile(file);
   if (!found) file = join(site, '404.html');
-  res.writeHead(found ? 200 : 404, { 'content-type': types[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
+  // Fonts may be loaded from other sites, as site/_headers allows: the ops blog editor's preview uses them.
+  const cors = found && path.startsWith('/fonts/') ? { 'access-control-allow-origin': '*' } : {};
+  res.writeHead(found ? 200 : 404, { 'content-type': types[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store', ...cors });
   createReadStream(file).pipe(res);
 }).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));

@@ -4,6 +4,12 @@ Posts live in `posts/`, one Markdown file each, and publish at 0to1.pro/blog whe
 
 ## Write a post
 
+There are two ways, and they mix: a post written one way can be edited the other.
+
+**In the browser**, at ops.0to1.pro under **Blog**: write with a live preview in the site's own style, paste or drop screenshots, and press **Publish**. Drafts and their pictures stay private in ops until then. Publishing commits the post, and any pictures it uses, to `main`, and Cloudflare publishes it a minute or two later. How it works is under Blog in the ops README.
+
+**In a text editor**, in this repo:
+
 ```bash
 npm run new-post -- "How I priced my first project"
 ```
@@ -69,5 +75,7 @@ Put them in `img/` and link them as `/blog/img/name.webp`. WebP at about 1600 pi
 ## How it works
 
 `engine.mjs` reads the posts and makes every file under /blog/: the blog page, a page per post, and the RSS feed. `scripts/build.mjs` writes them into `dist/blog/` and checks their links; `scripts/serve.mjs` makes them fresh for each request in `npm start`. The words at the top of the blog page are in `blog` near the top of `engine.mjs`.
+
+The ops editor copies the Markdown rendering and the front matter format in its `src/blog-render.js`, so its preview matches. Change them together. The editor's preview loads `/styles.css` and the font from the site, which is why `_headers` lets other sites load the fonts.
 
 Each post page copies the header and footer of the other pages, so if you change those (a new menu item, a new footer link), change `page()` in `engine.mjs` too.

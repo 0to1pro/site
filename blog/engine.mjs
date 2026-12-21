@@ -51,7 +51,7 @@ function markdown() {
       // Headings get ids, so a section can be linked to: /blog/my-post#the-section
       heading({ tokens, depth }) {
         const inner = this.parser.parseInline(tokens);
-        const base = strip(inner).toLowerCase().replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
+        const base = strip(inner.replace(/&#39;/g, "'")).toLowerCase().replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
         const n = ids.get(base) ?? 0;
         ids.set(base, n + 1);
         return `<h${depth} id="${n ? `${base}-${n}` : base}">${inner}</h${depth}>\n`;
