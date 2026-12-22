@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { pages, projects } from '../guide/pages.mjs';
+import { pages as artistPages } from '../artist-guide/pages.mjs';
 import { blogDir, renderBlog } from '../blog/engine.mjs';
 
 const site = fileURLToPath(new URL('../site/', import.meta.url));
@@ -13,13 +14,14 @@ const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 // Catch a broken local link or image before it ships. Pages are linked by their clean URL
 // (/custom-software serves custom-software.html), the way Cloudflare Pages serves them.
 const sitePages = ['index.html', '404.html', 'custom-software.html', 'trades.html', 'bay-area.html', 'ai-for-small-business.html', 'workshops.html', 'media.html', 'privacy.html'];
-const guideSlugs = new Set(pages.map((p) => p.slug));
+// Each guide's folder is also its path on the site. They share guide/build.mjs.
+const guides = [['guide', pages], ['artist-guide', artistPages]];
 let blog;
 try { blog = renderBlog(); }
 catch (e) { console.error(e.message); process.exit(1); }
 const exists = (url) => {
   // The guide and the blog are generated below, so they aren't in site/
-  if (url.startsWith('/guide/')) return guideSlugs.has(url.slice('/guide/'.length) || 'index');
+  for (const [dir, list] of guides) if (url.startsWith(`/${dir}/`)) return list.some((p) => p.slug === (url.slice(dir.length + 2) || 'index'));
   if (url.startsWith('/blog/img/')) return existsSync(blogDir + url.slice('/blog/'.length));
   if (url === '/blog' || url.startsWith('/blog/')) {
     const name = url.slice('/blog/'.length) || 'index';
@@ -49,14 +51,15 @@ if (offered.join('\n') !== inGuide.join('\n')) {
 
 rmSync(dist, { recursive: true, force: true });
 cpSync(site, dist, { recursive: true });
-execFileSync(process.execPath, [fileURLToPath(new URL('../guide/build.mjs', import.meta.url)), dist + 'guide'], { stdio: 'inherit' });
+for (const [dir] of guides) {
+  execFileSync(process.execPath, [fileURLToPath(new URL('../guide/build.mjs', import.meta.url)), dist + dir, fileURLToPath(new URL(`../${dir}`, import.meta.url))], { stdio: 'inherit' });
+}
 mkdirSync(dist + 'blog');
 for (const [name, content] of Object.entries(blog.files)) writeFileSync(dist + 'blog/' + name, content);
 if (existsSync(blogDir + 'img')) cpSync(blogDir + 'img', dist + 'blog/img', { recursive: true });
 
-// The guide checks its own links; its links out to the rest of the site are checked here, with every link in the blog.
-for (const p of pages) {
-  const file = `guide/${p.slug}.html`;
+// Each guide checks its own links; their links out to the rest of the site are checked here, with every link in the blog.
+for (const file of guides.flatMap(([dir, list]) => list.map((p) => `${dir}/${p.slug}.html`))) {
   for (const [, url] of readFileSync(dist + file, 'utf8').matchAll(/href="(\/[^"#?]*)/g)) {
     if (!exists(url)) missing.push(`${file}: ${url}`);
   }
@@ -88,7 +91,7 @@ const urls = [
   { loc: 'https://0to1.pro/workshops', file: 'site/workshops.html' },
   { loc: 'https://0to1.pro/media', file: 'site/media.html' },
   { loc: 'https://0to1.pro/privacy', file: 'site/privacy.html' },
-  ...pages.map((p) => ({ loc: `https://0to1.pro/guide/${p.slug === 'index' ? '' : p.slug}`, file: `guide/content/${p.slug}.html` })),
+  ...guides.flatMap(([dir, list]) => list.map((p) => ({ loc: `https://0to1.pro/${dir}/${p.slug === 'index' ? '' : p.slug}`, file: `${dir}/content/${p.slug}.html` }))),
   ...(blog.posts.length ? [{ loc: 'https://0to1.pro/blog/', file: 'blog/posts' }] : []),
   ...blog.posts.map((p) => ({ loc: `https://0to1.pro/blog/${p.slug}`, file: p.file })),
 ];
