@@ -3,6 +3,9 @@ export const site = {
   title: 'Small Business AI Field Guide',
   short: 'Field Guide',
   checked: 'December 2026',
+  path: '/guide/',
+  audience: 'small business owners',
+  tries: ['STOP', 'refund policy', 'DMARC'],
 };
 
 export const phases = [

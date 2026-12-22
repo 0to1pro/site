@@ -78,7 +78,7 @@
   const render = async () => {
     const all = await load();
     const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) { results.innerHTML = '<li class="empty">Type a word or two. Try “STOP”, “refund policy” or “DMARC”.</li>'; return; }
+    if (!words.length) { const [a, b, c] = results.dataset.tries.split('|').map(escape); results.innerHTML = `<li class="empty">Type a word or two. Try “${a}”, “${b}” or “${c}”.</li>`; return; }
     const hits = all.map((r) => {
       const hay = `${r.s} ${r.x}`.toLowerCase();
       if (!words.every((w) => hay.includes(w))) return null;

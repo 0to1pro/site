@@ -22,6 +22,7 @@ Cloudflare Pages runs the build and publishes `dist/` on every push to `main`. O
 | `site/media.html` | The media pack at 0to1.pro/media. Its files in `site/media-pack/` are made by `source/public.py` in the media kit, which lives outside this repo, so change them there |
 | `blog/` | The blog at 0to1.pro/blog. One Markdown file per post in `blog/posts/`; `blog/README.md` says how to write and publish one |
 | `guide/` | The Small Business AI Field Guide at 0to1.pro/guide. Edit pages in `guide/content/`, the page list in `guide/pages.mjs`; `node guide/build.mjs` builds it alone into `guide/dist/` |
+| `artist-guide/` | The Artist Business Field Guide at 0to1.pro/artist-guide. It has its own `pages.mjs` and `content/`, and shares the small business guide’s layout, styles and build |
 
 The private mail client at ops.0to1.pro, and client work, live in the private repo [0to1pro/ops](https://github.com/0to1pro/ops).
 

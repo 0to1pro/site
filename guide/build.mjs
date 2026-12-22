@@ -2,12 +2,17 @@
 // generates the home map, the tripwire index, per-page contents, search data, and checks links.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { site, phases, projects, pages, seo } from './pages.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
 
 // Paths are relative to this folder. The output folder is the first argument (default: guide/dist).
+// The second is the folder with the guide's pages.mjs and content/ (default: this one), so other guides,
+// like artist-guide/, share this layout and these assets.
 process.chdir(fileURLToPath(new URL('.', import.meta.url)));
 const OUT = process.argv[2] || 'dist';
+const SRC = resolve(process.argv[3] || '.');
+const { site, phases, projects, pages, seo } = await import(pathToFileURL(`${SRC}/pages.mjs`));
+const BASE = `https://0to1.pro${site.path}`;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;|&rsquo;/g, '’').replace(/\s+/g, ' ').trim();
@@ -18,7 +23,7 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(`${OUT}/assets`, { recursive: true });
 cpSync('assets', `${OUT}/assets`, { recursive: true });
 
-const raw = Object.fromEntries(pages.map((p) => [p.slug, readFileSync(`content/${p.slug}.html`, 'utf8')]));
+const raw = Object.fromEntries(pages.map((p) => [p.slug, readFileSync(`${SRC}/content/${p.slug}.html`, 'utf8')]));
 
 // Tripwires: <aside class="trip" id="…"><h3>Title</h3>…</aside>, collected per project.
 const trips = projects.map((p) => ({
@@ -81,19 +86,19 @@ const projectHead = (p) => {
 // Structured data: each page is an article by Roman in the guide, with a breadcrumb back to the site.
 // dateModified is the last commit that touched the page's content, left out if git can't say.
 const modified = (slug) => {
-  try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', `content/${slug}.html`], { encoding: 'utf8' }).trim(); }
+  try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', `${SRC}/content/${slug}.html`], { encoding: 'utf8' }).trim(); }
   catch { return ''; }
 };
-const guideId = 'https://0to1.pro/guide/#guide';
+const guideId = `${BASE}#guide`;
 const author = { '@type': 'Person', '@id': 'https://0to1.pro/#roman', name: 'Roman Gurovich', url: 'https://0to1.pro/#about' };
 const publisher = { '@type': 'Organization', '@id': 'https://0to1.pro/#business', name: '0 to 1 Pro', url: 'https://0to1.pro/', logo: 'https://0to1.pro/img/apple-touch-icon.png' };
 function structuredData(p, url, description) {
   const date = modified(p.slug);
-  const crumbs = [{ name: '0 to 1 Pro', item: 'https://0to1.pro/' }, { name: site.title, item: 'https://0to1.pro/guide/' }];
+  const crumbs = [{ name: '0 to 1 Pro', item: 'https://0to1.pro/' }, { name: site.title, item: BASE }];
   if (p.slug !== 'index') crumbs.push({ name: p.title, item: url });
   const page = p.slug === 'index'
     ? { '@type': 'CollectionPage', '@id': guideId, name: site.title, description, url, author, publisher }
-    : { '@type': 'Article', headline: p.title, description, url, mainEntityOfPage: url, author, publisher, isPartOf: { '@id': guideId, name: site.title, url: 'https://0to1.pro/guide/' } };
+    : { '@type': 'Article', headline: p.title, description, url, mainEntityOfPage: url, author, publisher, isPartOf: { '@id': guideId, name: site.title, url: BASE } };
   if (date) page.dateModified = date;
   return { '@context': 'https://schema.org', '@graph': [page, { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) }] };
 }
@@ -129,9 +134,9 @@ pages.forEach((p, i) => {
   const pn = `<nav class="pn" aria-label="Previous and next">${prev ? `<a class="prev" href="${href(prev.slug)}"><small>Previous</small>${esc(prev.nav)}</a>` : '<span></span>'}${next ? `<a class="next" href="${href(next.slug)}"><small>Next</small>${esc(next.nav)}</a>` : ''}</nav>`;
   const title = seo[p.slug] ? `${seo[p.slug].title} | 0 to 1 Pro` : p.slug === 'index' ? `${site.title} | 0 to 1 Pro` : `${p.title} | 0 to 1 Pro ${site.short}`;
   const description = seo[p.slug]?.description || p.summary;
-  const canonical = `https://0to1.pro/guide/${p.slug === 'index' ? '' : p.slug}`;
+  const canonical = `${BASE}${p.slug === 'index' ? '' : p.slug}`;
   const ld = JSON.stringify(structuredData(p, canonical, description), null, 1).replace(/</g, '\\u003c');
-  const search = `${p.title}: ${p.summary} A page of a documentation site for small business owners, with step-by-step projects, copyable prompts, yellow tripwire warnings and checklists. Also called a handbook, workbook or course.`.slice(0, 590);
+  const search = `${p.title}: ${p.summary} A page of a documentation site for ${site.audience}, with step-by-step projects, copyable prompts, yellow tripwire warnings and checklists. Also called a handbook, workbook or course.`.slice(0, 590);
 
   out[p.slug] = `<!DOCTYPE html>
 <html lang="en">
@@ -179,8 +184,8 @@ ${band}
   </div>
 </footer>
 <dialog class="search" aria-label="Search the guide">
-  <form method="dialog" class="sbox"><input type="search" id="q" placeholder="Search, e.g. STOP, refund policy, DMARC" autocomplete="off"><button type="submit" class="close">Close</button></form>
-  <ul class="results" id="results"></ul>
+  <form method="dialog" class="sbox"><input type="search" id="q" placeholder="Search, e.g. ${esc(site.tries.join(', '))}" autocomplete="off"><button type="submit" class="close">Close</button></form>
+  <ul class="results" id="results" data-tries="${esc(site.tries.join('|'))}"></ul>
 </dialog>
 <script src="assets/site.js"></script>
 </body>
